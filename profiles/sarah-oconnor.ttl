@@ -1,0 +1,156 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rhp: <http://redhat.com/profile#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix as: <https://www.w3.org/ns/activitystreams#> .
+
+<http://redhat.com/users/sarah-oconnor> a rhp:RedHatProfile, foaf:Person ;
+    # Login
+    rhp:username "soconnor" ;
+    rhp:email "sarah.oconnor@university.edu" ;
+
+    # Personal Information
+    rhp:greeting "Dr." ;
+    rhp:firstName "Sarah" ;
+    rhp:lastName "O'Connor" ;
+    foaf:name "Sarah O'Connor" ;
+    rhp:bio "Computer Science professor and researcher focusing on distributed systems and high-performance computing. Using Red Hat technologies for academic research clusters." ;
+    rhp:country "Ireland" ;
+    rhp:addressLine1 "Trinity College" ;
+    rhp:addressLine2 "Department of Computer Science" ;
+    rhp:postalCode "D02 PN40" ;
+    rhp:city "Dublin" ;
+    rhp:state "Leinster" ;
+    rhp:phoneNumber "+353-1-896-1000" ;
+
+    # Company
+    rhp:company "Trinity College Dublin" ;
+    rhp:companyDisplay "Trinity College" ;
+    rhp:jobTitle "Associate Professor" ;
+    rhp:department "Computer Science" ;
+    rhp:industry "Education" ;
+    rhp:companyAddress "Trinity College, Dublin 2, Ireland" ;
+
+    # Profile Details
+    rhp:profileImage "https://randomuser.me/api/portraits/women/76.jpg" ;
+    foaf:img "https://randomuser.me/api/portraits/women/76.jpg" ;
+    rhp:certifications "RHCSA", "HPC Specialist" ;
+    rhp:badges "Academic Partner", "Research Contributor" ;
+    rhp:experienceLevel "Advanced" ;
+    rhp:productsFollowing "RHEL", "OpenHPC", "Ceph" ;
+    rhp:technologyInterests "HPC", "Distributed Systems", "Storage" ;
+    rhp:topicInterests "Research Computing", "Open Science", "Education" ;
+
+    # Internal Data
+    rhp:journeyStage "Educator" ;
+    rhp:subscriptionLevel "Academic" ;
+    rhp:technologiesUsed "RHEL", "Ceph Storage", "OpenHPC" ;
+
+    # Languages
+    rhp:primaryLanguage "en" ;
+    rhp:secondaryLanguage "ga" ;
+
+    # Site Theme
+    rhp:defaultColorScheme "system" ;
+    rhp:siteThemeRedhat "default" ;
+    rhp:siteThemeDocs "default" ;
+    rhp:siteThemeConsole "default" ;
+    rhp:siteThemeAccess "default" ;
+    rhp:siteThemeConnect "default" ;
+
+    # Workflow
+    rhp:defaultLandingPage "https://www.redhat.com/en/solutions/public-sector/research-education" ;
+    rhp:textFormat "plain" ;
+    rhp:fileDownloadFormat "html" ;
+    rhp:preferredEncoding "utf-8" ;
+
+    # Communication Preferences
+    rhp:docsPreferences true ;
+    rhp:consolePreferences false ;
+    rhp:tvPreferences true ;
+    rhp:portalPreferences true ;
+    rhp:partnerPreferences false ;
+    rhp:eventsPreferences true ;
+
+    # FOAF Social Connections
+    foaf:knows <http://redhat.com/users/alice-chen> ;
+    foaf:knows <http://redhat.com/users/marcus-johnson> ;
+    foaf:knows <http://redhat.com/users/hans-mueller> ;
+    foaf:knows <http://redhat.com/users/priya-sharma> ;
+    rhp:collaborator <http://redhat.com/users/hans-mueller> ;
+    rhp:collaborator <http://redhat.com/users/priya-sharma> ;
+    rhp:mentor <http://redhat.com/users/priya-sharma> ;
+
+    # ActivityPub Inbox
+    rhp:inbox <http://redhat.com/users/sarah-oconnor/inbox> ;
+    # ActivityPub Outbox
+    rhp:outbox <http://redhat.com/users/sarah-oconnor/outbox> .
+
+# Sarah's Inbox (received activities)
+<http://redhat.com/users/sarah-oconnor/inbox> a as:OrderedCollection ;
+    as:totalItems 3 ;
+    as:orderedItems (
+        <http://redhat.com/activities/inbox-sarah-1>
+        <http://redhat.com/activities/inbox-sarah-2>
+        <http://redhat.com/activities/inbox-sarah-3>
+    ) .
+
+<http://redhat.com/activities/inbox-sarah-1> a as:Follow ;
+    as:actor <http://redhat.com/users/alice-chen> ;
+    as:object <http://redhat.com/users/sarah-oconnor> ;
+    as:published "2024-01-11T16:30:00Z"^^xsd:dateTime ;
+    as:summary "Alice Chen started following you" .
+
+<http://redhat.com/activities/inbox-sarah-2> a as:Create ;
+    as:actor <http://redhat.com/users/priya-sharma> ;
+    as:object [
+        a as:Document ;
+        as:name "Quarkus Microservices Demo"
+    ] ;
+    as:published "2024-01-12T10:05:00Z"^^xsd:dateTime ;
+    as:summary "Priya Sharma created a new repository" .
+
+<http://redhat.com/activities/inbox-sarah-3> a as:Announce ;
+    as:actor <http://redhat.com/users/hans-mueller> ;
+    as:object [
+        a as:Article ;
+        as:name "Edge Computing in Manufacturing"
+    ] ;
+    as:published "2024-01-10T14:05:00Z"^^xsd:dateTime ;
+    as:summary "Hans Mueller published a new article" .
+
+# Sarah's Outbox (sent activities)
+<http://redhat.com/users/sarah-oconnor/outbox> a as:OrderedCollection ;
+    as:totalItems 3 ;
+    as:orderedItems (
+        <http://redhat.com/activities/outbox-sarah-1>
+        <http://redhat.com/activities/outbox-sarah-2>
+        <http://redhat.com/activities/outbox-sarah-3>
+    ) .
+
+<http://redhat.com/activities/outbox-sarah-1> a as:Create ;
+    as:actor <http://redhat.com/users/sarah-oconnor> ;
+    as:object [
+        a as:Article ;
+        as:name "High-Performance Computing with RHEL: A Case Study" ;
+        as:url "http://redhat.com/articles/hpc-rhel-case-study"
+    ] ;
+    as:published "2024-01-08T09:00:00Z"^^xsd:dateTime ;
+    as:summary "Published article: HPC with RHEL Case Study" .
+
+<http://redhat.com/activities/outbox-sarah-2> a as:Like ;
+    as:actor <http://redhat.com/users/sarah-oconnor> ;
+    as:object <http://redhat.com/code/quarkus-microservices-demo> ;
+    as:published "2024-01-14T16:00:00Z"^^xsd:dateTime ;
+    as:summary "Liked: quarkus-microservices-demo by Priya Sharma" .
+
+<http://redhat.com/activities/outbox-sarah-3> a as:Create ;
+    as:actor <http://redhat.com/users/sarah-oconnor> ;
+    as:object [
+        a as:Note ;
+        as:content "Would you be interested in speaking at our university's IT leadership symposium?"
+    ] ;
+    as:target <http://redhat.com/users/marcus-johnson> ;
+    as:published "2024-01-13T15:30:00Z"^^xsd:dateTime ;
+    as:summary "Sent message to Marcus Johnson" .

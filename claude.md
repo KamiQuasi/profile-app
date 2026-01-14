@@ -14,7 +14,7 @@ Prior to building the application, Claude Code will:
 * Generate five fake personas and their individual profile Turtle profile files
 * Create a SHACL file to validate RedHatProfile entries where a username and email are required, but other fields are optional
 
-The application will utilize HTML, CSS, vanilla JavaScript, and RHDS elements to help generate a simple application that does the following:
+The application will utilize Deno (for web server), HTML, CSS, vanilla JavaScript, and RHDS elements to help generate a simple application that does the following:
 * Displays a polished RHDS UI
 * Uses [rdflib.js](https://linkeddata.github.io/rdflib.js/doc/modules.html) for parsing individual profile files as well as HTMLTemplate values for fields to render the field on the page
 * The UI will be built off of the hierarchy and values of a RedHatProfile

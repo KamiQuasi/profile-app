@@ -1,0 +1,147 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rhp: <http://redhat.com/profile#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix as: <https://www.w3.org/ns/activitystreams#> .
+
+<http://redhat.com/users/alice-chen> a rhp:RedHatProfile, foaf:Person ;
+    # Login
+    rhp:username "achen" ;
+    rhp:email "alice.chen@techcorp.com" ;
+
+    # Personal Information
+    rhp:greeting "Ms." ;
+    rhp:firstName "Alice" ;
+    rhp:lastName "Chen" ;
+    foaf:name "Alice Chen" ;
+    rhp:bio "Senior DevOps engineer with 10+ years experience in cloud-native technologies. Passionate about automation and infrastructure as code." ;
+    rhp:country "United States" ;
+    rhp:addressLine1 "456 Tech Boulevard" ;
+    rhp:addressLine2 "Suite 200" ;
+    rhp:postalCode "94102" ;
+    rhp:city "San Francisco" ;
+    rhp:state "California" ;
+    rhp:phoneNumber "+1-415-555-0123" ;
+
+    # Company
+    rhp:company "TechCorp Industries" ;
+    rhp:companyDisplay "TechCorp" ;
+    rhp:jobTitle "Senior DevOps Engineer" ;
+    rhp:department "Platform Engineering" ;
+    rhp:industry "Technology" ;
+    rhp:companyAddress "789 Innovation Way, San Francisco, CA 94102" ;
+
+    # Profile Details
+    rhp:profileImage "https://randomuser.me/api/portraits/women/44.jpg" ;
+    foaf:img "https://randomuser.me/api/portraits/women/44.jpg" ;
+    rhp:certifications "RHCE", "CKA", "AWS Solutions Architect" ;
+    rhp:badges "OpenShift Expert", "Ansible Champion" ;
+    rhp:experienceLevel "Expert" ;
+    rhp:productsFollowing "OpenShift", "Ansible", "RHEL" ;
+    rhp:technologyInterests "Kubernetes", "GitOps", "Terraform" ;
+    rhp:topicInterests "Cloud Native", "DevSecOps", "Observability" ;
+
+    # Internal Data
+    rhp:journeyStage "Advocate" ;
+    rhp:subscriptionLevel "Premium" ;
+    rhp:technologiesUsed "OpenShift", "RHEL", "Ansible Automation Platform" ;
+
+    # Languages
+    rhp:primaryLanguage "en" ;
+    rhp:secondaryLanguage "zh" ;
+
+    # Site Theme
+    rhp:defaultColorScheme "dark" ;
+    rhp:siteThemeRedhat "dark" ;
+    rhp:siteThemeDocs "dark" ;
+    rhp:siteThemeConsole "dark" ;
+    rhp:siteThemeAccess "default" ;
+    rhp:siteThemeConnect "default" ;
+
+    # Workflow
+    rhp:defaultLandingPage "https://console.redhat.com" ;
+    rhp:textFormat "markdown" ;
+    rhp:fileDownloadFormat "pdf" ;
+    rhp:preferredEncoding "utf-8" ;
+
+    # Communication Preferences
+    rhp:docsPreferences true ;
+    rhp:consolePreferences true ;
+    rhp:tvPreferences false ;
+    rhp:portalPreferences true ;
+    rhp:partnerPreferences false ;
+    rhp:eventsPreferences true ;
+
+    # FOAF Social Connections
+    foaf:knows <http://redhat.com/users/priya-sharma> ;
+    foaf:knows <http://redhat.com/users/marcus-johnson> ;
+    rhp:colleague <http://redhat.com/users/priya-sharma> ;
+    rhp:mentor <http://redhat.com/users/priya-sharma> ;
+    rhp:collaborator <http://redhat.com/users/hans-mueller> ;
+
+    # ActivityPub Inbox
+    rhp:inbox <http://redhat.com/users/alice-chen/inbox> ;
+    # ActivityPub Outbox
+    rhp:outbox <http://redhat.com/users/alice-chen/outbox> .
+
+# Alice's Inbox (received activities)
+<http://redhat.com/users/alice-chen/inbox> a as:OrderedCollection ;
+    as:totalItems 3 ;
+    as:orderedItems (
+        <http://redhat.com/activities/inbox-alice-1>
+        <http://redhat.com/activities/inbox-alice-2>
+        <http://redhat.com/activities/inbox-alice-3>
+    ) .
+
+<http://redhat.com/activities/inbox-alice-1> a as:Follow ;
+    as:actor <http://redhat.com/users/priya-sharma> ;
+    as:object <http://redhat.com/users/alice-chen> ;
+    as:published "2024-01-10T09:30:00Z"^^xsd:dateTime ;
+    as:summary "Priya Sharma started following you" .
+
+<http://redhat.com/activities/inbox-alice-2> a as:Like ;
+    as:actor <http://redhat.com/users/marcus-johnson> ;
+    as:object <http://redhat.com/articles/kubernetes-best-practices> ;
+    as:published "2024-01-12T14:22:00Z"^^xsd:dateTime ;
+    as:summary "Marcus Johnson liked your article 'Kubernetes Best Practices for Enterprise'" .
+
+<http://redhat.com/activities/inbox-alice-3> a as:Create ;
+    as:actor <http://redhat.com/users/hans-mueller> ;
+    as:object [
+        a as:Note ;
+        as:content "Great presentation on GitOps at the summit! Would love to collaborate on edge computing use cases."
+    ] ;
+    as:published "2024-01-15T11:45:00Z"^^xsd:dateTime ;
+    as:summary "Hans Mueller sent you a message" .
+
+# Alice's Outbox (sent activities)
+<http://redhat.com/users/alice-chen/outbox> a as:OrderedCollection ;
+    as:totalItems 3 ;
+    as:orderedItems (
+        <http://redhat.com/activities/outbox-alice-1>
+        <http://redhat.com/activities/outbox-alice-2>
+        <http://redhat.com/activities/outbox-alice-3>
+    ) .
+
+<http://redhat.com/activities/outbox-alice-1> a as:Create ;
+    as:actor <http://redhat.com/users/alice-chen> ;
+    as:object [
+        a as:Article ;
+        as:name "Kubernetes Best Practices for Enterprise" ;
+        as:url "http://redhat.com/articles/kubernetes-best-practices"
+    ] ;
+    as:published "2024-01-08T10:00:00Z"^^xsd:dateTime ;
+    as:summary "Published article: Kubernetes Best Practices for Enterprise" .
+
+<http://redhat.com/activities/outbox-alice-2> a as:Follow ;
+    as:actor <http://redhat.com/users/alice-chen> ;
+    as:object <http://redhat.com/users/sarah-oconnor> ;
+    as:published "2024-01-11T16:30:00Z"^^xsd:dateTime ;
+    as:summary "Started following Sarah O'Connor" .
+
+<http://redhat.com/activities/outbox-alice-3> a as:Announce ;
+    as:actor <http://redhat.com/users/alice-chen> ;
+    as:object <http://redhat.com/events/devops-summit-2024> ;
+    as:published "2024-01-14T09:00:00Z"^^xsd:dateTime ;
+    as:summary "Shared: DevOps Summit 2024 - Speaking about GitOps Workflows" .

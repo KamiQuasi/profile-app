@@ -1,0 +1,422 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rhp: <http://redhat.com/profile#> .
+
+# ============================================
+# Red Hat Profile Shape
+# Validates RedHatProfile entries
+# Username and Email are REQUIRED
+# All other fields are OPTIONAL
+# ============================================
+
+rhp:RedHatProfileShape a sh:NodeShape ;
+    sh:targetClass rhp:RedHatProfile ;
+    rdfs:label "Red Hat Profile Shape" ;
+    rdfs:comment "SHACL shape for validating Red Hat user profiles" ;
+
+    # ============================================
+    # REQUIRED FIELDS
+    # ============================================
+
+    # Username - REQUIRED
+    sh:property [
+        sh:path rhp:username ;
+        sh:name "Username" ;
+        sh:description "Unique username for the Red Hat account" ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minLength 3 ;
+        sh:maxLength 50 ;
+        sh:pattern "^[a-zA-Z][a-zA-Z0-9_-]*$" ;
+        sh:message "Username is required, must be 3-50 characters, start with a letter, and contain only letters, numbers, underscores, or hyphens"
+    ] ;
+
+    # Email - REQUIRED
+    sh:property [
+        sh:path rhp:email ;
+        sh:name "Email" ;
+        sh:description "Primary email address for the account" ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$" ;
+        sh:message "A valid email address is required"
+    ] ;
+
+    # ============================================
+    # OPTIONAL FIELDS - Personal Information
+    # ============================================
+
+    sh:property [
+        sh:path rhp:greeting ;
+        sh:name "Greeting/Title" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:in ("Mr." "Ms." "Mrs." "Dr." "Prof.")
+    ] ;
+
+    sh:property [
+        sh:path rhp:firstName ;
+        sh:name "First Name" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:maxLength 100
+    ] ;
+
+    sh:property [
+        sh:path rhp:lastName ;
+        sh:name "Last Name" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:maxLength 100
+    ] ;
+
+    sh:property [
+        sh:path rhp:bio ;
+        sh:name "Bio" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:maxLength 2000
+    ] ;
+
+    sh:property [
+        sh:path rhp:country ;
+        sh:name "Country/Region" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+
+    sh:property [
+        sh:path rhp:addressLine1 ;
+        sh:name "Address Line 1" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+
+    sh:property [
+        sh:path rhp:addressLine2 ;
+        sh:name "Address Line 2" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+
+    sh:property [
+        sh:path rhp:postalCode ;
+        sh:name "Postal Code" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+
+    sh:property [
+        sh:path rhp:city ;
+        sh:name "City" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+
+    sh:property [
+        sh:path rhp:state ;
+        sh:name "State" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+
+    sh:property [
+        sh:path rhp:phoneNumber ;
+        sh:name "Phone Number" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:pattern "^\\+?[0-9\\-\\s()]+$" ;
+        sh:message "Phone number should contain only digits, spaces, hyphens, parentheses, and optional leading +"
+    ] ;
+
+    sh:property [
+        sh:path rhp:faxNumber ;
+        sh:name "Fax Number" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+
+    # ============================================
+    # OPTIONAL FIELDS - Company
+    # ============================================
+
+    sh:property [
+        sh:path rhp:company ;
+        sh:name "Company" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+
+    sh:property [
+        sh:path rhp:companyDisplay ;
+        sh:name "Company Display" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+
+    sh:property [
+        sh:path rhp:jobTitle ;
+        sh:name "Job Title" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+
+    sh:property [
+        sh:path rhp:department ;
+        sh:name "Department" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+
+    sh:property [
+        sh:path rhp:industry ;
+        sh:name "Industry" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+
+    sh:property [
+        sh:path rhp:companyAddress ;
+        sh:name "Company Address" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+
+    # ============================================
+    # OPTIONAL FIELDS - Profile Details
+    # ============================================
+
+    sh:property [
+        sh:path rhp:profileImage ;
+        sh:name "Profile Image" ;
+        sh:or (
+            [ sh:datatype xsd:anyURI ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+
+    sh:property [
+        sh:path rhp:experienceLevel ;
+        sh:name "Experience Level" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:in ("Beginner" "Intermediate" "Advanced" "Expert")
+    ] ;
+
+    # Multi-value fields (can have multiple values)
+    sh:property [
+        sh:path rhp:certifications ;
+        sh:name "Certifications" ;
+        sh:datatype xsd:string
+    ] ;
+
+    sh:property [
+        sh:path rhp:badges ;
+        sh:name "Badges" ;
+        sh:datatype xsd:string
+    ] ;
+
+    sh:property [
+        sh:path rhp:productsFollowing ;
+        sh:name "Products Following" ;
+        sh:datatype xsd:string
+    ] ;
+
+    sh:property [
+        sh:path rhp:technologyInterests ;
+        sh:name "Technology Interests" ;
+        sh:datatype xsd:string
+    ] ;
+
+    sh:property [
+        sh:path rhp:topicInterests ;
+        sh:name "Topic Interests" ;
+        sh:datatype xsd:string
+    ] ;
+
+    # ============================================
+    # OPTIONAL FIELDS - Internal Data
+    # ============================================
+
+    sh:property [
+        sh:path rhp:journeyStage ;
+        sh:name "Journey Stage" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1
+    ] ;
+
+    sh:property [
+        sh:path rhp:subscriptionLevel ;
+        sh:name "Subscription Level" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:in ("Free" "Developer" "Academic" "Standard" "Premium" "Enterprise")
+    ] ;
+
+    sh:property [
+        sh:path rhp:technologiesUsed ;
+        sh:name "Technologies Used" ;
+        sh:datatype xsd:string
+    ] ;
+
+    # ============================================
+    # OPTIONAL FIELDS - Languages
+    # ============================================
+
+    sh:property [
+        sh:path rhp:primaryLanguage ;
+        sh:name "Primary Language" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:pattern "^[a-z]{2}$" ;
+        sh:message "Language code should be a 2-letter ISO 639-1 code"
+    ] ;
+
+    sh:property [
+        sh:path rhp:secondaryLanguage ;
+        sh:name "Secondary Language" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:pattern "^[a-z]{2}$"
+    ] ;
+
+    # ============================================
+    # OPTIONAL FIELDS - Site Theme
+    # ============================================
+
+    sh:property [
+        sh:path rhp:defaultColorScheme ;
+        sh:name "Default Color Scheme" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:in ("light" "dark" "system")
+    ] ;
+
+    sh:property [
+        sh:path rhp:siteThemeRedhat ;
+        sh:name "redhat.com Theme" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:in ("default" "light" "dark")
+    ] ;
+
+    sh:property [
+        sh:path rhp:siteThemeDocs ;
+        sh:name "docs.redhat.com Theme" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:in ("default" "light" "dark")
+    ] ;
+
+    sh:property [
+        sh:path rhp:siteThemeConsole ;
+        sh:name "console.redhat.com Theme" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:in ("default" "light" "dark")
+    ] ;
+
+    sh:property [
+        sh:path rhp:siteThemeAccess ;
+        sh:name "access.redhat.com Theme" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:in ("default" "light" "dark")
+    ] ;
+
+    sh:property [
+        sh:path rhp:siteThemeConnect ;
+        sh:name "connect.redhat.com Theme" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:in ("default" "light" "dark")
+    ] ;
+
+    # ============================================
+    # OPTIONAL FIELDS - Workflow
+    # ============================================
+
+    sh:property [
+        sh:path rhp:defaultLandingPage ;
+        sh:name "Default Landing Page" ;
+        sh:or (
+            [ sh:datatype xsd:anyURI ]
+            [ sh:datatype xsd:string ]
+        ) ;
+        sh:maxCount 1
+    ] ;
+
+    sh:property [
+        sh:path rhp:textFormat ;
+        sh:name "Text Format" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:in ("plain" "markdown" "html")
+    ] ;
+
+    sh:property [
+        sh:path rhp:fileDownloadFormat ;
+        sh:name "File Download Format" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:in ("pdf" "epub" "html")
+    ] ;
+
+    sh:property [
+        sh:path rhp:preferredEncoding ;
+        sh:name "Preferred Encoding" ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:in ("utf-8" "utf-16" "iso-8859-1")
+    ] ;
+
+    # ============================================
+    # OPTIONAL FIELDS - Communication Preferences
+    # ============================================
+
+    sh:property [
+        sh:path rhp:docsPreferences ;
+        sh:name "Documentation Preferences" ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+
+    sh:property [
+        sh:path rhp:consolePreferences ;
+        sh:name "Console Preferences" ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+
+    sh:property [
+        sh:path rhp:tvPreferences ;
+        sh:name "Red Hat TV Preferences" ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+
+    sh:property [
+        sh:path rhp:portalPreferences ;
+        sh:name "Customer Portal Preferences" ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+
+    sh:property [
+        sh:path rhp:partnerPreferences ;
+        sh:name "Partner Connect Preferences" ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] ;
+
+    sh:property [
+        sh:path rhp:eventsPreferences ;
+        sh:name "Events Preferences" ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1
+    ] .

@@ -1,0 +1,150 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rhp: <http://redhat.com/profile#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix as: <https://www.w3.org/ns/activitystreams#> .
+
+<http://redhat.com/users/marcus-johnson> a rhp:RedHatProfile, foaf:Person ;
+    # Login
+    rhp:username "mjohnson" ;
+    rhp:email "marcus.johnson@enterprise.io" ;
+
+    # Personal Information
+    rhp:greeting "Mr." ;
+    rhp:firstName "Marcus" ;
+    rhp:lastName "Johnson" ;
+    foaf:name "Marcus Johnson" ;
+    rhp:bio "IT Director focused on enterprise transformation and hybrid cloud strategies. Leading digital initiatives for Fortune 500 companies." ;
+    rhp:country "United Kingdom" ;
+    rhp:addressLine1 "10 Canary Wharf" ;
+    rhp:addressLine2 "Floor 15" ;
+    rhp:postalCode "E14 5AB" ;
+    rhp:city "London" ;
+    rhp:state "England" ;
+    rhp:phoneNumber "+44-20-7946-0958" ;
+
+    # Company
+    rhp:company "Enterprise Solutions Ltd" ;
+    rhp:companyDisplay "Enterprise Solutions" ;
+    rhp:jobTitle "IT Director" ;
+    rhp:department "Information Technology" ;
+    rhp:industry "Financial Services" ;
+    rhp:companyAddress "10 Canary Wharf, London E14 5AB, UK" ;
+
+    # Profile Details
+    rhp:profileImage "https://randomuser.me/api/portraits/men/32.jpg" ;
+    foaf:img "https://randomuser.me/api/portraits/men/32.jpg" ;
+    rhp:certifications "RHCA", "ITIL Master", "PMP" ;
+    rhp:badges "Enterprise Architect", "Cloud Strategist" ;
+    rhp:experienceLevel "Expert" ;
+    rhp:productsFollowing "RHEL", "Satellite", "Insights" ;
+    rhp:technologyInterests "Hybrid Cloud", "Security", "Compliance" ;
+    rhp:topicInterests "Digital Transformation", "IT Governance", "Risk Management" ;
+
+    # Internal Data
+    rhp:journeyStage "Champion" ;
+    rhp:subscriptionLevel "Enterprise" ;
+    rhp:technologiesUsed "RHEL", "Satellite", "Red Hat Insights", "Ansible" ;
+
+    # Languages
+    rhp:primaryLanguage "en" ;
+    rhp:secondaryLanguage "fr" ;
+
+    # Site Theme
+    rhp:defaultColorScheme "light" ;
+    rhp:siteThemeRedhat "light" ;
+    rhp:siteThemeDocs "light" ;
+    rhp:siteThemeConsole "light" ;
+    rhp:siteThemeAccess "light" ;
+    rhp:siteThemeConnect "light" ;
+
+    # Workflow
+    rhp:defaultLandingPage "https://access.redhat.com" ;
+    rhp:textFormat "html" ;
+    rhp:fileDownloadFormat "pdf" ;
+    rhp:preferredEncoding "utf-8" ;
+
+    # Communication Preferences
+    rhp:docsPreferences true ;
+    rhp:consolePreferences true ;
+    rhp:tvPreferences true ;
+    rhp:portalPreferences true ;
+    rhp:partnerPreferences true ;
+    rhp:eventsPreferences true ;
+
+    # FOAF Social Connections
+    foaf:knows <http://redhat.com/users/alice-chen> ;
+    foaf:knows <http://redhat.com/users/hans-mueller> ;
+    foaf:knows <http://redhat.com/users/sarah-oconnor> ;
+    rhp:colleague <http://redhat.com/users/hans-mueller> ;
+    rhp:mentee <http://redhat.com/users/priya-sharma> ;
+
+    # ActivityPub Inbox
+    rhp:inbox <http://redhat.com/users/marcus-johnson/inbox> ;
+    # ActivityPub Outbox
+    rhp:outbox <http://redhat.com/users/marcus-johnson/outbox> .
+
+# Marcus's Inbox (received activities)
+<http://redhat.com/users/marcus-johnson/inbox> a as:OrderedCollection ;
+    as:totalItems 3 ;
+    as:orderedItems (
+        <http://redhat.com/activities/inbox-marcus-1>
+        <http://redhat.com/activities/inbox-marcus-2>
+        <http://redhat.com/activities/inbox-marcus-3>
+    ) .
+
+<http://redhat.com/activities/inbox-marcus-1> a as:Create ;
+    as:actor <http://redhat.com/users/alice-chen> ;
+    as:object [
+        a as:Article ;
+        as:name "Kubernetes Best Practices for Enterprise"
+    ] ;
+    as:published "2024-01-08T10:05:00Z"^^xsd:dateTime ;
+    as:summary "Alice Chen published a new article" .
+
+<http://redhat.com/activities/inbox-marcus-2> a as:Follow ;
+    as:actor <http://redhat.com/users/hans-mueller> ;
+    as:object <http://redhat.com/users/marcus-johnson> ;
+    as:published "2024-01-09T08:15:00Z"^^xsd:dateTime ;
+    as:summary "Hans Mueller started following you" .
+
+<http://redhat.com/activities/inbox-marcus-3> a as:Create ;
+    as:actor <http://redhat.com/users/sarah-oconnor> ;
+    as:object [
+        a as:Note ;
+        as:content "Would you be interested in speaking at our university's IT leadership symposium?"
+    ] ;
+    as:published "2024-01-13T15:30:00Z"^^xsd:dateTime ;
+    as:summary "Sarah O'Connor sent you a message" .
+
+# Marcus's Outbox (sent activities)
+<http://redhat.com/users/marcus-johnson/outbox> a as:OrderedCollection ;
+    as:totalItems 3 ;
+    as:orderedItems (
+        <http://redhat.com/activities/outbox-marcus-1>
+        <http://redhat.com/activities/outbox-marcus-2>
+        <http://redhat.com/activities/outbox-marcus-3>
+    ) .
+
+<http://redhat.com/activities/outbox-marcus-1> a as:Like ;
+    as:actor <http://redhat.com/users/marcus-johnson> ;
+    as:object <http://redhat.com/articles/kubernetes-best-practices> ;
+    as:published "2024-01-12T14:22:00Z"^^xsd:dateTime ;
+    as:summary "Liked article: Kubernetes Best Practices for Enterprise" .
+
+<http://redhat.com/activities/outbox-marcus-2> a as:Follow ;
+    as:actor <http://redhat.com/users/marcus-johnson> ;
+    as:object <http://redhat.com/users/priya-sharma> ;
+    as:published "2024-01-11T09:45:00Z"^^xsd:dateTime ;
+    as:summary "Started following Priya Sharma" .
+
+<http://redhat.com/activities/outbox-marcus-3> a as:Announce ;
+    as:actor <http://redhat.com/users/marcus-johnson> ;
+    as:object [
+        a as:Event ;
+        as:name "Enterprise IT Summit London 2024" ;
+        as:startTime "2024-03-15T09:00:00Z"^^xsd:dateTime
+    ] ;
+    as:published "2024-01-14T12:00:00Z"^^xsd:dateTime ;
+    as:summary "Shared: Enterprise IT Summit London 2024" .

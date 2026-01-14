@@ -1,0 +1,152 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rhp: <http://redhat.com/profile#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix as: <https://www.w3.org/ns/activitystreams#> .
+
+<http://redhat.com/users/hans-mueller> a rhp:RedHatProfile, foaf:Person ;
+    # Login
+    rhp:username "hmueller" ;
+    rhp:email "hans.mueller@manufacturing.de" ;
+
+    # Personal Information
+    rhp:greeting "Dr." ;
+    rhp:firstName "Hans" ;
+    rhp:lastName "Mueller" ;
+    foaf:name "Hans Mueller" ;
+    rhp:bio "Systems architect specializing in industrial automation and edge computing. Bridging IT and OT for smart manufacturing." ;
+    rhp:country "Germany" ;
+    rhp:addressLine1 "Industriestrasse 88" ;
+    rhp:addressLine2 "" ;
+    rhp:postalCode "80339" ;
+    rhp:city "Munich" ;
+    rhp:state "Bavaria" ;
+    rhp:phoneNumber "+49-89-1234-5678" ;
+
+    # Company
+    rhp:company "Industrie Automation GmbH" ;
+    rhp:companyDisplay "Industrie Automation" ;
+    rhp:jobTitle "Chief Systems Architect" ;
+    rhp:department "Research & Development" ;
+    rhp:industry "Manufacturing" ;
+    rhp:companyAddress "Industriestrasse 88, 80339 Munich, Germany" ;
+
+    # Profile Details
+    rhp:profileImage "https://randomuser.me/api/portraits/men/52.jpg" ;
+    foaf:img "https://randomuser.me/api/portraits/men/52.jpg" ;
+    rhp:certifications "RHCE", "RHCA", "Azure IoT Developer" ;
+    rhp:badges "Edge Computing Pioneer", "Industry 4.0 Expert" ;
+    rhp:experienceLevel "Expert" ;
+    rhp:productsFollowing "RHEL for Edge", "MicroShift", "Device Edge" ;
+    rhp:technologyInterests "Edge Computing", "IoT", "Real-time Systems" ;
+    rhp:topicInterests "Industry 4.0", "Smart Manufacturing", "Predictive Maintenance" ;
+
+    # Internal Data
+    rhp:journeyStage "Innovator" ;
+    rhp:subscriptionLevel "Premium" ;
+    rhp:technologiesUsed "RHEL for Edge", "MicroShift", "Ansible" ;
+
+    # Languages
+    rhp:primaryLanguage "de" ;
+    rhp:secondaryLanguage "en" ;
+
+    # Site Theme
+    rhp:defaultColorScheme "light" ;
+    rhp:siteThemeRedhat "light" ;
+    rhp:siteThemeDocs "light" ;
+    rhp:siteThemeConsole "default" ;
+    rhp:siteThemeAccess "light" ;
+    rhp:siteThemeConnect "default" ;
+
+    # Workflow
+    rhp:defaultLandingPage "https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux/edge-computing" ;
+    rhp:textFormat "plain" ;
+    rhp:fileDownloadFormat "pdf" ;
+    rhp:preferredEncoding "utf-8" ;
+
+    # Communication Preferences
+    rhp:docsPreferences true ;
+    rhp:consolePreferences false ;
+    rhp:tvPreferences false ;
+    rhp:portalPreferences true ;
+    rhp:partnerPreferences true ;
+    rhp:eventsPreferences true ;
+
+    # FOAF Social Connections
+    foaf:knows <http://redhat.com/users/alice-chen> ;
+    foaf:knows <http://redhat.com/users/marcus-johnson> ;
+    foaf:knows <http://redhat.com/users/sarah-oconnor> ;
+    rhp:colleague <http://redhat.com/users/marcus-johnson> ;
+    rhp:collaborator <http://redhat.com/users/alice-chen> ;
+    rhp:collaborator <http://redhat.com/users/sarah-oconnor> ;
+
+    # ActivityPub Inbox
+    rhp:inbox <http://redhat.com/users/hans-mueller/inbox> ;
+    # ActivityPub Outbox
+    rhp:outbox <http://redhat.com/users/hans-mueller/outbox> .
+
+# Hans's Inbox (received activities)
+<http://redhat.com/users/hans-mueller/inbox> a as:OrderedCollection ;
+    as:totalItems 3 ;
+    as:orderedItems (
+        <http://redhat.com/activities/inbox-hans-1>
+        <http://redhat.com/activities/inbox-hans-2>
+        <http://redhat.com/activities/inbox-hans-3>
+    ) .
+
+<http://redhat.com/activities/inbox-hans-1> a as:Announce ;
+    as:actor <http://redhat.com/users/alice-chen> ;
+    as:object <http://redhat.com/events/devops-summit-2024> ;
+    as:published "2024-01-14T09:05:00Z"^^xsd:dateTime ;
+    as:summary "Alice Chen shared: DevOps Summit 2024" .
+
+<http://redhat.com/activities/inbox-hans-2> a as:Create ;
+    as:actor <http://redhat.com/users/sarah-oconnor> ;
+    as:object [
+        a as:Note ;
+        as:content "Your edge computing research paper is fascinating! Would love to discuss HPC applications for industrial IoT."
+    ] ;
+    as:published "2024-01-13T10:30:00Z"^^xsd:dateTime ;
+    as:summary "Sarah O'Connor sent you a message" .
+
+<http://redhat.com/activities/inbox-hans-3> a as:Like ;
+    as:actor <http://redhat.com/users/marcus-johnson> ;
+    as:object <http://redhat.com/articles/edge-computing-manufacturing> ;
+    as:published "2024-01-12T11:00:00Z"^^xsd:dateTime ;
+    as:summary "Marcus Johnson liked your article 'Edge Computing in Manufacturing'" .
+
+# Hans's Outbox (sent activities)
+<http://redhat.com/users/hans-mueller/outbox> a as:OrderedCollection ;
+    as:totalItems 3 ;
+    as:orderedItems (
+        <http://redhat.com/activities/outbox-hans-1>
+        <http://redhat.com/activities/outbox-hans-2>
+        <http://redhat.com/activities/outbox-hans-3>
+    ) .
+
+<http://redhat.com/activities/outbox-hans-1> a as:Create ;
+    as:actor <http://redhat.com/users/hans-mueller> ;
+    as:object [
+        a as:Article ;
+        as:name "Edge Computing in Manufacturing: A Practical Guide" ;
+        as:url "http://redhat.com/articles/edge-computing-manufacturing"
+    ] ;
+    as:published "2024-01-10T14:00:00Z"^^xsd:dateTime ;
+    as:summary "Published article: Edge Computing in Manufacturing" .
+
+<http://redhat.com/activities/outbox-hans-2> a as:Follow ;
+    as:actor <http://redhat.com/users/hans-mueller> ;
+    as:object <http://redhat.com/users/marcus-johnson> ;
+    as:published "2024-01-09T08:15:00Z"^^xsd:dateTime ;
+    as:summary "Started following Marcus Johnson" .
+
+<http://redhat.com/activities/outbox-hans-3> a as:Create ;
+    as:actor <http://redhat.com/users/hans-mueller> ;
+    as:object [
+        a as:Note ;
+        as:content "Great presentation on GitOps at the summit! Would love to collaborate on edge computing use cases."
+    ] ;
+    as:target <http://redhat.com/users/alice-chen> ;
+    as:published "2024-01-15T11:45:00Z"^^xsd:dateTime ;
+    as:summary "Sent message to Alice Chen" .

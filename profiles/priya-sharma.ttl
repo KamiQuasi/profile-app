@@ -1,0 +1,151 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rhp: <http://redhat.com/profile#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix as: <https://www.w3.org/ns/activitystreams#> .
+
+<http://redhat.com/users/priya-sharma> a rhp:RedHatProfile, foaf:Person ;
+    # Login
+    rhp:username "psharma" ;
+    rhp:email "priya.sharma@startup.dev" ;
+
+    # Personal Information
+    rhp:greeting "Ms." ;
+    rhp:firstName "Priya" ;
+    rhp:lastName "Sharma" ;
+    foaf:name "Priya Sharma" ;
+    rhp:bio "Full-stack developer and open source contributor. Love building scalable applications with modern cloud technologies." ;
+    rhp:country "India" ;
+    rhp:addressLine1 "42 Tech Park" ;
+    rhp:addressLine2 "Building C" ;
+    rhp:postalCode "560001" ;
+    rhp:city "Bangalore" ;
+    rhp:state "Karnataka" ;
+    rhp:phoneNumber "+91-80-4567-8901" ;
+
+    # Company
+    rhp:company "CloudStart Technologies" ;
+    rhp:companyDisplay "CloudStart" ;
+    rhp:jobTitle "Senior Software Developer" ;
+    rhp:department "Engineering" ;
+    rhp:industry "Software Development" ;
+    rhp:companyAddress "42 Tech Park, Bangalore, Karnataka 560001" ;
+
+    # Profile Details
+    rhp:profileImage "https://randomuser.me/api/portraits/women/68.jpg" ;
+    foaf:img "https://randomuser.me/api/portraits/women/68.jpg" ;
+    rhp:certifications "RHCSA", "CKD", "MongoDB Developer" ;
+    rhp:badges "Open Source Contributor", "Community Builder" ;
+    rhp:experienceLevel "Advanced" ;
+    rhp:productsFollowing "Quarkus", "OpenShift", "Podman" ;
+    rhp:technologyInterests "Microservices", "Java", "Containers" ;
+    rhp:topicInterests "Open Source", "Developer Experience", "API Design" ;
+
+    # Internal Data
+    rhp:journeyStage "Developer" ;
+    rhp:subscriptionLevel "Developer" ;
+    rhp:technologiesUsed "Quarkus", "Podman", "OpenShift Developer Sandbox" ;
+
+    # Languages
+    rhp:primaryLanguage "en" ;
+    rhp:secondaryLanguage "hi" ;
+
+    # Site Theme
+    rhp:defaultColorScheme "system" ;
+    rhp:siteThemeRedhat "default" ;
+    rhp:siteThemeDocs "dark" ;
+    rhp:siteThemeConsole "dark" ;
+    rhp:siteThemeAccess "default" ;
+    rhp:siteThemeConnect "default" ;
+
+    # Workflow
+    rhp:defaultLandingPage "https://developers.redhat.com" ;
+    rhp:textFormat "markdown" ;
+    rhp:fileDownloadFormat "epub" ;
+    rhp:preferredEncoding "utf-8" ;
+
+    # Communication Preferences
+    rhp:docsPreferences true ;
+    rhp:consolePreferences true ;
+    rhp:tvPreferences true ;
+    rhp:portalPreferences false ;
+    rhp:partnerPreferences false ;
+    rhp:eventsPreferences true ;
+
+    # FOAF Social Connections
+    foaf:knows <http://redhat.com/users/alice-chen> ;
+    foaf:knows <http://redhat.com/users/marcus-johnson> ;
+    foaf:knows <http://redhat.com/users/sarah-oconnor> ;
+    rhp:mentee <http://redhat.com/users/alice-chen> ;
+    rhp:collaborator <http://redhat.com/users/sarah-oconnor> ;
+
+    # ActivityPub Inbox
+    rhp:inbox <http://redhat.com/users/priya-sharma/inbox> ;
+    # ActivityPub Outbox
+    rhp:outbox <http://redhat.com/users/priya-sharma/outbox> .
+
+# Priya's Inbox (received activities)
+<http://redhat.com/users/priya-sharma/inbox> a as:OrderedCollection ;
+    as:totalItems 3 ;
+    as:orderedItems (
+        <http://redhat.com/activities/inbox-priya-1>
+        <http://redhat.com/activities/inbox-priya-2>
+        <http://redhat.com/activities/inbox-priya-3>
+    ) .
+
+<http://redhat.com/activities/inbox-priya-1> a as:Create ;
+    as:actor <http://redhat.com/users/alice-chen> ;
+    as:object [
+        a as:Note ;
+        as:content "Your Quarkus contribution was merged! Great work on the performance improvements."
+    ] ;
+    as:published "2024-01-09T11:20:00Z"^^xsd:dateTime ;
+    as:summary "Alice Chen sent you a message" .
+
+<http://redhat.com/activities/inbox-priya-2> a as:Follow ;
+    as:actor <http://redhat.com/users/marcus-johnson> ;
+    as:object <http://redhat.com/users/priya-sharma> ;
+    as:published "2024-01-11T09:45:00Z"^^xsd:dateTime ;
+    as:summary "Marcus Johnson started following you" .
+
+<http://redhat.com/activities/inbox-priya-3> a as:Like ;
+    as:actor <http://redhat.com/users/sarah-oconnor> ;
+    as:object <http://redhat.com/code/quarkus-microservices-demo> ;
+    as:published "2024-01-14T16:00:00Z"^^xsd:dateTime ;
+    as:summary "Sarah O'Connor liked your repository 'quarkus-microservices-demo'" .
+
+# Priya's Outbox (sent activities)
+<http://redhat.com/users/priya-sharma/outbox> a as:OrderedCollection ;
+    as:totalItems 3 ;
+    as:orderedItems (
+        <http://redhat.com/activities/outbox-priya-1>
+        <http://redhat.com/activities/outbox-priya-2>
+        <http://redhat.com/activities/outbox-priya-3>
+    ) .
+
+<http://redhat.com/activities/outbox-priya-1> a as:Follow ;
+    as:actor <http://redhat.com/users/priya-sharma> ;
+    as:object <http://redhat.com/users/alice-chen> ;
+    as:published "2024-01-10T09:30:00Z"^^xsd:dateTime ;
+    as:summary "Started following Alice Chen" .
+
+<http://redhat.com/activities/outbox-priya-2> a as:Create ;
+    as:actor <http://redhat.com/users/priya-sharma> ;
+    as:object [
+        a as:Document ;
+        as:name "Quarkus Microservices Demo" ;
+        as:url "http://redhat.com/code/quarkus-microservices-demo"
+    ] ;
+    as:published "2024-01-12T10:00:00Z"^^xsd:dateTime ;
+    as:summary "Created repository: quarkus-microservices-demo" .
+
+<http://redhat.com/activities/outbox-priya-3> a as:Announce ;
+    as:actor <http://redhat.com/users/priya-sharma> ;
+    as:object [
+        a as:Event ;
+        as:name "Bangalore Developer Meetup" ;
+        as:startTime "2024-02-01T18:00:00Z"^^xsd:dateTime
+    ] ;
+    as:published "2024-01-15T08:30:00Z"^^xsd:dateTime ;
+    as:summary "Shared: Bangalore Developer Meetup - Speaking about Quarkus" .

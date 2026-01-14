@@ -1,0 +1,566 @@
+/* Red Hat Profile Demo Styles */
+:root {
+  --rh-color-brand-red-on-light: #ee0000;
+  --rh-color-surface-darkest: #151515;
+  --rh-color-surface-dark: #292929;
+  --rh-color-surface-light: #f5f5f5;
+  --rh-color-surface-lightest: #ffffff;
+  --rh-color-text-primary-on-light: #151515;
+  --rh-color-text-secondary-on-light: #4d4d4d;
+  --rh-color-border-subtle-on-light: #d2d2d2;
+  --rh-space-lg: 24px;
+  --rh-space-md: 16px;
+  --rh-space-sm: 8px;
+  --rh-space-xl: 32px;
+  --rh-space-2xl: 48px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Red Hat Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background-color: var(--rh-color-surface-light);
+  color: var(--rh-color-text-primary-on-light);
+  line-height: 1.5;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header Styles */
+.app-header {
+  background-color: var(--rh-color-surface-darkest);
+  color: white;
+  padding: var(--rh-space-md) var(--rh-space-xl);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--rh-space-md);
+}
+
+.logo h1 {
+  font-family: 'Red Hat Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.profile-selector {
+  display: flex;
+  align-items: center;
+  gap: var(--rh-space-sm);
+}
+
+.profile-selector label {
+  font-size: 0.875rem;
+  color: #ccc;
+}
+
+.profile-selector select {
+  padding: var(--rh-space-sm) var(--rh-space-md);
+  border-radius: 4px;
+  border: 1px solid #666;
+  background-color: var(--rh-color-surface-dark);
+  color: white;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.profile-selector select:hover {
+  border-color: var(--rh-color-brand-red-on-light);
+}
+
+/* Main Layout */
+.main-layout {
+  display: flex;
+  flex: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  padding: var(--rh-space-xl);
+  gap: var(--rh-space-xl);
+}
+
+/* Sidebar */
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+}
+
+rh-navigation-vertical {
+  position: sticky;
+  top: 100px;
+}
+
+rh-navigation-link {
+  display: block;
+}
+
+rh-navigation-link[active] {
+  font-weight: 600;
+}
+
+/* Content Area */
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+rh-card {
+  --rh-card-background-color: var(--rh-color-surface-lightest);
+}
+
+rh-card h2 {
+  font-family: 'Red Hat Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--rh-color-text-primary-on-light);
+}
+
+#field-container {
+  padding: var(--rh-space-md) 0;
+}
+
+/* Field Styles */
+.field-container {
+  margin-bottom: var(--rh-space-lg);
+}
+
+.field-container label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: var(--rh-space-sm);
+  color: var(--rh-color-text-primary-on-light);
+}
+
+.field-container input,
+.field-container select,
+.field-container textarea {
+  width: 100%;
+  padding: var(--rh-space-sm) var(--rh-space-md);
+  border: 1px solid var(--rh-color-border-subtle-on-light);
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: inherit;
+  background-color: var(--rh-color-surface-lightest);
+  color: var(--rh-color-text-primary-on-light);
+}
+
+.field-container input:focus,
+.field-container select:focus,
+.field-container textarea:focus {
+  outline: 2px solid var(--rh-color-brand-red-on-light);
+  outline-offset: 2px;
+  border-color: var(--rh-color-brand-red-on-light);
+}
+
+.field-container input[readonly] {
+  background-color: var(--rh-color-surface-light);
+  cursor: not-allowed;
+}
+
+.field-container textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Field Header with Visibility Toggle */
+.field-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--rh-space-sm);
+}
+
+.field-header label {
+  margin-bottom: 0;
+}
+
+/* Visibility Toggle */
+.visibility-toggle {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.visibility-toggle rh-switch {
+  --rh-switch-size: small;
+}
+
+/* Switch label group for communication preferences */
+.switch-label-group {
+  display: flex;
+  align-items: center;
+  gap: var(--rh-space-md);
+}
+
+.switch-container .field-header {
+  margin-bottom: 0;
+}
+
+/* Avatar Container */
+.avatar-container {
+  display: flex;
+  align-items: center;
+  gap: var(--rh-space-lg);
+}
+
+.avatar-container rh-avatar {
+  --rh-avatar-size: 80px;
+}
+
+.avatar-container input {
+  flex: 1;
+}
+
+/* Chip/Tag Groups */
+.chip-group,
+.badge-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rh-space-sm);
+}
+
+rh-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rh-space-sm);
+}
+
+/* Switch Container */
+.switch-container {
+  display: flex;
+  align-items: center;
+  gap: var(--rh-space-md);
+  padding: var(--rh-space-sm) 0;
+}
+
+/* Tile Group */
+rh-tile-group {
+  display: flex;
+  gap: var(--rh-space-md);
+}
+
+rh-tile {
+  flex: 1;
+}
+
+/* Loading State */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--rh-space-2xl);
+}
+
+/* Field Group Sections */
+.field-section {
+  margin-bottom: var(--rh-space-xl);
+  padding-bottom: var(--rh-space-lg);
+  border-bottom: 1px solid var(--rh-color-border-subtle-on-light);
+}
+
+.field-section:last-child {
+  border-bottom: none;
+}
+
+.field-section h3 {
+  font-family: 'Red Hat Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--rh-color-text-secondary-on-light);
+  margin-bottom: var(--rh-space-lg);
+}
+
+/* Footer */
+.app-footer {
+  background-color: var(--rh-color-surface-darkest);
+  color: white;
+  padding: var(--rh-space-lg) var(--rh-space-xl);
+  text-align: center;
+}
+
+/* Two-column field layout */
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--rh-space-lg);
+}
+
+@media (max-width: 768px) {
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+  .main-layout {
+    flex-direction: column;
+    padding: var(--rh-space-lg);
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  rh-navigation-vertical {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    gap: var(--rh-space-md);
+    text-align: center;
+  }
+
+  .logo {
+    justify-content: center;
+  }
+}
+
+/* Activity Page Styles */
+.activity-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rh-space-xl);
+}
+
+.activity-section {
+  margin-bottom: var(--rh-space-lg);
+}
+
+.activity-section h3 {
+  font-family: 'Red Hat Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--rh-color-text-primary-on-light);
+  margin-bottom: var(--rh-space-lg);
+  padding-bottom: var(--rh-space-sm);
+  border-bottom: 2px solid var(--rh-color-brand-red-on-light);
+}
+
+/* Connections Grid */
+.connections-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: var(--rh-space-lg);
+}
+
+.connection-card {
+  background-color: var(--rh-color-surface-light);
+  border: 1px solid var(--rh-color-border-subtle-on-light);
+  border-radius: 8px;
+  padding: var(--rh-space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--rh-space-md);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.connection-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.connection-card rh-avatar {
+  --rh-avatar-size: 64px;
+}
+
+.connection-card .connection-name {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--rh-color-text-primary-on-light);
+}
+
+.connection-card .connection-type {
+  font-size: 0.875rem;
+  color: var(--rh-color-text-secondary-on-light);
+}
+
+.connection-card rh-badge {
+  margin-top: var(--rh-space-sm);
+}
+
+/* Activity List */
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rh-space-md);
+}
+
+.activity-item {
+  background-color: var(--rh-color-surface-lightest);
+  border: 1px solid var(--rh-color-border-subtle-on-light);
+  border-radius: 8px;
+  padding: var(--rh-space-lg);
+  display: flex;
+  gap: var(--rh-space-md);
+  align-items: flex-start;
+  transition: box-shadow 0.2s ease;
+}
+
+.activity-item:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.activity-item rh-avatar {
+  --rh-avatar-size: 48px;
+  flex-shrink: 0;
+}
+
+.activity-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.activity-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--rh-space-md);
+  margin-bottom: var(--rh-space-sm);
+}
+
+.activity-actor {
+  font-weight: 600;
+  color: var(--rh-color-text-primary-on-light);
+}
+
+.activity-type {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--rh-color-text-secondary-on-light);
+  background-color: var(--rh-color-surface-light);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.activity-type.create {
+  background-color: #e7f5e7;
+  color: #2e7d32;
+}
+
+.activity-type.follow {
+  background-color: #e3f2fd;
+  color: #1565c0;
+}
+
+.activity-type.like {
+  background-color: #fce4ec;
+  color: #c62828;
+}
+
+.activity-type.announce {
+  background-color: #fff3e0;
+  color: #e65100;
+}
+
+.activity-summary {
+  color: var(--rh-color-text-primary-on-light);
+  margin-bottom: var(--rh-space-sm);
+  line-height: 1.4;
+}
+
+.activity-message {
+  background-color: var(--rh-color-surface-light);
+  padding: var(--rh-space-md);
+  border-radius: 4px;
+  font-style: italic;
+  color: var(--rh-color-text-secondary-on-light);
+  margin-top: var(--rh-space-sm);
+  border-left: 3px solid var(--rh-color-brand-red-on-light);
+}
+
+.activity-date {
+  font-size: 0.875rem;
+  color: var(--rh-color-text-secondary-on-light);
+  margin-top: var(--rh-space-sm);
+}
+
+.activity-object {
+  display: flex;
+  align-items: center;
+  gap: var(--rh-space-sm);
+  margin-top: var(--rh-space-sm);
+  padding: var(--rh-space-sm) var(--rh-space-md);
+  background-color: var(--rh-color-surface-light);
+  border-radius: 4px;
+}
+
+.activity-object-name {
+  font-weight: 500;
+  color: var(--rh-color-text-primary-on-light);
+}
+
+.activity-object-type {
+  font-size: 0.75rem;
+  color: var(--rh-color-text-secondary-on-light);
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: var(--rh-space-2xl);
+  color: var(--rh-color-text-secondary-on-light);
+}
+
+.empty-state rh-icon {
+  --rh-icon-size: 48px;
+  margin-bottom: var(--rh-space-md);
+  opacity: 0.5;
+}
+
+/* Tabs styling for activity */
+rh-tabs {
+  margin-top: var(--rh-space-lg);
+}
+
+rh-tab-panel {
+  padding-top: var(--rh-space-lg);
+}
+
+/* Responsive adjustments for activity page */
+@media (max-width: 768px) {
+  .connections-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .activity-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .activity-item rh-avatar {
+    align-self: flex-start;
+  }
+
+  .activity-header {
+    flex-direction: column;
+    gap: var(--rh-space-sm);
+  }
+}

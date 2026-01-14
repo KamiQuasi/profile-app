@@ -1,0 +1,934 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rhp: <http://redhat.com/profile#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix schema: <http://schema.org/> .
+
+# RedHatProfile Class Definition
+rhp:RedHatProfile a rdfs:Class ;
+    rdfs:label "Red Hat Profile" ;
+    rdfs:comment "A user profile for Red Hat services" .
+
+# Property Metadata Classes
+rhp:PropertyMetadata a rdfs:Class ;
+    rdfs:label "Property Metadata" ;
+    rdfs:comment "Metadata for profile properties including visibility and rendering templates" .
+
+rhp:visibility a rdf:Property ;
+    rdfs:label "Visibility" ;
+    rdfs:comment "Controls whether a field is public or private" ;
+    rdfs:range xsd:string .
+
+rhp:htmlTemplate a rdf:Property ;
+    rdfs:label "HTML Template" ;
+    rdfs:comment "Template for rendering the field using RHDS elements" ;
+    rdfs:range xsd:string .
+
+rhp:fieldGroup a rdf:Property ;
+    rdfs:label "Field Group" ;
+    rdfs:comment "The group this field belongs to" ;
+    rdfs:range xsd:string .
+
+rhp:fieldOrder a rdf:Property ;
+    rdfs:label "Field Order" ;
+    rdfs:comment "Display order within the group" ;
+    rdfs:range xsd:integer .
+
+# Field Groups
+rhp:FieldGroup a rdfs:Class ;
+    rdfs:label "Field Group" .
+
+rhp:LoginGroup a rhp:FieldGroup ;
+    rdfs:label "Log-in" ;
+    rhp:groupOrder 1 .
+
+rhp:PersonalInfoGroup a rhp:FieldGroup ;
+    rdfs:label "Personal Information" ;
+    rhp:groupOrder 2 .
+
+rhp:CompanyGroup a rhp:FieldGroup ;
+    rdfs:label "Company" ;
+    rhp:groupOrder 3 .
+
+rhp:ProfileDetailsGroup a rhp:FieldGroup ;
+    rdfs:label "Profile Details" ;
+    rhp:groupOrder 4 .
+
+rhp:InternalDataGroup a rhp:FieldGroup ;
+    rdfs:label "Internal Data" ;
+    rhp:groupOrder 5 .
+
+rhp:LanguagesGroup a rhp:FieldGroup ;
+    rdfs:label "Languages" ;
+    rhp:groupOrder 6 .
+
+rhp:SiteThemeGroup a rhp:FieldGroup ;
+    rdfs:label "Site Theme" ;
+    rhp:groupOrder 7 .
+
+rhp:WorkflowGroup a rhp:FieldGroup ;
+    rdfs:label "Workflow" ;
+    rhp:groupOrder 8 .
+
+rhp:CommunicationPrefsGroup a rhp:FieldGroup ;
+    rdfs:label "Communication Preferences" ;
+    rhp:groupOrder 9 .
+
+# ============================================
+# LOGIN FIELDS
+# ============================================
+
+rhp:username a rdf:Property ;
+    rdfs:label "Username" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:LoginGroup ;
+    rhp:fieldOrder 1 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Username</label>
+  <input type="text" id="{{fieldId}}" value="{{value}}" readonly />
+</div>""" .
+
+rhp:email a rdf:Property ;
+    rdfs:label "Email" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:LoginGroup ;
+    rhp:fieldOrder 2 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Email</label>
+  <input type="email" id="{{fieldId}}" value="{{value}}" />
+</div>""" .
+
+# ============================================
+# PERSONAL INFORMATION FIELDS
+# ============================================
+
+rhp:greeting a rdf:Property ;
+    rdfs:label "Greeting/Title" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:PersonalInfoGroup ;
+    rhp:fieldOrder 1 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Greeting/Title</label>
+  <select id="{{fieldId}}">
+    <option value="">Select...</option>
+    <option value="Mr." {{#if (eq value "Mr.")}}selected{{/if}}>Mr.</option>
+    <option value="Ms." {{#if (eq value "Ms.")}}selected{{/if}}>Ms.</option>
+    <option value="Mrs." {{#if (eq value "Mrs.")}}selected{{/if}}>Mrs.</option>
+    <option value="Dr." {{#if (eq value "Dr.")}}selected{{/if}}>Dr.</option>
+  </select>
+</div>""" .
+
+rhp:firstName a rdf:Property ;
+    rdfs:label "First Name" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:PersonalInfoGroup ;
+    rhp:fieldOrder 2 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">First Name</label>
+  <input type="text" id="{{fieldId}}" value="{{value}}" />
+</div>""" .
+
+rhp:lastName a rdf:Property ;
+    rdfs:label "Last Name" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:PersonalInfoGroup ;
+    rhp:fieldOrder 3 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Last Name</label>
+  <input type="text" id="{{fieldId}}" value="{{value}}" />
+</div>""" .
+
+rhp:bio a rdf:Property ;
+    rdfs:label "Bio" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:PersonalInfoGroup ;
+    rhp:fieldOrder 4 ;
+    rhp:visibility "public" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Bio</label>
+  <textarea id="{{fieldId}}" rows="4">{{value}}</textarea>
+</div>""" .
+
+rhp:country a rdf:Property ;
+    rdfs:label "Country/Region" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:PersonalInfoGroup ;
+    rhp:fieldOrder 5 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Country/Region</label>
+  <input type="text" id="{{fieldId}}" value="{{value}}" />
+</div>""" .
+
+rhp:addressLine1 a rdf:Property ;
+    rdfs:label "Address Line 1" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:PersonalInfoGroup ;
+    rhp:fieldOrder 6 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Address Line 1</label>
+  <input type="text" id="{{fieldId}}" value="{{value}}" />
+</div>""" .
+
+rhp:addressLine2 a rdf:Property ;
+    rdfs:label "Address Line 2" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:PersonalInfoGroup ;
+    rhp:fieldOrder 7 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Address Line 2</label>
+  <input type="text" id="{{fieldId}}" value="{{value}}" />
+</div>""" .
+
+rhp:postalCode a rdf:Property ;
+    rdfs:label "Postal Code" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:PersonalInfoGroup ;
+    rhp:fieldOrder 8 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Postal Code</label>
+  <input type="text" id="{{fieldId}}" value="{{value}}" />
+</div>""" .
+
+rhp:city a rdf:Property ;
+    rdfs:label "City" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:PersonalInfoGroup ;
+    rhp:fieldOrder 9 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">City</label>
+  <input type="text" id="{{fieldId}}" value="{{value}}" />
+</div>""" .
+
+rhp:state a rdf:Property ;
+    rdfs:label "State" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:PersonalInfoGroup ;
+    rhp:fieldOrder 10 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">State</label>
+  <input type="text" id="{{fieldId}}" value="{{value}}" />
+</div>""" .
+
+rhp:phoneNumber a rdf:Property ;
+    rdfs:label "Phone Number" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:PersonalInfoGroup ;
+    rhp:fieldOrder 11 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Phone Number</label>
+  <input type="tel" id="{{fieldId}}" value="{{value}}" />
+</div>""" .
+
+rhp:faxNumber a rdf:Property ;
+    rdfs:label "Fax Number" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:PersonalInfoGroup ;
+    rhp:fieldOrder 12 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Fax Number</label>
+  <input type="tel" id="{{fieldId}}" value="{{value}}" />
+</div>""" .
+
+# ============================================
+# COMPANY FIELDS
+# ============================================
+
+rhp:company a rdf:Property ;
+    rdfs:label "Company" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:CompanyGroup ;
+    rhp:fieldOrder 1 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Company</label>
+  <input type="text" id="{{fieldId}}" value="{{value}}" />
+</div>""" .
+
+rhp:companyDisplay a rdf:Property ;
+    rdfs:label "Company Display" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:CompanyGroup ;
+    rhp:fieldOrder 2 ;
+    rhp:visibility "public" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Company Display Name</label>
+  <input type="text" id="{{fieldId}}" value="{{value}}" />
+</div>""" .
+
+rhp:jobTitle a rdf:Property ;
+    rdfs:label "Job Title" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:CompanyGroup ;
+    rhp:fieldOrder 3 ;
+    rhp:visibility "public" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Job Title</label>
+  <input type="text" id="{{fieldId}}" value="{{value}}" />
+</div>""" .
+
+rhp:department a rdf:Property ;
+    rdfs:label "Department" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:CompanyGroup ;
+    rhp:fieldOrder 4 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Department</label>
+  <input type="text" id="{{fieldId}}" value="{{value}}" />
+</div>""" .
+
+rhp:industry a rdf:Property ;
+    rdfs:label "Industry" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:CompanyGroup ;
+    rhp:fieldOrder 5 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Industry</label>
+  <input type="text" id="{{fieldId}}" value="{{value}}" />
+</div>""" .
+
+rhp:companyAddress a rdf:Property ;
+    rdfs:label "Company Address" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:CompanyGroup ;
+    rhp:fieldOrder 6 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Company Address</label>
+  <textarea id="{{fieldId}}" rows="3">{{value}}</textarea>
+</div>""" .
+
+# ============================================
+# PROFILE DETAILS FIELDS
+# ============================================
+
+rhp:profileImage a rdf:Property ;
+    rdfs:label "Profile Image" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:anyURI ;
+    rhp:fieldGroup rhp:ProfileDetailsGroup ;
+    rhp:fieldOrder 1 ;
+    rhp:visibility "public" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Profile Image</label>
+  <div class="avatar-container">
+    <rh-avatar name="{{fullName}}" src="{{value}}"></rh-avatar>
+    <input type="url" id="{{fieldId}}" value="{{value}}" placeholder="Image URL" />
+  </div>
+</div>""" .
+
+rhp:certifications a rdf:Property ;
+    rdfs:label "Certifications" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:ProfileDetailsGroup ;
+    rhp:fieldOrder 2 ;
+    rhp:visibility "public" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label>Certifications</label>
+  <div class="chip-group" id="{{fieldId}}">
+    {{#each values}}
+    <rh-chip>{{this}}</rh-chip>
+    {{/each}}
+  </div>
+</div>""" .
+
+rhp:badges a rdf:Property ;
+    rdfs:label "Badges" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:ProfileDetailsGroup ;
+    rhp:fieldOrder 3 ;
+    rhp:visibility "public" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label>Badges</label>
+  <div class="badge-group" id="{{fieldId}}">
+    {{#each values}}
+    <rh-badge>{{this}}</rh-badge>
+    {{/each}}
+  </div>
+</div>""" .
+
+rhp:experienceLevel a rdf:Property ;
+    rdfs:label "Experience Level" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:ProfileDetailsGroup ;
+    rhp:fieldOrder 4 ;
+    rhp:visibility "public" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Experience Level</label>
+  <select id="{{fieldId}}">
+    <option value="">Select...</option>
+    <option value="Beginner">Beginner</option>
+    <option value="Intermediate">Intermediate</option>
+    <option value="Advanced">Advanced</option>
+    <option value="Expert">Expert</option>
+  </select>
+</div>""" .
+
+rhp:productsFollowing a rdf:Property ;
+    rdfs:label "Products I'm Following" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:ProfileDetailsGroup ;
+    rhp:fieldOrder 5 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label>Products Following</label>
+  <rh-chip-group id="{{fieldId}}">
+    {{#each values}}
+    <rh-chip>{{this}}</rh-chip>
+    {{/each}}
+  </rh-chip-group>
+</div>""" .
+
+rhp:technologyInterests a rdf:Property ;
+    rdfs:label "Technology Interests" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:ProfileDetailsGroup ;
+    rhp:fieldOrder 6 ;
+    rhp:visibility "public" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label>Technology Interests</label>
+  <rh-chip-group id="{{fieldId}}">
+    {{#each values}}
+    <rh-chip>{{this}}</rh-chip>
+    {{/each}}
+  </rh-chip-group>
+</div>""" .
+
+rhp:topicInterests a rdf:Property ;
+    rdfs:label "Topic Interests" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:ProfileDetailsGroup ;
+    rhp:fieldOrder 7 ;
+    rhp:visibility "public" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label>Topic Interests</label>
+  <rh-chip-group id="{{fieldId}}">
+    {{#each values}}
+    <rh-chip>{{this}}</rh-chip>
+    {{/each}}
+  </rh-chip-group>
+</div>""" .
+
+# ============================================
+# INTERNAL DATA FIELDS
+# ============================================
+
+rhp:journeyStage a rdf:Property ;
+    rdfs:label "Journey Stage" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:InternalDataGroup ;
+    rhp:fieldOrder 1 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Journey Stage</label>
+  <input type="text" id="{{fieldId}}" value="{{value}}" readonly />
+</div>""" .
+
+rhp:subscriptionLevel a rdf:Property ;
+    rdfs:label "Subscription Level" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:InternalDataGroup ;
+    rhp:fieldOrder 2 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Subscription Level</label>
+  <rh-tag id="{{fieldId}}" color="blue">{{value}}</rh-tag>
+</div>""" .
+
+rhp:technologiesUsed a rdf:Property ;
+    rdfs:label "Technologies Used" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:InternalDataGroup ;
+    rhp:fieldOrder 3 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label>Technologies Used</label>
+  <rh-chip-group id="{{fieldId}}">
+    {{#each values}}
+    <rh-chip>{{this}}</rh-chip>
+    {{/each}}
+  </rh-chip-group>
+</div>""" .
+
+# ============================================
+# LANGUAGES FIELDS
+# ============================================
+
+rhp:primaryLanguage a rdf:Property ;
+    rdfs:label "Primary Language" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:LanguagesGroup ;
+    rhp:fieldOrder 1 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Primary Language</label>
+  <select id="{{fieldId}}">
+    <option value="">Select...</option>
+    <option value="en">English</option>
+    <option value="es">Spanish</option>
+    <option value="fr">French</option>
+    <option value="de">German</option>
+    <option value="ja">Japanese</option>
+    <option value="zh">Chinese</option>
+    <option value="ko">Korean</option>
+    <option value="pt">Portuguese</option>
+  </select>
+</div>""" .
+
+rhp:secondaryLanguage a rdf:Property ;
+    rdfs:label "Secondary Language" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:LanguagesGroup ;
+    rhp:fieldOrder 2 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Secondary Language</label>
+  <select id="{{fieldId}}">
+    <option value="">Select...</option>
+    <option value="en">English</option>
+    <option value="es">Spanish</option>
+    <option value="fr">French</option>
+    <option value="de">German</option>
+    <option value="ja">Japanese</option>
+    <option value="zh">Chinese</option>
+    <option value="ko">Korean</option>
+    <option value="pt">Portuguese</option>
+  </select>
+</div>""" .
+
+# ============================================
+# SITE THEME FIELDS
+# ============================================
+
+rhp:defaultColorScheme a rdf:Property ;
+    rdfs:label "Default Color Scheme" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:SiteThemeGroup ;
+    rhp:fieldOrder 1 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Default Color Scheme</label>
+  <rh-tile-group radio id="{{fieldId}}">
+    <rh-tile value="light">Light</rh-tile>
+    <rh-tile value="dark">Dark</rh-tile>
+    <rh-tile value="system">System</rh-tile>
+  </rh-tile-group>
+</div>""" .
+
+rhp:siteThemeRedhat a rdf:Property ;
+    rdfs:label "redhat.com Theme" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:SiteThemeGroup ;
+    rhp:fieldOrder 2 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">redhat.com</label>
+  <select id="{{fieldId}}">
+    <option value="default">Default</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </select>
+</div>""" .
+
+rhp:siteThemeDocs a rdf:Property ;
+    rdfs:label "docs.redhat.com Theme" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:SiteThemeGroup ;
+    rhp:fieldOrder 3 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">docs.redhat.com</label>
+  <select id="{{fieldId}}">
+    <option value="default">Default</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </select>
+</div>""" .
+
+rhp:siteThemeConsole a rdf:Property ;
+    rdfs:label "console.redhat.com Theme" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:SiteThemeGroup ;
+    rhp:fieldOrder 4 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">console.redhat.com</label>
+  <select id="{{fieldId}}">
+    <option value="default">Default</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </select>
+</div>""" .
+
+rhp:siteThemeAccess a rdf:Property ;
+    rdfs:label "access.redhat.com Theme" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:SiteThemeGroup ;
+    rhp:fieldOrder 5 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">access.redhat.com</label>
+  <select id="{{fieldId}}">
+    <option value="default">Default</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </select>
+</div>""" .
+
+rhp:siteThemeConnect a rdf:Property ;
+    rdfs:label "connect.redhat.com Theme" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:SiteThemeGroup ;
+    rhp:fieldOrder 6 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">connect.redhat.com</label>
+  <select id="{{fieldId}}">
+    <option value="default">Default</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </select>
+</div>""" .
+
+# ============================================
+# WORKFLOW FIELDS
+# ============================================
+
+rhp:defaultLandingPage a rdf:Property ;
+    rdfs:label "Default Landing Page" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:anyURI ;
+    rhp:fieldGroup rhp:WorkflowGroup ;
+    rhp:fieldOrder 1 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Default Landing Page</label>
+  <input type="url" id="{{fieldId}}" value="{{value}}" placeholder="https://..." />
+</div>""" .
+
+rhp:textFormat a rdf:Property ;
+    rdfs:label "Text Format" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:WorkflowGroup ;
+    rhp:fieldOrder 2 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Text Format</label>
+  <select id="{{fieldId}}">
+    <option value="plain">Plain Text</option>
+    <option value="markdown">Markdown</option>
+    <option value="html">HTML</option>
+  </select>
+</div>""" .
+
+rhp:fileDownloadFormat a rdf:Property ;
+    rdfs:label "File Download Format" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:WorkflowGroup ;
+    rhp:fieldOrder 3 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">File Download Format</label>
+  <select id="{{fieldId}}">
+    <option value="pdf">PDF</option>
+    <option value="epub">ePub</option>
+    <option value="html">HTML</option>
+  </select>
+</div>""" .
+
+rhp:preferredEncoding a rdf:Property ;
+    rdfs:label "Preferred Encoding" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:WorkflowGroup ;
+    rhp:fieldOrder 4 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <label for="{{fieldId}}">Preferred Encoding</label>
+  <select id="{{fieldId}}">
+    <option value="utf-8">UTF-8</option>
+    <option value="utf-16">UTF-16</option>
+    <option value="iso-8859-1">ISO-8859-1</option>
+  </select>
+</div>""" .
+
+# ============================================
+# COMMUNICATION PREFERENCES
+# ============================================
+
+rhp:docsPreferences a rdf:Property ;
+    rdfs:label "Documentation Preferences" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:boolean ;
+    rhp:fieldGroup rhp:CommunicationPrefsGroup ;
+    rhp:fieldOrder 1 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <rh-switch id="{{fieldId}}" {{#if value}}checked{{/if}}>
+    <span slot="on">Subscribed</span>
+    <span slot="off">Unsubscribed</span>
+  </rh-switch>
+  <label for="{{fieldId}}">Documentation Updates (docs.redhat.com)</label>
+</div>""" .
+
+rhp:consolePreferences a rdf:Property ;
+    rdfs:label "Console Preferences" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:boolean ;
+    rhp:fieldGroup rhp:CommunicationPrefsGroup ;
+    rhp:fieldOrder 2 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <rh-switch id="{{fieldId}}" {{#if value}}checked{{/if}}>
+    <span slot="on">Subscribed</span>
+    <span slot="off">Unsubscribed</span>
+  </rh-switch>
+  <label for="{{fieldId}}">Console Notifications (console.redhat.com)</label>
+</div>""" .
+
+rhp:tvPreferences a rdf:Property ;
+    rdfs:label "Red Hat TV Preferences" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:boolean ;
+    rhp:fieldGroup rhp:CommunicationPrefsGroup ;
+    rhp:fieldOrder 3 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <rh-switch id="{{fieldId}}" {{#if value}}checked{{/if}}>
+    <span slot="on">Subscribed</span>
+    <span slot="off">Unsubscribed</span>
+  </rh-switch>
+  <label for="{{fieldId}}">Red Hat TV Updates (tv.redhat.com)</label>
+</div>""" .
+
+rhp:portalPreferences a rdf:Property ;
+    rdfs:label "Customer Portal Preferences" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:boolean ;
+    rhp:fieldGroup rhp:CommunicationPrefsGroup ;
+    rhp:fieldOrder 4 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <rh-switch id="{{fieldId}}" {{#if value}}checked{{/if}}>
+    <span slot="on">Subscribed</span>
+    <span slot="off">Unsubscribed</span>
+  </rh-switch>
+  <label for="{{fieldId}}">Portal Notifications (access.redhat.com)</label>
+</div>""" .
+
+rhp:partnerPreferences a rdf:Property ;
+    rdfs:label "Partner Connect Preferences" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:boolean ;
+    rhp:fieldGroup rhp:CommunicationPrefsGroup ;
+    rhp:fieldOrder 5 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <rh-switch id="{{fieldId}}" {{#if value}}checked{{/if}}>
+    <span slot="on">Subscribed</span>
+    <span slot="off">Unsubscribed</span>
+  </rh-switch>
+  <label for="{{fieldId}}">Partner Updates (connect.redhat.com)</label>
+</div>""" .
+
+rhp:eventsPreferences a rdf:Property ;
+    rdfs:label "Events Preferences" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:boolean ;
+    rhp:fieldGroup rhp:CommunicationPrefsGroup ;
+    rhp:fieldOrder 6 ;
+    rhp:visibility "private" ;
+    rhp:htmlTemplate """<div class="field-container">
+  <rh-switch id="{{fieldId}}" {{#if value}}checked{{/if}}>
+    <span slot="on">Subscribed</span>
+    <span slot="off">Unsubscribed</span>
+  </rh-switch>
+  <label for="{{fieldId}}">Event Notifications (events.redhat.com)</label>
+</div>""" .
+
+# ============================================
+# ACTIVITYPUB VOCABULARY
+# Based on https://www.w3.org/TR/activitypub/
+# ============================================
+
+@prefix as: <https://www.w3.org/ns/activitystreams#> .
+
+# ActivityPub Actor properties for RedHatProfile
+rhp:inbox a rdf:Property ;
+    rdfs:label "Inbox" ;
+    rdfs:comment "ActivityPub inbox - contains received activities" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range as:OrderedCollection .
+
+rhp:outbox a rdf:Property ;
+    rdfs:label "Outbox" ;
+    rdfs:comment "ActivityPub outbox - contains sent activities" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range as:OrderedCollection .
+
+rhp:followers a rdf:Property ;
+    rdfs:label "Followers" ;
+    rdfs:comment "Collection of actors following this profile" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range as:Collection .
+
+rhp:following a rdf:Property ;
+    rdfs:label "Following" ;
+    rdfs:comment "Collection of actors this profile follows" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range as:Collection .
+
+# Activity Types
+rhp:Activity a rdfs:Class ;
+    rdfs:subClassOf as:Activity ;
+    rdfs:label "Red Hat Activity" ;
+    rdfs:comment "An activity within the Red Hat ecosystem" .
+
+rhp:CreateActivity a rdfs:Class ;
+    rdfs:subClassOf as:Create ;
+    rdfs:label "Create Activity" .
+
+rhp:FollowActivity a rdfs:Class ;
+    rdfs:subClassOf as:Follow ;
+    rdfs:label "Follow Activity" .
+
+rhp:LikeActivity a rdfs:Class ;
+    rdfs:subClassOf as:Like ;
+    rdfs:label "Like Activity" .
+
+rhp:AnnounceActivity a rdfs:Class ;
+    rdfs:subClassOf as:Announce ;
+    rdfs:label "Announce Activity" .
+
+rhp:MentionActivity a rdfs:Class ;
+    rdfs:subClassOf as:Activity ;
+    rdfs:label "Mention Activity" .
+
+# Activity properties
+rhp:activityType a rdf:Property ;
+    rdfs:label "Activity Type" ;
+    rdfs:domain rhp:Activity ;
+    rdfs:range xsd:string .
+
+rhp:activityActor a rdf:Property ;
+    rdfs:label "Actor" ;
+    rdfs:comment "The actor performing the activity" ;
+    rdfs:domain rhp:Activity ;
+    rdfs:range rhp:RedHatProfile .
+
+rhp:activityObject a rdf:Property ;
+    rdfs:label "Object" ;
+    rdfs:comment "The object of the activity" ;
+    rdfs:domain rhp:Activity .
+
+rhp:activityTarget a rdf:Property ;
+    rdfs:label "Target" ;
+    rdfs:comment "The target of the activity" ;
+    rdfs:domain rhp:Activity .
+
+rhp:activityPublished a rdf:Property ;
+    rdfs:label "Published" ;
+    rdfs:domain rhp:Activity ;
+    rdfs:range xsd:dateTime .
+
+rhp:activityContent a rdf:Property ;
+    rdfs:label "Content" ;
+    rdfs:domain rhp:Activity ;
+    rdfs:range xsd:string .
+
+# ============================================
+# FOAF EXTENSIONS FOR SOCIAL CONNECTIONS
+# ============================================
+
+# Using standard FOAF properties with Red Hat context
+# foaf:knows - indicates acquaintance
+# foaf:workplaceHomepage - workplace info
+# foaf:currentProject - current project involvement
+
+rhp:colleague a rdf:Property ;
+    rdfs:subPropertyOf foaf:knows ;
+    rdfs:label "Colleague" ;
+    rdfs:comment "A professional colleague within the Red Hat ecosystem" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range rhp:RedHatProfile .
+
+rhp:mentor a rdf:Property ;
+    rdfs:subPropertyOf foaf:knows ;
+    rdfs:label "Mentor" ;
+    rdfs:comment "A mentor relationship" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range rhp:RedHatProfile .
+
+rhp:mentee a rdf:Property ;
+    rdfs:subPropertyOf foaf:knows ;
+    rdfs:label "Mentee" ;
+    rdfs:comment "A mentee relationship" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range rhp:RedHatProfile .
+
+rhp:collaborator a rdf:Property ;
+    rdfs:subPropertyOf foaf:knows ;
+    rdfs:label "Collaborator" ;
+    rdfs:comment "A collaboration partner on projects" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range rhp:RedHatProfile .
+
+# Activity Group
+rhp:ActivityGroup a rhp:FieldGroup ;
+    rdfs:label "Activity" ;
+    rhp:groupOrder 10 .
