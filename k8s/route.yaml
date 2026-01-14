@@ -1,0 +1,14 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: profile-app
+  labels:
+    app: profile-app
+spec:
+  port:
+    targetPort: 8000
+  to:
+    kind: Service
+    name: profile-app
+    weight: 100
+  wildcardPolicy: None
