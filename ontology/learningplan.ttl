@@ -1,0 +1,458 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rhlp: <http://redhat.com/learningplan#> .
+
+# =============================================================================
+# 50 Test Learning Plans
+# =============================================================================
+
+# Learning Plan 1
+rhlp:LP001 a rhlp:LearningPlan ;
+    rhlp:title "Getting Started with Red Hat Enterprise Linux 9" ;
+    rhlp:url "https://www.redhat.com/en/services/training/rh124-red-hat-system-administration-i"^^xsd:anyURI ;
+    rhlp:description "Learn the essentials of Red Hat Enterprise Linux 9, including installation, configuration, and basic system administration tasks." ;
+    rhlp:hasContentType rhlp:Course ;
+    rhlp:hasProduct rhlp:RHEL ;
+    rhlp:hasTopic rhlp:TopicLinux .
+
+# Learning Plan 2
+rhlp:LP002 a rhlp:LearningPlan ;
+    rhlp:title "Introduction to Containers and Kubernetes" ;
+    rhlp:url "https://www.redhat.com/en/services/training/do180-introduction-containers-kubernetes-red-hat-openshift"^^xsd:anyURI ;
+    rhlp:description "Get hands-on experience with container technology and Kubernetes orchestration using Red Hat OpenShift." ;
+    rhlp:hasContentType rhlp:Course ;
+    rhlp:hasProduct rhlp:OpenShift ;
+    rhlp:hasTopic rhlp:TopicContainers, rhlp:TopicKubernetes .
+
+# Learning Plan 3
+rhlp:LP003 a rhlp:LearningPlan ;
+    rhlp:title "Ansible Automation Platform Quick Start" ;
+    rhlp:url "https://www.redhat.com/en/technologies/management/ansible/quick-start"^^xsd:anyURI ;
+    rhlp:description "Quickly get up and running with Ansible Automation Platform. Learn to write playbooks and automate IT tasks." ;
+    rhlp:hasContentType rhlp:QuickStart ;
+    rhlp:hasProduct rhlp:Ansible ;
+    rhlp:hasTopic rhlp:TopicAutomation .
+
+# Learning Plan 4
+rhlp:LP004 a rhlp:LearningPlan ;
+    rhlp:title "Building Cloud-Native Applications with Quarkus" ;
+    rhlp:url "https://developers.redhat.com/learn/quarkus"^^xsd:anyURI ;
+    rhlp:description "Develop supersonic, subatomic Java applications using Quarkus, the Kubernetes-native Java framework." ;
+    rhlp:hasContentType rhlp:InteractiveTutorial ;
+    rhlp:hasProduct rhlp:OpenShift ;
+    rhlp:hasTopic rhlp:TopicQuarkus, rhlp:TopicCloudNative .
+
+# Learning Plan 5
+rhlp:LP005 a rhlp:LearningPlan ;
+    rhlp:title "OpenShift AI: Machine Learning Operations" ;
+    rhlp:url "https://www.redhat.com/en/technologies/cloud-computing/openshift/openshift-ai"^^xsd:anyURI ;
+    rhlp:description "Learn how to build, train, and deploy machine learning models at scale using Red Hat OpenShift AI." ;
+    rhlp:hasContentType rhlp:HandsOnLab ;
+    rhlp:hasProduct rhlp:OpenShiftAI ;
+    rhlp:hasTopic rhlp:TopicAI, rhlp:TopicMachineLearning .
+
+# Learning Plan 6
+rhlp:LP006 a rhlp:LearningPlan ;
+    rhlp:title "Red Hat Certified System Administrator (RHCSA) Exam Prep" ;
+    rhlp:url "https://www.redhat.com/en/services/certification/rhcsa"^^xsd:anyURI ;
+    rhlp:description "Prepare for the RHCSA certification exam with comprehensive study materials and practice labs." ;
+    rhlp:hasContentType rhlp:Certification ;
+    rhlp:hasProduct rhlp:RHEL ;
+    rhlp:hasTopic rhlp:TopicLinux .
+
+# Learning Plan 7
+rhlp:LP007 a rhlp:LearningPlan ;
+    rhlp:title "DevOps Culture and Practice with OpenShift" ;
+    rhlp:url "https://www.redhat.com/en/services/training/do500-devops-culture-and-practice-enablement"^^xsd:anyURI ;
+    rhlp:description "Transform your organization with DevOps practices using Red Hat OpenShift as the foundation." ;
+    rhlp:hasContentType rhlp:Course ;
+    rhlp:hasProduct rhlp:OpenShift ;
+    rhlp:hasTopic rhlp:TopicDevOps, rhlp:TopicCICD .
+
+# Learning Plan 8
+rhlp:LP008 a rhlp:LearningPlan ;
+    rhlp:title "Container Security with Advanced Cluster Security" ;
+    rhlp:url "https://www.redhat.com/en/technologies/cloud-computing/openshift/advanced-cluster-security-kubernetes"^^xsd:anyURI ;
+    rhlp:description "Secure your Kubernetes clusters and containerized applications with Red Hat Advanced Cluster Security." ;
+    rhlp:hasContentType rhlp:ProductDocumentation ;
+    rhlp:hasProduct rhlp:AdvancedClusterSecurity ;
+    rhlp:hasTopic rhlp:TopicSecurity, rhlp:TopicContainers .
+
+# Learning Plan 9
+rhlp:LP009 a rhlp:LearningPlan ;
+    rhlp:title "Event-Driven Architecture with AMQ Streams" ;
+    rhlp:url "https://developers.redhat.com/products/amq/overview"^^xsd:anyURI ;
+    rhlp:description "Build event-driven microservices using Apache Kafka on Red Hat AMQ Streams." ;
+    rhlp:hasContentType rhlp:Article ;
+    rhlp:hasProduct rhlp:AMQStreams ;
+    rhlp:hasTopic rhlp:TopicMicroservices .
+
+# Learning Plan 10
+rhlp:LP010 a rhlp:LearningPlan ;
+    rhlp:title "OpenShift Virtualization for VMware Administrators" ;
+    rhlp:url "https://www.redhat.com/en/technologies/cloud-computing/openshift/virtualization"^^xsd:anyURI ;
+    rhlp:description "Transition from VMware to OpenShift Virtualization. Learn to run VMs alongside containers." ;
+    rhlp:hasContentType rhlp:Video ;
+    rhlp:hasProduct rhlp:OpenShiftVirtualization ;
+    rhlp:hasTopic rhlp:TopicVirtualization .
+
+# Learning Plan 11
+rhlp:LP011 a rhlp:LearningPlan ;
+    rhlp:title "Service Mesh Fundamentals with Istio" ;
+    rhlp:url "https://docs.openshift.com/container-platform/latest/service_mesh/v2x/ossm-about.html"^^xsd:anyURI ;
+    rhlp:description "Implement service mesh architecture using Red Hat OpenShift Service Mesh based on Istio." ;
+    rhlp:hasContentType rhlp:ProductDocumentation ;
+    rhlp:hasProduct rhlp:OpenShiftServiceMesh ;
+    rhlp:hasTopic rhlp:TopicMicroservices, rhlp:TopicNetworking .
+
+# Learning Plan 12
+rhlp:LP012 a rhlp:LearningPlan ;
+    rhlp:title "Container Image Security with Quay" ;
+    rhlp:url "https://www.redhat.com/en/technologies/cloud-computing/quay"^^xsd:anyURI ;
+    rhlp:description "Secure your container images with vulnerability scanning and access control using Red Hat Quay." ;
+    rhlp:hasContentType rhlp:QuickStart ;
+    rhlp:hasProduct rhlp:Quay ;
+    rhlp:hasTopic rhlp:TopicSecurity, rhlp:TopicContainers .
+
+# Learning Plan 13
+rhlp:LP013 a rhlp:LearningPlan ;
+    rhlp:title "Edge Computing with Red Hat Device Edge" ;
+    rhlp:url "https://www.redhat.com/en/technologies/cloud-computing/openshift/edge"^^xsd:anyURI ;
+    rhlp:description "Deploy and manage applications at the edge using Red Hat's edge computing solutions." ;
+    rhlp:hasContentType rhlp:Ebook ;
+    rhlp:hasProduct rhlp:OpenShift ;
+    rhlp:hasTopic rhlp:TopicEdge .
+
+# Learning Plan 14
+rhlp:LP014 a rhlp:LearningPlan ;
+    rhlp:title "Red Hat Certified Engineer (RHCE) Path" ;
+    rhlp:url "https://www.redhat.com/en/services/certification/rhce"^^xsd:anyURI ;
+    rhlp:description "Advance your Linux skills and earn the RHCE certification with Ansible automation expertise." ;
+    rhlp:hasContentType rhlp:Certification ;
+    rhlp:hasProduct rhlp:RHEL, rhlp:Ansible ;
+    rhlp:hasTopic rhlp:TopicLinux, rhlp:TopicAutomation .
+
+# Learning Plan 15
+rhlp:LP015 a rhlp:LearningPlan ;
+    rhlp:title "API Management with 3scale" ;
+    rhlp:url "https://www.redhat.com/en/technologies/jboss-middleware/3scale"^^xsd:anyURI ;
+    rhlp:description "Design, manage, and secure APIs at scale using Red Hat 3scale API Management." ;
+    rhlp:hasContentType rhlp:InteractiveTutorial ;
+    rhlp:hasProduct rhlp:ThreeScale ;
+    rhlp:hasTopic rhlp:TopicMicroservices .
+
+# Learning Plan 16
+rhlp:LP016 a rhlp:LearningPlan ;
+    rhlp:title "GitOps with OpenShift GitOps" ;
+    rhlp:url "https://docs.openshift.com/gitops/latest/understanding_openshift_gitops/about-redhat-openshift-gitops.html"^^xsd:anyURI ;
+    rhlp:description "Implement GitOps workflows for Kubernetes deployments using OpenShift GitOps powered by Argo CD." ;
+    rhlp:hasContentType rhlp:HandsOnLab ;
+    rhlp:hasProduct rhlp:OpenShift ;
+    rhlp:hasTopic rhlp:TopicCICD, rhlp:TopicDevOps .
+
+# Learning Plan 17
+rhlp:LP017 a rhlp:LearningPlan ;
+    rhlp:title "Serverless Computing on OpenShift" ;
+    rhlp:url "https://docs.openshift.com/serverless/latest/about/about-serverless.html"^^xsd:anyURI ;
+    rhlp:description "Build and deploy serverless applications using OpenShift Serverless based on Knative." ;
+    rhlp:hasContentType rhlp:ProductDocumentation ;
+    rhlp:hasProduct rhlp:OpenShift ;
+    rhlp:hasTopic rhlp:TopicServerless, rhlp:TopicCloudNative .
+
+# Learning Plan 18
+rhlp:LP018 a rhlp:LearningPlan ;
+    rhlp:title "In-Memory Data Grid Patterns" ;
+    rhlp:url "https://www.redhat.com/en/technologies/jboss-middleware/data-grid"^^xsd:anyURI ;
+    rhlp:description "Accelerate application performance with distributed caching using Red Hat Data Grid." ;
+    rhlp:hasContentType rhlp:Article ;
+    rhlp:hasProduct rhlp:DataGrid ;
+    rhlp:hasTopic rhlp:TopicCloudNative .
+
+# Learning Plan 19
+rhlp:LP019 a rhlp:LearningPlan ;
+    rhlp:title "Migrating to JBoss EAP 8" ;
+    rhlp:url "https://www.redhat.com/en/technologies/jboss-middleware/application-platform"^^xsd:anyURI ;
+    rhlp:description "Migrate your Java EE applications to JBoss Enterprise Application Platform 8." ;
+    rhlp:hasContentType rhlp:Video ;
+    rhlp:hasProduct rhlp:JBossEAP ;
+    rhlp:hasTopic rhlp:TopicRuntimes .
+
+# Learning Plan 20
+rhlp:LP020 a rhlp:LearningPlan ;
+    rhlp:title "Enterprise Linux System Administration II" ;
+    rhlp:url "https://www.redhat.com/en/services/training/rh134-red-hat-system-administration-ii"^^xsd:anyURI ;
+    rhlp:description "Build on RHCSA skills with advanced storage, security, and troubleshooting techniques." ;
+    rhlp:hasContentType rhlp:Course ;
+    rhlp:hasProduct rhlp:RHEL ;
+    rhlp:hasTopic rhlp:TopicLinux .
+
+# Learning Plan 21
+rhlp:LP021 a rhlp:LearningPlan ;
+    rhlp:title "OpenShift Data Foundation for Persistent Storage" ;
+    rhlp:url "https://www.redhat.com/en/technologies/cloud-computing/openshift-data-foundation"^^xsd:anyURI ;
+    rhlp:description "Implement software-defined storage for OpenShift with Red Hat OpenShift Data Foundation." ;
+    rhlp:hasContentType rhlp:QuickStart ;
+    rhlp:hasProduct rhlp:OpenShiftDataFoundation ;
+    rhlp:hasTopic rhlp:TopicStorage, rhlp:TopicKubernetes .
+
+# Learning Plan 22
+rhlp:LP022 a rhlp:LearningPlan ;
+    rhlp:title "Ansible for Network Automation" ;
+    rhlp:url "https://www.redhat.com/en/technologies/management/ansible/network-automation"^^xsd:anyURI ;
+    rhlp:description "Automate network configuration and management using Ansible Automation Platform." ;
+    rhlp:hasContentType rhlp:Webinar ;
+    rhlp:hasProduct rhlp:Ansible ;
+    rhlp:hasTopic rhlp:TopicAutomation, rhlp:TopicNetworking .
+
+# Learning Plan 23
+rhlp:LP023 a rhlp:LearningPlan ;
+    rhlp:title "Developing .NET Applications on OpenShift" ;
+    rhlp:url "https://developers.redhat.com/topics/dotnet"^^xsd:anyURI ;
+    rhlp:description "Deploy and scale .NET applications on Red Hat OpenShift using S2I and containers." ;
+    rhlp:hasContentType rhlp:InteractiveTutorial ;
+    rhlp:hasProduct rhlp:OpenShift ;
+    rhlp:hasTopic rhlp:TopicDotNet, rhlp:TopicContainers .
+
+# Learning Plan 24
+rhlp:LP024 a rhlp:LearningPlan ;
+    rhlp:title "Go Development with Red Hat" ;
+    rhlp:url "https://developers.redhat.com/topics/go"^^xsd:anyURI ;
+    rhlp:description "Build high-performance Go applications and deploy them on OpenShift." ;
+    rhlp:hasContentType rhlp:Article ;
+    rhlp:hasProduct rhlp:OpenShift ;
+    rhlp:hasTopic rhlp:TopicGo, rhlp:TopicCloudNative .
+
+# Learning Plan 25
+rhlp:LP025 a rhlp:LearningPlan ;
+    rhlp:title "Red Hat Satellite for Infrastructure Management" ;
+    rhlp:url "https://www.redhat.com/en/technologies/management/satellite"^^xsd:anyURI ;
+    rhlp:description "Manage Red Hat infrastructure at scale with lifecycle management, patching, and provisioning." ;
+    rhlp:hasContentType rhlp:ProductDocumentation ;
+    rhlp:hasProduct rhlp:Satellite ;
+    rhlp:hasTopic rhlp:TopicAutomation, rhlp:TopicLinux .
+
+# Learning Plan 26
+rhlp:LP026 a rhlp:LearningPlan ;
+    rhlp:title "Red Hat Insights: Proactive Security and Compliance" ;
+    rhlp:url "https://www.redhat.com/en/technologies/management/insights"^^xsd:anyURI ;
+    rhlp:description "Use predictive analytics to identify and remediate security risks across your Red Hat infrastructure." ;
+    rhlp:hasContentType rhlp:QuickStart ;
+    rhlp:hasProduct rhlp:InsightsAnsible ;
+    rhlp:hasTopic rhlp:TopicSecurity .
+
+# Learning Plan 27
+rhlp:LP027 a rhlp:LearningPlan ;
+    rhlp:title "OpenShift Pipeline CI/CD" ;
+    rhlp:url "https://docs.openshift.com/pipelines/latest/about/about-pipelines.html"^^xsd:anyURI ;
+    rhlp:description "Build cloud-native CI/CD pipelines using OpenShift Pipelines based on Tekton." ;
+    rhlp:hasContentType rhlp:HandsOnLab ;
+    rhlp:hasProduct rhlp:OpenShift ;
+    rhlp:hasTopic rhlp:TopicCICD, rhlp:TopicDevOps .
+
+# Learning Plan 28
+rhlp:LP028 a rhlp:LearningPlan ;
+    rhlp:title "Kubernetes Operators Development" ;
+    rhlp:url "https://developers.redhat.com/topics/kubernetes/operators"^^xsd:anyURI ;
+    rhlp:description "Learn to build Kubernetes Operators using the Operator SDK and deploy them on OpenShift." ;
+    rhlp:hasContentType rhlp:Course ;
+    rhlp:hasProduct rhlp:OpenShift ;
+    rhlp:hasTopic rhlp:TopicKubernetes, rhlp:TopicCloudNative .
+
+# Learning Plan 29
+rhlp:LP029 a rhlp:LearningPlan ;
+    rhlp:title "Microservices with Spring Boot on OpenShift" ;
+    rhlp:url "https://developers.redhat.com/topics/spring-boot"^^xsd:anyURI ;
+    rhlp:description "Develop and deploy Spring Boot microservices on Red Hat OpenShift." ;
+    rhlp:hasContentType rhlp:InteractiveTutorial ;
+    rhlp:hasProduct rhlp:OpenShift ;
+    rhlp:hasTopic rhlp:TopicMicroservices, rhlp:TopicRuntimes .
+
+# Learning Plan 30
+rhlp:LP030 a rhlp:LearningPlan ;
+    rhlp:title "Red Hat OpenShift Certification Path" ;
+    rhlp:url "https://www.redhat.com/en/services/certification/red-hat-certified-specialist-in-openshift-administration"^^xsd:anyURI ;
+    rhlp:description "Become a Red Hat Certified Specialist in OpenShift Administration." ;
+    rhlp:hasContentType rhlp:Certification ;
+    rhlp:hasProduct rhlp:OpenShift ;
+    rhlp:hasTopic rhlp:TopicKubernetes, rhlp:TopicContainers .
+
+# Learning Plan 31
+rhlp:LP031 a rhlp:LearningPlan ;
+    rhlp:title "Integration Patterns with Red Hat Fuse" ;
+    rhlp:url "https://www.redhat.com/en/technologies/jboss-middleware/fuse"^^xsd:anyURI ;
+    rhlp:description "Implement enterprise integration patterns using Red Hat Fuse based on Apache Camel." ;
+    rhlp:hasContentType rhlp:Ebook ;
+    rhlp:hasProduct rhlp:Fuse ;
+    rhlp:hasTopic rhlp:TopicMicroservices .
+
+# Learning Plan 32
+rhlp:LP032 a rhlp:LearningPlan ;
+    rhlp:title "Linux Security Hardening" ;
+    rhlp:url "https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html/security_hardening"^^xsd:anyURI ;
+    rhlp:description "Secure your RHEL systems with SELinux, firewalld, and security compliance tools." ;
+    rhlp:hasContentType rhlp:ProductDocumentation ;
+    rhlp:hasProduct rhlp:RHEL ;
+    rhlp:hasTopic rhlp:TopicSecurity, rhlp:TopicLinux .
+
+# Learning Plan 33
+rhlp:LP033 a rhlp:LearningPlan ;
+    rhlp:title "OpenShift Multi-Cluster Management" ;
+    rhlp:url "https://www.redhat.com/en/technologies/management/advanced-cluster-management"^^xsd:anyURI ;
+    rhlp:description "Manage multiple OpenShift clusters with Red Hat Advanced Cluster Management for Kubernetes." ;
+    rhlp:hasContentType rhlp:Video ;
+    rhlp:hasProduct rhlp:OpenShift ;
+    rhlp:hasTopic rhlp:TopicKubernetes .
+
+# Learning Plan 34
+rhlp:LP034 a rhlp:LearningPlan ;
+    rhlp:title "Podman Container Fundamentals" ;
+    rhlp:url "https://developers.redhat.com/topics/podman"^^xsd:anyURI ;
+    rhlp:description "Learn to build and run containers without a daemon using Podman on RHEL." ;
+    rhlp:hasContentType rhlp:HandsOnLab ;
+    rhlp:hasProduct rhlp:RHEL ;
+    rhlp:hasTopic rhlp:TopicContainers .
+
+# Learning Plan 35
+rhlp:LP035 a rhlp:LearningPlan ;
+    rhlp:title "AI Model Serving on OpenShift" ;
+    rhlp:url "https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed"^^xsd:anyURI ;
+    rhlp:description "Deploy and serve machine learning models in production using OpenShift AI." ;
+    rhlp:hasContentType rhlp:ProductDocumentation ;
+    rhlp:hasProduct rhlp:OpenShiftAI ;
+    rhlp:hasTopic rhlp:TopicAI, rhlp:TopicMachineLearning .
+
+# Learning Plan 36
+rhlp:LP036 a rhlp:LearningPlan ;
+    rhlp:title "Ansible Automation for Windows" ;
+    rhlp:url "https://www.redhat.com/en/technologies/management/ansible/automate-windows"^^xsd:anyURI ;
+    rhlp:description "Automate Windows Server management and configuration using Ansible Automation Platform." ;
+    rhlp:hasContentType rhlp:Webinar ;
+    rhlp:hasProduct rhlp:Ansible ;
+    rhlp:hasTopic rhlp:TopicAutomation .
+
+# Learning Plan 37
+rhlp:LP037 a rhlp:LearningPlan ;
+    rhlp:title "OpenShift Logging and Monitoring" ;
+    rhlp:url "https://docs.openshift.com/container-platform/latest/observability/logging/cluster-logging.html"^^xsd:anyURI ;
+    rhlp:description "Implement centralized logging and monitoring for OpenShift clusters." ;
+    rhlp:hasContentType rhlp:QuickStart ;
+    rhlp:hasProduct rhlp:OpenShift ;
+    rhlp:hasTopic rhlp:TopicDevOps .
+
+# Learning Plan 38
+rhlp:LP038 a rhlp:LearningPlan ;
+    rhlp:title "Kafka Streams Development" ;
+    rhlp:url "https://access.redhat.com/documentation/en-us/red_hat_amq_streams"^^xsd:anyURI ;
+    rhlp:description "Build real-time stream processing applications with Kafka Streams on AMQ Streams." ;
+    rhlp:hasContentType rhlp:InteractiveTutorial ;
+    rhlp:hasProduct rhlp:AMQStreams ;
+    rhlp:hasTopic rhlp:TopicCloudNative .
+
+# Learning Plan 39
+rhlp:LP039 a rhlp:LearningPlan ;
+    rhlp:title "RHEL Image Builder" ;
+    rhlp:url "https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html/composing_a_customized_rhel_system_image"^^xsd:anyURI ;
+    rhlp:description "Create custom RHEL images for cloud, edge, and virtualization platforms." ;
+    rhlp:hasContentType rhlp:Article ;
+    rhlp:hasProduct rhlp:RHEL ;
+    rhlp:hasTopic rhlp:TopicLinux, rhlp:TopicEdge .
+
+# Learning Plan 40
+rhlp:LP040 a rhlp:LearningPlan ;
+    rhlp:title "Red Hat Trusted Software Supply Chain" ;
+    rhlp:url "https://www.redhat.com/en/solutions/trusted-software-supply-chain"^^xsd:anyURI ;
+    rhlp:description "Secure your software supply chain with SLSA compliance and artifact signing." ;
+    rhlp:hasContentType rhlp:Ebook ;
+    rhlp:hasProduct rhlp:OpenShift, rhlp:Quay ;
+    rhlp:hasTopic rhlp:TopicSecurity, rhlp:TopicDevOps .
+
+# Learning Plan 41
+rhlp:LP041 a rhlp:LearningPlan ;
+    rhlp:title "Quarkus Native Compilation" ;
+    rhlp:url "https://quarkus.io/guides/building-native-image"^^xsd:anyURI ;
+    rhlp:description "Build native executables with Quarkus and GraalVM for faster startup and lower memory." ;
+    rhlp:hasContentType rhlp:InteractiveTutorial ;
+    rhlp:hasProduct rhlp:OpenShift ;
+    rhlp:hasTopic rhlp:TopicQuarkus, rhlp:TopicCloudNative .
+
+# Learning Plan 42
+rhlp:LP042 a rhlp:LearningPlan ;
+    rhlp:title "OpenShift Developer Sandbox" ;
+    rhlp:url "https://developers.redhat.com/developer-sandbox"^^xsd:anyURI ;
+    rhlp:description "Get started with OpenShift for free using the Developer Sandbox environment." ;
+    rhlp:hasContentType rhlp:HandsOnLab ;
+    rhlp:hasProduct rhlp:OpenShift ;
+    rhlp:hasTopic rhlp:TopicKubernetes, rhlp:TopicContainers .
+
+# Learning Plan 43
+rhlp:LP043 a rhlp:LearningPlan ;
+    rhlp:title "Ansible Event-Driven Automation" ;
+    rhlp:url "https://www.redhat.com/en/technologies/management/ansible/event-driven-ansible"^^xsd:anyURI ;
+    rhlp:description "React to events in real-time with Event-Driven Ansible for automated remediation." ;
+    rhlp:hasContentType rhlp:Video ;
+    rhlp:hasProduct rhlp:Ansible ;
+    rhlp:hasTopic rhlp:TopicAutomation .
+
+# Learning Plan 44
+rhlp:LP044 a rhlp:LearningPlan ;
+    rhlp:title "OpenShift Cost Management" ;
+    rhlp:url "https://www.redhat.com/en/technologies/management/cost-management"^^xsd:anyURI ;
+    rhlp:description "Track and optimize cloud costs across OpenShift and public cloud environments." ;
+    rhlp:hasContentType rhlp:QuickStart ;
+    rhlp:hasProduct rhlp:OpenShift ;
+    rhlp:hasTopic rhlp:TopicCloudNative .
+
+# Learning Plan 45
+rhlp:LP045 a rhlp:LearningPlan ;
+    rhlp:title "Buildah and Skopeo Container Tools" ;
+    rhlp:url "https://developers.redhat.com/topics/buildah"^^xsd:anyURI ;
+    rhlp:description "Build OCI-compliant container images and manage registries with Buildah and Skopeo." ;
+    rhlp:hasContentType rhlp:Article ;
+    rhlp:hasProduct rhlp:RHEL ;
+    rhlp:hasTopic rhlp:TopicContainers .
+
+# Learning Plan 46
+rhlp:LP046 a rhlp:LearningPlan ;
+    rhlp:title "Red Hat Certified Architect Journey" ;
+    rhlp:url "https://www.redhat.com/en/services/certification/rhca"^^xsd:anyURI ;
+    rhlp:description "Achieve the highest level of Red Hat certification with the RHCA credential." ;
+    rhlp:hasContentType rhlp:Certification ;
+    rhlp:hasProduct rhlp:RHEL, rhlp:OpenShift, rhlp:Ansible ;
+    rhlp:hasTopic rhlp:TopicLinux, rhlp:TopicKubernetes, rhlp:TopicAutomation .
+
+# Learning Plan 47
+rhlp:LP047 a rhlp:LearningPlan ;
+    rhlp:title "OpenShift Virtualization Migration Toolkit" ;
+    rhlp:url "https://docs.openshift.com/container-platform/latest/virt/about_virt/about-virt.html"^^xsd:anyURI ;
+    rhlp:description "Migrate virtual machines from VMware, RHV, and other platforms to OpenShift Virtualization." ;
+    rhlp:hasContentType rhlp:ProductDocumentation ;
+    rhlp:hasProduct rhlp:OpenShiftVirtualization ;
+    rhlp:hasTopic rhlp:TopicVirtualization .
+
+# Learning Plan 48
+rhlp:LP048 a rhlp:LearningPlan ;
+    rhlp:title "LLM Fine-tuning on OpenShift AI" ;
+    rhlp:url "https://developers.redhat.com/learn/openshift-ai"^^xsd:anyURI ;
+    rhlp:description "Fine-tune large language models for enterprise use cases using OpenShift AI." ;
+    rhlp:hasContentType rhlp:HandsOnLab ;
+    rhlp:hasProduct rhlp:OpenShiftAI ;
+    rhlp:hasTopic rhlp:TopicAI, rhlp:TopicMachineLearning .
+
+# Learning Plan 49
+rhlp:LP049 a rhlp:LearningPlan ;
+    rhlp:title "RHEL System Roles with Ansible" ;
+    rhlp:url "https://access.redhat.com/articles/3050101"^^xsd:anyURI ;
+    rhlp:description "Use RHEL System Roles to consistently configure RHEL systems with Ansible." ;
+    rhlp:hasContentType rhlp:Article ;
+    rhlp:hasProduct rhlp:RHEL, rhlp:Ansible ;
+    rhlp:hasTopic rhlp:TopicAutomation, rhlp:TopicLinux .
+
+# Learning Plan 50
+rhlp:LP050 a rhlp:LearningPlan ;
+    rhlp:title "OpenShift Service Connectivity with Skupper" ;
+    rhlp:url "https://skupper.io/docs/"^^xsd:anyURI ;
+    rhlp:description "Connect services across Kubernetes clusters and hybrid cloud with Skupper." ;
+    rhlp:hasContentType rhlp:InteractiveTutorial ;
+    rhlp:hasProduct rhlp:OpenShift ;
+    rhlp:hasTopic rhlp:TopicNetworking, rhlp:TopicMicroservices .

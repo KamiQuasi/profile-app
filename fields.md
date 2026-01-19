@@ -1,6 +1,6 @@
 # Red Hat User Profile
 
-## General User Information
+## User Information
 
 ### Log-in
 * Username

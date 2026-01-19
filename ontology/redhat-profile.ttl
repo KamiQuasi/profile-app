@@ -932,3 +932,161 @@ rhp:collaborator a rdf:Property ;
 rhp:ActivityGroup a rhp:FieldGroup ;
     rdfs:label "Activity" ;
     rhp:groupOrder 10 .
+
+# Learning Plan Group
+rhp:LearningPlanGroup a rhp:FieldGroup ;
+    rdfs:label "Learning Plan" ;
+    rhp:groupOrder 11 .
+
+# ============================================
+# LEARNING PLAN PREFERENCES
+# ============================================
+
+# Goals
+rhp:learningGoal a rdf:Property ;
+    rdfs:label "Learning Goal" ;
+    rdfs:comment "What do you want to accomplish?" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:LearningPlanGroup ;
+    rhp:fieldOrder 1 ;
+    rhp:visibility "private" ;
+    rhp:options "Build foundational skills", "Prepare for certification", "Strengthen skills you already have", "Address a technical challenge", "Implement a project solution" .
+
+rhp:learningGoalDescription a rdf:Property ;
+    rdfs:label "Goal Description" ;
+    rdfs:comment "Describe the goals you want to achieve" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:LearningPlanGroup ;
+    rhp:fieldOrder 2 ;
+    rhp:visibility "private" .
+
+rhp:learningPriorities a rdf:Property ;
+    rdfs:label "Learning Priorities" ;
+    rdfs:comment "What is most important for you right now?" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:LearningPlanGroup ;
+    rhp:fieldOrder 3 ;
+    rhp:visibility "private" ;
+    rhp:options "A clear place to start", "Advanced technical depth", "Practical, hands-on guidance", "Role-aligned training", "A comparison of Red Hat solutions" .
+
+# Experience Level
+rhp:redhatFamiliarity a rdf:Property ;
+    rdfs:label "Red Hat Familiarity" ;
+    rdfs:comment "How familiar are you with Red Hat technologies?" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:LearningPlanGroup ;
+    rhp:fieldOrder 4 ;
+    rhp:visibility "private" ;
+    rhp:options "New to this area", "Some familiarity", "Comfortable with the basics", "Skilled and ready to grow", "Expert level" .
+
+rhp:trainingLevel a rdf:Property ;
+    rdfs:label "Training Level" ;
+    rdfs:comment "How much training have you had in this area?" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:LearningPlanGroup ;
+    rhp:fieldOrder 5 ;
+    rhp:visibility "private" ;
+    rhp:options "No training yet", "Some introductory training", "Finished a structured course", "Applied in practice" .
+
+# Role and Work Context
+rhp:primaryRole a rdf:Property ;
+    rdfs:label "Primary Role" ;
+    rdfs:comment "Which role fits you best?" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:LearningPlanGroup ;
+    rhp:fieldOrder 6 ;
+    rhp:visibility "private" ;
+    rhp:options "Developer", "System Administrator", "Architect", "DevOps or SRE", "Security practitioner", "IT leader", "Student", "Other" .
+
+rhp:otherRole a rdf:Property ;
+    rdfs:label "Other Role" ;
+    rdfs:comment "Specify your role if Other was selected" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:LearningPlanGroup ;
+    rhp:fieldOrder 7 ;
+    rhp:visibility "private" .
+
+rhp:learningReason a rdf:Property ;
+    rdfs:label "Learning Reason" ;
+    rdfs:comment "What brings you here today?" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:LearningPlanGroup ;
+    rhp:fieldOrder 8 ;
+    rhp:visibility "private" ;
+    rhp:options "Starting new project", "Closing a skill gap", "Preparing for certification", "Moving into a new role", "Evaluating Red Hat technologies" .
+
+# Learning Pace
+rhp:learningPace a rdf:Property ;
+    rdfs:label "Learning Pace" ;
+    rdfs:comment "What pace works best for you?" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:LearningPlanGroup ;
+    rhp:fieldOrder 9 ;
+    rhp:visibility "private" ;
+    rhp:options "Quick, focused activities", "Steady, structured progress", "In-depth sessions", "No preference" .
+
+rhp:reminderFrequency a rdf:Property ;
+    rdfs:label "Reminder Frequency" ;
+    rdfs:comment "How frequently would you like reminders?" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:LearningPlanGroup ;
+    rhp:fieldOrder 10 ;
+    rhp:visibility "private" ;
+    rhp:options "Regular updates", "Weekly only", "Only when new tasks are available", "No reminders" .
+
+# Learning Preferences
+rhp:learningFormats a rdf:Property ;
+    rdfs:label "Learning Formats" ;
+    rdfs:comment "How do you prefer to learn?" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range xsd:string ;
+    rhp:fieldGroup rhp:LearningPlanGroup ;
+    rhp:fieldOrder 11 ;
+    rhp:visibility "private" ;
+    rhp:options "Short videos", "Step-by-step guides", "Hands-on labs", "Full courses", "Articles and quick reads", "Mixed formats" .
+
+# Learning Plan Queue
+rhp:learningPlanQueue a rdf:Property ;
+    rdfs:label "Learning Plan Queue" ;
+    rdfs:comment "User's queue of learning plans to complete" ;
+    rdfs:domain rhp:RedHatProfile ;
+    rdfs:range rhp:LearningPlanQueueItem .
+
+# Learning Plan Queue Item
+rhp:LearningPlanQueueItem a rdfs:Class ;
+    rdfs:label "Learning Plan Queue Item" ;
+    rdfs:comment "An item in a user's learning plan queue with progress tracking" .
+
+rhp:queuedLearningPlan a rdf:Property ;
+    rdfs:label "Queued Learning Plan" ;
+    rdfs:comment "Reference to the learning plan" ;
+    rdfs:domain rhp:LearningPlanQueueItem ;
+    rdfs:range xsd:anyURI .
+
+rhp:queueProgress a rdf:Property ;
+    rdfs:label "Progress" ;
+    rdfs:comment "Progress status: not-started, percentage (0-100), or complete" ;
+    rdfs:domain rhp:LearningPlanQueueItem ;
+    rdfs:range xsd:string .
+
+rhp:queueAddedDate a rdf:Property ;
+    rdfs:label "Added Date" ;
+    rdfs:comment "When the learning plan was added to the queue" ;
+    rdfs:domain rhp:LearningPlanQueueItem ;
+    rdfs:range xsd:dateTime .
+
+rhp:queueLastAccessedDate a rdf:Property ;
+    rdfs:label "Last Accessed Date" ;
+    rdfs:comment "When the learning plan was last accessed" ;
+    rdfs:domain rhp:LearningPlanQueueItem ;
+    rdfs:range xsd:dateTime .

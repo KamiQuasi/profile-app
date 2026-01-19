@@ -1,0 +1,20 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rhp: <http://redhat.com/profile#> .
+@prefix rhds: <http://ux.redhat.com/ns#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix cv: <http://purl.org/captsolo/resume-rdf/0.2/cv#> .
+
+<http://redhat.com/users/alice-chen> a rhp:RedHatProfile, foaf:Person ;
+    foaf:name "Alice Chen" ;
+    cv:jobTitle "Senior DevOps Engineer" ;
+    foaf:img "https://randomuser.me/api/portraits/women/44.jpg" .
+
+rhds:AvatarBasic a rhds:Template ;
+    rhds:templateVariables (foaf:name cv:jobTitle foaf:img) ;
+    rhds:templateValue """<rh-avatar
+  name="${foaf:name}"
+  subtitle="${cv:jobTitle}"
+  src="${foaf:img}"
+  aria-label="${foaf:name}">
+</rh-avatar>""" .

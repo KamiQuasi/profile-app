@@ -4,6 +4,7 @@
 @prefix rhp: <http://redhat.com/profile#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix as: <https://www.w3.org/ns/activitystreams#> .
+@prefix rhlp: <http://redhat.com/learningplan#> .
 
 <http://redhat.com/users/alice-chen> a rhp:RedHatProfile, foaf:Person ;
     # Login
@@ -83,7 +84,30 @@
     # ActivityPub Inbox
     rhp:inbox <http://redhat.com/users/alice-chen/inbox> ;
     # ActivityPub Outbox
-    rhp:outbox <http://redhat.com/users/alice-chen/outbox> .
+    rhp:outbox <http://redhat.com/users/alice-chen/outbox> ;
+
+    # Learning Plan Queue
+    rhp:learningPlanQueue <http://redhat.com/users/alice-chen/queue/1>,
+                          <http://redhat.com/users/alice-chen/queue/2>,
+                          <http://redhat.com/users/alice-chen/queue/3>,
+                          <http://redhat.com/users/alice-chen/queue/4> .
+
+# Learning Plan Queue Items for Alice
+<http://redhat.com/users/alice-chen/queue/1> a rhp:LearningPlanQueueItem ;
+    rhp:queuedLearningPlan rhlp:LP016 ;
+    rhp:queueProgress "complete" .
+
+<http://redhat.com/users/alice-chen/queue/2> a rhp:LearningPlanQueueItem ;
+    rhp:queuedLearningPlan rhlp:LP007 ;
+    rhp:queueProgress "75" .
+
+<http://redhat.com/users/alice-chen/queue/3> a rhp:LearningPlanQueueItem ;
+    rhp:queuedLearningPlan rhlp:LP027 ;
+    rhp:queueProgress "not-started" .
+
+<http://redhat.com/users/alice-chen/queue/4> a rhp:LearningPlanQueueItem ;
+    rhp:queuedLearningPlan rhlp:LP030 ;
+    rhp:queueProgress "25" .
 
 # Alice's Inbox (received activities)
 <http://redhat.com/users/alice-chen/inbox> a as:OrderedCollection ;

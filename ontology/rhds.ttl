@@ -1,0 +1,1578 @@
+@prefix rhds: <https://ux.redhat.com/ontology/rhds#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# =============================================================================
+# Red Hat Design System Ontology
+# =============================================================================
+
+rhds:Ontology a owl:Ontology ;
+    rdfs:label "Red Hat Design System Ontology"@en ;
+    rdfs:comment "Ontology for RHDS web components with template variations"@en ;
+    owl:versionInfo "1.0.0" .
+
+# =============================================================================
+# Base Classes
+# =============================================================================
+
+rhds:Component a owl:Class ;
+    rdfs:label "RHDS Component"@en ;
+    rdfs:comment "Base class for all Red Hat Design System components"@en .
+
+rhds:Template a owl:Class ;
+    rdfs:label "Component Template"@en ;
+    rdfs:comment "A template variation for an RHDS component"@en .
+
+# =============================================================================
+# Properties
+# =============================================================================
+
+rhds:tagName a owl:DatatypeProperty ;
+    rdfs:label "Tag Name"@en ;
+    rdfs:domain rhds:Component ;
+    rdfs:range xsd:string .
+
+rhds:documentation a owl:DatatypeProperty ;
+    rdfs:label "Documentation URL"@en ;
+    rdfs:domain rhds:Component ;
+    rdfs:range xsd:anyURI .
+
+rhds:hasTemplate a owl:ObjectProperty ;
+    rdfs:label "Has Template"@en ;
+    rdfs:domain rhds:Component ;
+    rdfs:range rhds:Template .
+
+rhds:templateName a owl:DatatypeProperty ;
+    rdfs:label "Template Name"@en ;
+    rdfs:domain rhds:Template ;
+    rdfs:range xsd:string .
+
+rhds:templateValue a owl:DatatypeProperty ;
+    rdfs:label "Template Value"@en ;
+    rdfs:comment "HTML template string with ${variable} placeholders"@en ;
+    rdfs:domain rhds:Template ;
+    rdfs:range xsd:string .
+
+rhds:templateVariables a owl:DatatypeProperty ;
+    rdfs:label "Template Variables"@en ;
+    rdfs:comment "Comma-separated list of variable names used in the template"@en ;
+    rdfs:domain rhds:Template ;
+    rdfs:range xsd:string .
+
+# =============================================================================
+# rh-avatar
+# =============================================================================
+
+rhds:Avatar a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Avatar"@en ;
+    rdfs:comment "A small thumbnail representation of a user"@en ;
+    rhds:tagName "rh-avatar" ;
+    rhds:documentation <https://ux.redhat.com/elements/avatar/guidelines> .
+
+rhds:AvatarBasic a rhds:Template ;
+    rhds:templateName "basic" ;
+    rhds:templateVariables "name, subtitle, src" ;
+    rhds:templateValue """<rh-avatar
+  name="${name}"
+  subtitle="${subtitle}"
+  src="${src}"
+  aria-label="${name}">
+</rh-avatar>""" .
+
+rhds:AvatarWithSlots a rhds:Template ;
+    rhds:templateName "with-slots" ;
+    rhds:templateVariables "name, subtitle, subtitleContent, src" ;
+    rhds:templateValue """<rh-avatar
+  name="${name}"
+  src="${src}"
+  aria-label="${name}">
+  <span slot="subtitle">${subtitleContent}</span>
+</rh-avatar>""" .
+
+rhds:AvatarPlain a rhds:Template ;
+    rhds:templateName "plain" ;
+    rhds:templateVariables "name, src" ;
+    rhds:templateValue """<rh-avatar
+  name="${name}"
+  src="${src}"
+  plain
+  aria-label="${name}">
+</rh-avatar>""" .
+
+rhds:AvatarPattern a rhds:Template ;
+    rhds:templateName "pattern" ;
+    rhds:templateVariables "name, subtitle, pattern" ;
+    rhds:templateValue """<rh-avatar
+  name="${name}"
+  subtitle="${subtitle}"
+  pattern="${pattern}"
+  aria-label="${name}">
+</rh-avatar>""" .
+
+rhds:Avatar rhds:hasTemplate rhds:AvatarBasic, rhds:AvatarWithSlots, rhds:AvatarPlain, rhds:AvatarPattern .
+
+# =============================================================================
+# rh-button
+# =============================================================================
+
+rhds:Button a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Button"@en ;
+    rdfs:comment "A clickable text or icon that triggers an action"@en ;
+    rhds:tagName "rh-button" ;
+    rhds:documentation <https://ux.redhat.com/elements/button/guidelines> .
+
+rhds:ButtonPrimary a rhds:Template ;
+    rhds:templateName "primary" ;
+    rhds:templateVariables "label" ;
+    rhds:templateValue """<rh-button variant="primary" aria-label="${label}">${label}</rh-button>""" .
+
+rhds:ButtonSecondary a rhds:Template ;
+    rhds:templateName "secondary" ;
+    rhds:templateVariables "label" ;
+    rhds:templateValue """<rh-button variant="secondary" aria-label="${label}">${label}</rh-button>""" .
+
+rhds:ButtonTertiary a rhds:Template ;
+    rhds:templateName "tertiary" ;
+    rhds:templateVariables "label" ;
+    rhds:templateValue """<rh-button variant="tertiary" aria-label="${label}">${label}</rh-button>""" .
+
+rhds:ButtonDanger a rhds:Template ;
+    rhds:templateName "danger" ;
+    rhds:templateVariables "label" ;
+    rhds:templateValue """<rh-button variant="primary" danger aria-label="${label}">${label}</rh-button>""" .
+
+rhds:ButtonWithIcon a rhds:Template ;
+    rhds:templateName "with-icon" ;
+    rhds:templateVariables "label, icon, iconSet" ;
+    rhds:templateValue """<rh-button variant="primary" icon="${icon}" icon-set="${iconSet}" aria-label="${label}">${label}</rh-button>""" .
+
+rhds:ButtonDisabled a rhds:Template ;
+    rhds:templateName "disabled" ;
+    rhds:templateVariables "label" ;
+    rhds:templateValue """<rh-button variant="primary" disabled aria-label="${label}">${label}</rh-button>""" .
+
+rhds:Button rhds:hasTemplate rhds:ButtonPrimary, rhds:ButtonSecondary, rhds:ButtonTertiary, rhds:ButtonDanger, rhds:ButtonWithIcon, rhds:ButtonDisabled .
+
+# =============================================================================
+# rh-card
+# =============================================================================
+
+rhds:Card a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Card"@en ;
+    rdfs:comment "Flexible surfaces used to group information in a small layout"@en ;
+    rhds:tagName "rh-card" ;
+    rhds:documentation <https://ux.redhat.com/elements/card/guidelines> .
+
+rhds:CardBasic a rhds:Template ;
+    rhds:templateName "basic" ;
+    rhds:templateVariables "title, content" ;
+    rhds:templateValue """<rh-card aria-label="${title}">
+  <h3 slot="header">${title}</h3>
+  <p>${content}</p>
+</rh-card>""" .
+
+rhds:CardWithImage a rhds:Template ;
+    rhds:templateName "with-image" ;
+    rhds:templateVariables "title, content, imageSrc, imageAlt" ;
+    rhds:templateValue """<rh-card aria-label="${title}">
+  <img slot="image" src="${imageSrc}" alt="${imageAlt}">
+  <h3 slot="header">${title}</h3>
+  <p>${content}</p>
+</rh-card>""" .
+
+rhds:CardWithFooter a rhds:Template ;
+    rhds:templateName "with-footer" ;
+    rhds:templateVariables "title, content, footerContent" ;
+    rhds:templateValue """<rh-card aria-label="${title}">
+  <h3 slot="header">${title}</h3>
+  <p>${content}</p>
+  <div slot="footer">${footerContent}</div>
+</rh-card>""" .
+
+rhds:CardFull a rhds:Template ;
+    rhds:templateName "full" ;
+    rhds:templateVariables "title, content, imageSrc, imageAlt, ctaLabel, ctaHref" ;
+    rhds:templateValue """<rh-card aria-label="${title}">
+  <img slot="image" src="${imageSrc}" alt="${imageAlt}">
+  <h3 slot="header">${title}</h3>
+  <p>${content}</p>
+  <div slot="footer">
+    <rh-cta variant="primary" href="${ctaHref}">${ctaLabel}</rh-cta>
+  </div>
+</rh-card>""" .
+
+rhds:CardSecondary a rhds:Template ;
+    rhds:templateName "secondary" ;
+    rhds:templateVariables "title, content" ;
+    rhds:templateValue """<rh-card variant="secondary" aria-label="${title}">
+  <h3 slot="header">${title}</h3>
+  <p>${content}</p>
+</rh-card>""" .
+
+rhds:Card rhds:hasTemplate rhds:CardBasic, rhds:CardWithImage, rhds:CardWithFooter, rhds:CardFull, rhds:CardSecondary .
+
+# =============================================================================
+# rh-badge
+# =============================================================================
+
+rhds:Badge a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Badge"@en ;
+    rdfs:comment "Used to annotate other information like a label or an object name"@en ;
+    rhds:tagName "rh-badge" ;
+    rhds:documentation <https://ux.redhat.com/elements/badge/guidelines> .
+
+rhds:BadgeNeutral a rhds:Template ;
+    rhds:templateName "neutral" ;
+    rhds:templateVariables "number" ;
+    rhds:templateValue """<rh-badge state="neutral" number="${number}" aria-label="${number} items"></rh-badge>""" .
+
+rhds:BadgeSuccess a rhds:Template ;
+    rhds:templateName "success" ;
+    rhds:templateVariables "number" ;
+    rhds:templateValue """<rh-badge state="success" number="${number}" aria-label="${number} successful"></rh-badge>""" .
+
+rhds:BadgeDanger a rhds:Template ;
+    rhds:templateName "danger" ;
+    rhds:templateVariables "number" ;
+    rhds:templateValue """<rh-badge state="danger" number="${number}" aria-label="${number} errors"></rh-badge>""" .
+
+rhds:BadgeWarning a rhds:Template ;
+    rhds:templateName "warning" ;
+    rhds:templateVariables "number" ;
+    rhds:templateValue """<rh-badge state="warning" number="${number}" aria-label="${number} warnings"></rh-badge>""" .
+
+rhds:BadgeInfo a rhds:Template ;
+    rhds:templateName "info" ;
+    rhds:templateVariables "number" ;
+    rhds:templateValue """<rh-badge state="info" number="${number}" aria-label="${number} info"></rh-badge>""" .
+
+rhds:BadgeWithThreshold a rhds:Template ;
+    rhds:templateName "with-threshold" ;
+    rhds:templateVariables "number, threshold" ;
+    rhds:templateValue """<rh-badge state="neutral" number="${number}" threshold="${threshold}" aria-label="${number} items"></rh-badge>""" .
+
+rhds:Badge rhds:hasTemplate rhds:BadgeNeutral, rhds:BadgeSuccess, rhds:BadgeDanger, rhds:BadgeWarning, rhds:BadgeInfo, rhds:BadgeWithThreshold .
+
+# =============================================================================
+# rh-alert
+# =============================================================================
+
+rhds:Alert a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Alert"@en ;
+    rdfs:comment "A banner used to notify a user about a change in status"@en ;
+    rhds:tagName "rh-alert" ;
+    rhds:documentation <https://ux.redhat.com/elements/alert/guidelines> .
+
+rhds:AlertInfo a rhds:Template ;
+    rhds:templateName "info" ;
+    rhds:templateVariables "title, message" ;
+    rhds:templateValue """<rh-alert state="info" aria-label="${title}" role="alert">
+  <h3 slot="header">${title}</h3>
+  <p>${message}</p>
+</rh-alert>""" .
+
+rhds:AlertSuccess a rhds:Template ;
+    rhds:templateName "success" ;
+    rhds:templateVariables "title, message" ;
+    rhds:templateValue """<rh-alert state="success" aria-label="${title}" role="alert">
+  <h3 slot="header">${title}</h3>
+  <p>${message}</p>
+</rh-alert>""" .
+
+rhds:AlertWarning a rhds:Template ;
+    rhds:templateName "warning" ;
+    rhds:templateVariables "title, message" ;
+    rhds:templateValue """<rh-alert state="warning" aria-label="${title}" role="alert">
+  <h3 slot="header">${title}</h3>
+  <p>${message}</p>
+</rh-alert>""" .
+
+rhds:AlertDanger a rhds:Template ;
+    rhds:templateName "danger" ;
+    rhds:templateVariables "title, message" ;
+    rhds:templateValue """<rh-alert state="danger" aria-label="${title}" role="alert">
+  <h3 slot="header">${title}</h3>
+  <p>${message}</p>
+</rh-alert>""" .
+
+rhds:AlertDismissable a rhds:Template ;
+    rhds:templateName "dismissable" ;
+    rhds:templateVariables "title, message, state" ;
+    rhds:templateValue """<rh-alert state="${state}" dismissable aria-label="${title}" role="alert">
+  <h3 slot="header">${title}</h3>
+  <p>${message}</p>
+</rh-alert>""" .
+
+rhds:AlertWithActions a rhds:Template ;
+    rhds:templateName "with-actions" ;
+    rhds:templateVariables "title, message, state, actionLabel" ;
+    rhds:templateValue """<rh-alert state="${state}" aria-label="${title}" role="alert">
+  <h3 slot="header">${title}</h3>
+  <p>${message}</p>
+  <rh-button slot="actions" variant="tertiary">${actionLabel}</rh-button>
+</rh-alert>""" .
+
+rhds:AlertInline a rhds:Template ;
+    rhds:templateName "inline" ;
+    rhds:templateVariables "title, message, state" ;
+    rhds:templateValue """<rh-alert state="${state}" variant="inline" aria-label="${title}" role="alert">
+  <h3 slot="header">${title}</h3>
+  <p>${message}</p>
+</rh-alert>""" .
+
+rhds:Alert rhds:hasTemplate rhds:AlertInfo, rhds:AlertSuccess, rhds:AlertWarning, rhds:AlertDanger, rhds:AlertDismissable, rhds:AlertWithActions, rhds:AlertInline .
+
+# =============================================================================
+# rh-tag
+# =============================================================================
+
+rhds:Tag a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Tag"@en ;
+    rdfs:comment "A caption added to an element for better clarity"@en ;
+    rhds:tagName "rh-tag" ;
+    rhds:documentation <https://ux.redhat.com/elements/tag/guidelines> .
+
+rhds:TagDefault a rhds:Template ;
+    rhds:templateName "default" ;
+    rhds:templateVariables "label" ;
+    rhds:templateValue """<rh-tag aria-label="${label}">${label}</rh-tag>""" .
+
+rhds:TagFilled a rhds:Template ;
+    rhds:templateName "filled" ;
+    rhds:templateVariables "label, color" ;
+    rhds:templateValue """<rh-tag variant="filled" color="${color}" aria-label="${label}">${label}</rh-tag>""" .
+
+rhds:TagOutline a rhds:Template ;
+    rhds:templateName "outline" ;
+    rhds:templateVariables "label, color" ;
+    rhds:templateValue """<rh-tag variant="outline" color="${color}" aria-label="${label}">${label}</rh-tag>""" .
+
+rhds:TagWithIcon a rhds:Template ;
+    rhds:templateName "with-icon" ;
+    rhds:templateVariables "label, icon, iconSet" ;
+    rhds:templateValue """<rh-tag icon="${icon}" icon-set="${iconSet}" aria-label="${label}">${label}</rh-tag>""" .
+
+rhds:TagLink a rhds:Template ;
+    rhds:templateName "link" ;
+    rhds:templateVariables "label, href" ;
+    rhds:templateValue """<rh-tag href="${href}" aria-label="${label}">${label}</rh-tag>""" .
+
+rhds:TagDisabled a rhds:Template ;
+    rhds:templateName "disabled" ;
+    rhds:templateVariables "label" ;
+    rhds:templateValue """<rh-tag disabled aria-label="${label}">${label}</rh-tag>""" .
+
+rhds:Tag rhds:hasTemplate rhds:TagDefault, rhds:TagFilled, rhds:TagOutline, rhds:TagWithIcon, rhds:TagLink, rhds:TagDisabled .
+
+# =============================================================================
+# rh-cta (Call to Action)
+# =============================================================================
+
+rhds:Cta a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Call to Action"@en ;
+    rdfs:comment "Styled text representing a link"@en ;
+    rhds:tagName "rh-cta" ;
+    rhds:documentation <https://ux.redhat.com/elements/cta/guidelines> .
+
+rhds:CtaPrimary a rhds:Template ;
+    rhds:templateName "primary" ;
+    rhds:templateVariables "label, href" ;
+    rhds:templateValue """<rh-cta variant="primary" href="${href}">${label}</rh-cta>""" .
+
+rhds:CtaSecondary a rhds:Template ;
+    rhds:templateName "secondary" ;
+    rhds:templateVariables "label, href" ;
+    rhds:templateValue """<rh-cta variant="secondary" href="${href}">${label}</rh-cta>""" .
+
+rhds:CtaBrick a rhds:Template ;
+    rhds:templateName "brick" ;
+    rhds:templateVariables "label, href" ;
+    rhds:templateValue """<rh-cta variant="brick" href="${href}">${label}</rh-cta>""" .
+
+rhds:CtaDefault a rhds:Template ;
+    rhds:templateName "default" ;
+    rhds:templateVariables "label, href" ;
+    rhds:templateValue """<rh-cta href="${href}">${label}</rh-cta>""" .
+
+rhds:CtaWithIcon a rhds:Template ;
+    rhds:templateName "with-icon" ;
+    rhds:templateVariables "label, href, icon, iconSet" ;
+    rhds:templateValue """<rh-cta variant="primary" href="${href}" icon="${icon}" icon-set="${iconSet}">${label}</rh-cta>""" .
+
+rhds:CtaDownload a rhds:Template ;
+    rhds:templateName "download" ;
+    rhds:templateVariables "label, href, filename" ;
+    rhds:templateValue """<rh-cta variant="primary" href="${href}" download="${filename}">${label}</rh-cta>""" .
+
+rhds:CtaExternal a rhds:Template ;
+    rhds:templateName "external" ;
+    rhds:templateVariables "label, href" ;
+    rhds:templateValue """<rh-cta variant="primary" href="${href}" target="_blank" rel="noopener noreferrer">${label}</rh-cta>""" .
+
+rhds:Cta rhds:hasTemplate rhds:CtaPrimary, rhds:CtaSecondary, rhds:CtaBrick, rhds:CtaDefault, rhds:CtaWithIcon, rhds:CtaDownload, rhds:CtaExternal .
+
+# =============================================================================
+# rh-tabs
+# =============================================================================
+
+rhds:Tabs a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Tabs"@en ;
+    rdfs:comment "Organize and navigate between sections of content"@en ;
+    rhds:tagName "rh-tabs" ;
+    rhds:documentation <https://ux.redhat.com/elements/tabs/guidelines> .
+
+rhds:TabsBasic a rhds:Template ;
+    rhds:templateName "basic" ;
+    rhds:templateVariables "label, tab1Title, tab1Content, tab2Title, tab2Content" ;
+    rhds:templateValue """<rh-tabs aria-label="${label}">
+  <rh-tab slot="tab">${tab1Title}</rh-tab>
+  <rh-tab-panel>${tab1Content}</rh-tab-panel>
+  <rh-tab slot="tab">${tab2Title}</rh-tab>
+  <rh-tab-panel>${tab2Content}</rh-tab-panel>
+</rh-tabs>""" .
+
+rhds:TabsThree a rhds:Template ;
+    rhds:templateName "three-tabs" ;
+    rhds:templateVariables "label, tab1Title, tab1Content, tab2Title, tab2Content, tab3Title, tab3Content" ;
+    rhds:templateValue """<rh-tabs aria-label="${label}">
+  <rh-tab slot="tab">${tab1Title}</rh-tab>
+  <rh-tab-panel>${tab1Content}</rh-tab-panel>
+  <rh-tab slot="tab">${tab2Title}</rh-tab>
+  <rh-tab-panel>${tab2Content}</rh-tab-panel>
+  <rh-tab slot="tab">${tab3Title}</rh-tab>
+  <rh-tab-panel>${tab3Content}</rh-tab-panel>
+</rh-tabs>""" .
+
+rhds:TabsBox a rhds:Template ;
+    rhds:templateName "box" ;
+    rhds:templateVariables "label, tab1Title, tab1Content, tab2Title, tab2Content" ;
+    rhds:templateValue """<rh-tabs box aria-label="${label}">
+  <rh-tab slot="tab">${tab1Title}</rh-tab>
+  <rh-tab-panel>${tab1Content}</rh-tab-panel>
+  <rh-tab slot="tab">${tab2Title}</rh-tab>
+  <rh-tab-panel>${tab2Content}</rh-tab-panel>
+</rh-tabs>""" .
+
+rhds:TabsVertical a rhds:Template ;
+    rhds:templateName "vertical" ;
+    rhds:templateVariables "label, tab1Title, tab1Content, tab2Title, tab2Content" ;
+    rhds:templateValue """<rh-tabs vertical aria-label="${label}">
+  <rh-tab slot="tab">${tab1Title}</rh-tab>
+  <rh-tab-panel>${tab1Content}</rh-tab-panel>
+  <rh-tab slot="tab">${tab2Title}</rh-tab>
+  <rh-tab-panel>${tab2Content}</rh-tab-panel>
+</rh-tabs>""" .
+
+rhds:TabsCentered a rhds:Template ;
+    rhds:templateName "centered" ;
+    rhds:templateVariables "label, tab1Title, tab1Content, tab2Title, tab2Content" ;
+    rhds:templateValue """<rh-tabs centered aria-label="${label}">
+  <rh-tab slot="tab">${tab1Title}</rh-tab>
+  <rh-tab-panel>${tab1Content}</rh-tab-panel>
+  <rh-tab slot="tab">${tab2Title}</rh-tab>
+  <rh-tab-panel>${tab2Content}</rh-tab-panel>
+</rh-tabs>""" .
+
+rhds:Tabs rhds:hasTemplate rhds:TabsBasic, rhds:TabsThree, rhds:TabsBox, rhds:TabsVertical, rhds:TabsCentered .
+
+# =============================================================================
+# rh-accordion
+# =============================================================================
+
+rhds:Accordion a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Accordion"@en ;
+    rdfs:comment "A stacked list of panels for expanding/collapsing information"@en ;
+    rhds:tagName "rh-accordion" ;
+    rhds:documentation <https://ux.redhat.com/elements/accordion/guidelines> .
+
+rhds:AccordionBasic a rhds:Template ;
+    rhds:templateName "basic" ;
+    rhds:templateVariables "header1, content1, header2, content2" ;
+    rhds:templateValue """<rh-accordion>
+  <rh-accordion-header>
+    <h3>${header1}</h3>
+  </rh-accordion-header>
+  <rh-accordion-panel>
+    <p>${content1}</p>
+  </rh-accordion-panel>
+  <rh-accordion-header>
+    <h3>${header2}</h3>
+  </rh-accordion-header>
+  <rh-accordion-panel>
+    <p>${content2}</p>
+  </rh-accordion-panel>
+</rh-accordion>""" .
+
+rhds:AccordionSingle a rhds:Template ;
+    rhds:templateName "single" ;
+    rhds:templateVariables "header, content" ;
+    rhds:templateValue """<rh-accordion>
+  <rh-accordion-header>
+    <h3>${header}</h3>
+  </rh-accordion-header>
+  <rh-accordion-panel>
+    <p>${content}</p>
+  </rh-accordion-panel>
+</rh-accordion>""" .
+
+rhds:AccordionLarge a rhds:Template ;
+    rhds:templateName "large" ;
+    rhds:templateVariables "header1, content1, header2, content2" ;
+    rhds:templateValue """<rh-accordion large>
+  <rh-accordion-header>
+    <h3>${header1}</h3>
+  </rh-accordion-header>
+  <rh-accordion-panel>
+    <p>${content1}</p>
+  </rh-accordion-panel>
+  <rh-accordion-header>
+    <h3>${header2}</h3>
+  </rh-accordion-header>
+  <rh-accordion-panel>
+    <p>${content2}</p>
+  </rh-accordion-panel>
+</rh-accordion>""" .
+
+rhds:AccordionBordered a rhds:Template ;
+    rhds:templateName "bordered" ;
+    rhds:templateVariables "header1, content1, header2, content2" ;
+    rhds:templateValue """<rh-accordion accents="inline">
+  <rh-accordion-header>
+    <h3>${header1}</h3>
+  </rh-accordion-header>
+  <rh-accordion-panel>
+    <p>${content1}</p>
+  </rh-accordion-panel>
+  <rh-accordion-header>
+    <h3>${header2}</h3>
+  </rh-accordion-header>
+  <rh-accordion-panel>
+    <p>${content2}</p>
+  </rh-accordion-panel>
+</rh-accordion>""" .
+
+rhds:Accordion rhds:hasTemplate rhds:AccordionBasic, rhds:AccordionSingle, rhds:AccordionLarge, rhds:AccordionBordered .
+
+# =============================================================================
+# rh-dialog
+# =============================================================================
+
+rhds:Dialog a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Dialog"@en ;
+    rdfs:comment "Displays important information without navigating away"@en ;
+    rhds:tagName "rh-dialog" ;
+    rhds:documentation <https://ux.redhat.com/elements/dialog/guidelines> .
+
+rhds:DialogBasic a rhds:Template ;
+    rhds:templateName "basic" ;
+    rhds:templateVariables "triggerId, triggerLabel, dialogTitle, dialogContent" ;
+    rhds:templateValue """<rh-button id="${triggerId}">${triggerLabel}</rh-button>
+<rh-dialog trigger="${triggerId}" aria-labelledby="dialog-title">
+  <h2 slot="header" id="dialog-title">${dialogTitle}</h2>
+  <p>${dialogContent}</p>
+</rh-dialog>""" .
+
+rhds:DialogWithFooter a rhds:Template ;
+    rhds:templateName "with-footer" ;
+    rhds:templateVariables "triggerId, triggerLabel, dialogTitle, dialogContent, confirmLabel, cancelLabel" ;
+    rhds:templateValue """<rh-button id="${triggerId}">${triggerLabel}</rh-button>
+<rh-dialog trigger="${triggerId}" aria-labelledby="dialog-title">
+  <h2 slot="header" id="dialog-title">${dialogTitle}</h2>
+  <p>${dialogContent}</p>
+  <div slot="footer">
+    <rh-button variant="primary">${confirmLabel}</rh-button>
+    <rh-button variant="secondary">${cancelLabel}</rh-button>
+  </div>
+</rh-dialog>""" .
+
+rhds:DialogVideo a rhds:Template ;
+    rhds:templateName "video" ;
+    rhds:templateVariables "triggerId, triggerLabel, videoSrc, videoTitle" ;
+    rhds:templateValue """<rh-button id="${triggerId}">${triggerLabel}</rh-button>
+<rh-dialog trigger="${triggerId}" variant="video" aria-labelledby="dialog-title">
+  <h2 slot="header" id="dialog-title">${videoTitle}</h2>
+  <video controls src="${videoSrc}"></video>
+</rh-dialog>""" .
+
+rhds:DialogSmall a rhds:Template ;
+    rhds:templateName "small" ;
+    rhds:templateVariables "triggerId, triggerLabel, dialogTitle, dialogContent" ;
+    rhds:templateValue """<rh-button id="${triggerId}">${triggerLabel}</rh-button>
+<rh-dialog trigger="${triggerId}" variant="small" aria-labelledby="dialog-title">
+  <h2 slot="header" id="dialog-title">${dialogTitle}</h2>
+  <p>${dialogContent}</p>
+</rh-dialog>""" .
+
+rhds:Dialog rhds:hasTemplate rhds:DialogBasic, rhds:DialogWithFooter, rhds:DialogVideo, rhds:DialogSmall .
+
+# =============================================================================
+# rh-spinner
+# =============================================================================
+
+rhds:Spinner a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Spinner"@en ;
+    rdfs:comment "Indicates that an action is in progress"@en ;
+    rhds:tagName "rh-spinner" ;
+    rhds:documentation <https://ux.redhat.com/elements/spinner/guidelines> .
+
+rhds:SpinnerDefault a rhds:Template ;
+    rhds:templateName "default" ;
+    rhds:templateVariables "label" ;
+    rhds:templateValue """<rh-spinner aria-label="${label}">${label}</rh-spinner>""" .
+
+rhds:SpinnerSmall a rhds:Template ;
+    rhds:templateName "small" ;
+    rhds:templateVariables "label" ;
+    rhds:templateValue """<rh-spinner size="sm" aria-label="${label}">${label}</rh-spinner>""" .
+
+rhds:SpinnerMedium a rhds:Template ;
+    rhds:templateName "medium" ;
+    rhds:templateVariables "label" ;
+    rhds:templateValue """<rh-spinner size="md" aria-label="${label}">${label}</rh-spinner>""" .
+
+rhds:SpinnerLarge a rhds:Template ;
+    rhds:templateName "large" ;
+    rhds:templateVariables "label" ;
+    rhds:templateValue """<rh-spinner size="lg" aria-label="${label}">${label}</rh-spinner>""" .
+
+rhds:SpinnerXLarge a rhds:Template ;
+    rhds:templateName "xlarge" ;
+    rhds:templateVariables "label" ;
+    rhds:templateValue """<rh-spinner size="xl" aria-label="${label}">${label}</rh-spinner>""" .
+
+rhds:Spinner rhds:hasTemplate rhds:SpinnerDefault, rhds:SpinnerSmall, rhds:SpinnerMedium, rhds:SpinnerLarge, rhds:SpinnerXLarge .
+
+# =============================================================================
+# rh-tooltip
+# =============================================================================
+
+rhds:Tooltip a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Tooltip"@en ;
+    rdfs:comment "A floating text area with helpful or contextual information"@en ;
+    rhds:tagName "rh-tooltip" ;
+    rhds:documentation <https://ux.redhat.com/elements/tooltip/guidelines> .
+
+rhds:TooltipTop a rhds:Template ;
+    rhds:templateName "top" ;
+    rhds:templateVariables "triggerContent, tooltipContent" ;
+    rhds:templateValue """<rh-tooltip position="top">
+  <span>${triggerContent}</span>
+  <span slot="content">${tooltipContent}</span>
+</rh-tooltip>""" .
+
+rhds:TooltipBottom a rhds:Template ;
+    rhds:templateName "bottom" ;
+    rhds:templateVariables "triggerContent, tooltipContent" ;
+    rhds:templateValue """<rh-tooltip position="bottom">
+  <span>${triggerContent}</span>
+  <span slot="content">${tooltipContent}</span>
+</rh-tooltip>""" .
+
+rhds:TooltipLeft a rhds:Template ;
+    rhds:templateName "left" ;
+    rhds:templateVariables "triggerContent, tooltipContent" ;
+    rhds:templateValue """<rh-tooltip position="left">
+  <span>${triggerContent}</span>
+  <span slot="content">${tooltipContent}</span>
+</rh-tooltip>""" .
+
+rhds:TooltipRight a rhds:Template ;
+    rhds:templateName "right" ;
+    rhds:templateVariables "triggerContent, tooltipContent" ;
+    rhds:templateValue """<rh-tooltip position="right">
+  <span>${triggerContent}</span>
+  <span slot="content">${tooltipContent}</span>
+</rh-tooltip>""" .
+
+rhds:TooltipWithButton a rhds:Template ;
+    rhds:templateName "with-button" ;
+    rhds:templateVariables "buttonLabel, tooltipContent" ;
+    rhds:templateValue """<rh-tooltip position="top">
+  <rh-button variant="secondary">${buttonLabel}</rh-button>
+  <span slot="content">${tooltipContent}</span>
+</rh-tooltip>""" .
+
+rhds:Tooltip rhds:hasTemplate rhds:TooltipTop, rhds:TooltipBottom, rhds:TooltipLeft, rhds:TooltipRight, rhds:TooltipWithButton .
+
+# =============================================================================
+# rh-stat
+# =============================================================================
+
+rhds:Stat a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Stat"@en ;
+    rdfs:comment "Showcases a data point or quick fact visually"@en ;
+    rhds:tagName "rh-stat" ;
+    rhds:documentation <https://ux.redhat.com/elements/stat/guidelines> .
+
+rhds:StatBasic a rhds:Template ;
+    rhds:templateName "basic" ;
+    rhds:templateVariables "title, statistic, description" ;
+    rhds:templateValue """<rh-stat>
+  <span slot="title">${title}</span>
+  <span slot="statistic">${statistic}</span>
+  <span>${description}</span>
+</rh-stat>""" .
+
+rhds:StatWithIcon a rhds:Template ;
+    rhds:templateName "with-icon" ;
+    rhds:templateVariables "title, statistic, description, icon, iconSet" ;
+    rhds:templateValue """<rh-stat icon="${icon}" icon-set="${iconSet}">
+  <span slot="title">${title}</span>
+  <span slot="statistic">${statistic}</span>
+  <span>${description}</span>
+</rh-stat>""" .
+
+rhds:StatWithCta a rhds:Template ;
+    rhds:templateName "with-cta" ;
+    rhds:templateVariables "title, statistic, description, ctaLabel, ctaHref" ;
+    rhds:templateValue """<rh-stat>
+  <span slot="title">${title}</span>
+  <span slot="statistic">${statistic}</span>
+  <span>${description}</span>
+  <rh-cta slot="cta" href="${ctaHref}">${ctaLabel}</rh-cta>
+</rh-stat>""" .
+
+rhds:StatLarge a rhds:Template ;
+    rhds:templateName "large" ;
+    rhds:templateVariables "title, statistic, description" ;
+    rhds:templateValue """<rh-stat size="large">
+  <span slot="title">${title}</span>
+  <span slot="statistic">${statistic}</span>
+  <span>${description}</span>
+</rh-stat>""" .
+
+rhds:StatTopTitle a rhds:Template ;
+    rhds:templateName "top-title" ;
+    rhds:templateVariables "title, statistic, description" ;
+    rhds:templateValue """<rh-stat top="title">
+  <span slot="title">${title}</span>
+  <span slot="statistic">${statistic}</span>
+  <span>${description}</span>
+</rh-stat>""" .
+
+rhds:Stat rhds:hasTemplate rhds:StatBasic, rhds:StatWithIcon, rhds:StatWithCta, rhds:StatLarge, rhds:StatTopTitle .
+
+# =============================================================================
+# rh-blockquote
+# =============================================================================
+
+rhds:Blockquote a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Blockquote"@en ;
+    rdfs:comment "Styled quote text with an icon and attribution"@en ;
+    rhds:tagName "rh-blockquote" ;
+    rhds:documentation <https://ux.redhat.com/elements/blockquote/guidelines> .
+
+rhds:BlockquoteBasic a rhds:Template ;
+    rhds:templateName "basic" ;
+    rhds:templateVariables "quote, author" ;
+    rhds:templateValue """<rh-blockquote aria-label="Quote by ${author}">
+  <p>${quote}</p>
+  <span slot="author">${author}</span>
+</rh-blockquote>""" .
+
+rhds:BlockquoteWithTitle a rhds:Template ;
+    rhds:templateName "with-title" ;
+    rhds:templateVariables "quote, author, title" ;
+    rhds:templateValue """<rh-blockquote aria-label="Quote by ${author}">
+  <p>${quote}</p>
+  <span slot="author">${author}</span>
+  <span slot="title">${title}</span>
+</rh-blockquote>""" .
+
+rhds:BlockquoteHighlight a rhds:Template ;
+    rhds:templateName "highlight" ;
+    rhds:templateVariables "quote, author" ;
+    rhds:templateValue """<rh-blockquote highlight aria-label="Quote by ${author}">
+  <p>${quote}</p>
+  <span slot="author">${author}</span>
+</rh-blockquote>""" .
+
+rhds:BlockquoteLarge a rhds:Template ;
+    rhds:templateName "large" ;
+    rhds:templateVariables "quote, author, title" ;
+    rhds:templateValue """<rh-blockquote size="large" aria-label="Quote by ${author}">
+  <p>${quote}</p>
+  <span slot="author">${author}</span>
+  <span slot="title">${title}</span>
+</rh-blockquote>""" .
+
+rhds:BlockquoteCentered a rhds:Template ;
+    rhds:templateName "centered" ;
+    rhds:templateVariables "quote, author" ;
+    rhds:templateValue """<rh-blockquote align="center" aria-label="Quote by ${author}">
+  <p>${quote}</p>
+  <span slot="author">${author}</span>
+</rh-blockquote>""" .
+
+rhds:Blockquote rhds:hasTemplate rhds:BlockquoteBasic, rhds:BlockquoteWithTitle, rhds:BlockquoteHighlight, rhds:BlockquoteLarge, rhds:BlockquoteCentered .
+
+# =============================================================================
+# rh-icon
+# =============================================================================
+
+rhds:Icon a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Icon"@en ;
+    rdfs:comment "Represents general concepts and can support text"@en ;
+    rhds:tagName "rh-icon" ;
+    rhds:documentation <https://ux.redhat.com/elements/icon/guidelines> .
+
+rhds:IconStandard a rhds:Template ;
+    rhds:templateName "standard" ;
+    rhds:templateVariables "icon, label" ;
+    rhds:templateValue """<rh-icon icon="${icon}" set="standard" aria-label="${label}"></rh-icon>""" .
+
+rhds:IconUI a rhds:Template ;
+    rhds:templateName "ui" ;
+    rhds:templateVariables "icon, label" ;
+    rhds:templateValue """<rh-icon icon="${icon}" set="ui" aria-label="${label}"></rh-icon>""" .
+
+rhds:IconMicrons a rhds:Template ;
+    rhds:templateName "microns" ;
+    rhds:templateVariables "icon, label" ;
+    rhds:templateValue """<rh-icon icon="${icon}" set="microns" aria-label="${label}"></rh-icon>""" .
+
+rhds:IconSocial a rhds:Template ;
+    rhds:templateName "social" ;
+    rhds:templateVariables "icon, label" ;
+    rhds:templateValue """<rh-icon icon="${icon}" set="social" aria-label="${label}"></rh-icon>""" .
+
+rhds:IconSized a rhds:Template ;
+    rhds:templateName "sized" ;
+    rhds:templateVariables "icon, size, label" ;
+    rhds:templateValue """<rh-icon icon="${icon}" set="standard" size="${size}" aria-label="${label}"></rh-icon>""" .
+
+rhds:Icon rhds:hasTemplate rhds:IconStandard, rhds:IconUI, rhds:IconMicrons, rhds:IconSocial, rhds:IconSized .
+
+# =============================================================================
+# rh-chip
+# =============================================================================
+
+rhds:Chip a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Chip"@en ;
+    rdfs:comment "Used to filter information or indicate a selection"@en ;
+    rhds:tagName "rh-chip" ;
+    rhds:documentation <https://ux.redhat.com/elements/chip/guidelines> .
+
+rhds:ChipDefault a rhds:Template ;
+    rhds:templateName "default" ;
+    rhds:templateVariables "label" ;
+    rhds:templateValue """<rh-chip aria-label="${label}">${label}</rh-chip>""" .
+
+rhds:ChipReadonly a rhds:Template ;
+    rhds:templateName "readonly" ;
+    rhds:templateVariables "label" ;
+    rhds:templateValue """<rh-chip readonly aria-label="${label}">${label}</rh-chip>""" .
+
+rhds:ChipOverflow a rhds:Template ;
+    rhds:templateName "overflow" ;
+    rhds:templateVariables "count" ;
+    rhds:templateValue """<rh-chip overflow-chip aria-label="${count} more">${count} more</rh-chip>""" .
+
+rhds:Chip rhds:hasTemplate rhds:ChipDefault, rhds:ChipReadonly, rhds:ChipOverflow .
+
+# =============================================================================
+# rh-chip-group
+# =============================================================================
+
+rhds:ChipGroup a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Chip Group"@en ;
+    rdfs:comment "A group of chips"@en ;
+    rhds:tagName "rh-chip-group" ;
+    rhds:documentation <https://ux.redhat.com/elements/chip-group/guidelines> .
+
+rhds:ChipGroupBasic a rhds:Template ;
+    rhds:templateName "basic" ;
+    rhds:templateVariables "chip1, chip2, chip3" ;
+    rhds:templateValue """<rh-chip-group>
+  <rh-chip>${chip1}</rh-chip>
+  <rh-chip>${chip2}</rh-chip>
+  <rh-chip>${chip3}</rh-chip>
+</rh-chip-group>""" .
+
+rhds:ChipGroupWithLabel a rhds:Template ;
+    rhds:templateName "with-label" ;
+    rhds:templateVariables "label, chip1, chip2, chip3" ;
+    rhds:templateValue """<rh-chip-group>
+  <span slot="label">${label}</span>
+  <rh-chip>${chip1}</rh-chip>
+  <rh-chip>${chip2}</rh-chip>
+  <rh-chip>${chip3}</rh-chip>
+</rh-chip-group>""" .
+
+rhds:ChipGroup rhds:hasTemplate rhds:ChipGroupBasic, rhds:ChipGroupWithLabel .
+
+# =============================================================================
+# rh-code-block
+# =============================================================================
+
+rhds:CodeBlock a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Code Block"@en ;
+    rdfs:comment "Applies special formatting to sections of code"@en ;
+    rhds:tagName "rh-code-block" ;
+    rhds:documentation <https://ux.redhat.com/elements/code-block/guidelines> .
+
+rhds:CodeBlockBasic a rhds:Template ;
+    rhds:templateName "basic" ;
+    rhds:templateVariables "code" ;
+    rhds:templateValue """<rh-code-block aria-label="Code example">
+  <script type="text/sample">${code}</script>
+</rh-code-block>""" .
+
+rhds:CodeBlockWithActions a rhds:Template ;
+    rhds:templateName "with-actions" ;
+    rhds:templateVariables "code" ;
+    rhds:templateValue """<rh-code-block actions="copy" aria-label="Code example with copy">
+  <script type="text/sample">${code}</script>
+</rh-code-block>""" .
+
+rhds:CodeBlockExpandable a rhds:Template ;
+    rhds:templateName "expandable" ;
+    rhds:templateVariables "code, lines" ;
+    rhds:templateValue """<rh-code-block actions="copy,expand" lines="${lines}" aria-label="Expandable code example">
+  <script type="text/sample">${code}</script>
+</rh-code-block>""" .
+
+rhds:CodeBlock rhds:hasTemplate rhds:CodeBlockBasic, rhds:CodeBlockWithActions, rhds:CodeBlockExpandable .
+
+# =============================================================================
+# rh-breadcrumb
+# =============================================================================
+
+rhds:Breadcrumb a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Breadcrumb"@en ;
+    rdfs:comment "Secondary navigation showing page hierarchy"@en ;
+    rhds:tagName "rh-breadcrumb" ;
+    rhds:documentation <https://ux.redhat.com/elements/breadcrumb/guidelines> .
+
+rhds:BreadcrumbBasic a rhds:Template ;
+    rhds:templateName "basic" ;
+    rhds:templateVariables "link1Label, link1Href, link2Label, link2Href, currentLabel" ;
+    rhds:templateValue """<rh-breadcrumb aria-label="Breadcrumb">
+  <a href="${link1Href}">${link1Label}</a>
+  <a href="${link2Href}">${link2Label}</a>
+  <span aria-current="page">${currentLabel}</span>
+</rh-breadcrumb>""" .
+
+rhds:BreadcrumbShort a rhds:Template ;
+    rhds:templateName "short" ;
+    rhds:templateVariables "linkLabel, linkHref, currentLabel" ;
+    rhds:templateValue """<rh-breadcrumb aria-label="Breadcrumb">
+  <a href="${linkHref}">${linkLabel}</a>
+  <span aria-current="page">${currentLabel}</span>
+</rh-breadcrumb>""" .
+
+rhds:Breadcrumb rhds:hasTemplate rhds:BreadcrumbBasic, rhds:BreadcrumbShort .
+
+# =============================================================================
+# rh-progress-stepper
+# =============================================================================
+
+rhds:ProgressStepper a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Progress Stepper"@en ;
+    rdfs:comment "Conveys steps necessary to complete a process"@en ;
+    rhds:tagName "rh-progress-stepper" ;
+    rhds:documentation <https://ux.redhat.com/elements/progress-stepper/guidelines> .
+
+rhds:ProgressStepperBasic a rhds:Template ;
+    rhds:templateName "basic" ;
+    rhds:templateVariables "step1Title, step2Title, step3Title, activeStep" ;
+    rhds:templateValue """<rh-progress-stepper>
+  <rh-progress-step variant="${activeStep == 1 ? 'active' : 'done'}">${step1Title}</rh-progress-step>
+  <rh-progress-step variant="${activeStep == 2 ? 'active' : (activeStep > 2 ? 'done' : 'pending')}">${step2Title}</rh-progress-step>
+  <rh-progress-step variant="${activeStep == 3 ? 'active' : 'pending'}">${step3Title}</rh-progress-step>
+</rh-progress-stepper>""" .
+
+rhds:ProgressStepperVertical a rhds:Template ;
+    rhds:templateName "vertical" ;
+    rhds:templateVariables "step1Title, step1Desc, step2Title, step2Desc, step3Title, step3Desc" ;
+    rhds:templateValue """<rh-progress-stepper vertical>
+  <rh-progress-step variant="done">
+    <span slot="title">${step1Title}</span>
+    <span slot="description">${step1Desc}</span>
+  </rh-progress-step>
+  <rh-progress-step variant="active">
+    <span slot="title">${step2Title}</span>
+    <span slot="description">${step2Desc}</span>
+  </rh-progress-step>
+  <rh-progress-step variant="pending">
+    <span slot="title">${step3Title}</span>
+    <span slot="description">${step3Desc}</span>
+  </rh-progress-step>
+</rh-progress-stepper>""" .
+
+rhds:ProgressStepper rhds:hasTemplate rhds:ProgressStepperBasic, rhds:ProgressStepperVertical .
+
+# =============================================================================
+# rh-switch
+# =============================================================================
+
+rhds:Switch a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Switch"@en ;
+    rdfs:comment "Toggles the state of a setting"@en ;
+    rhds:tagName "rh-switch" ;
+    rhds:documentation <https://ux.redhat.com/elements/switch/guidelines> .
+
+rhds:SwitchBasic a rhds:Template ;
+    rhds:templateName "basic" ;
+    rhds:templateVariables "label, name" ;
+    rhds:templateValue """<rh-switch name="${name}" aria-label="${label}">${label}</rh-switch>""" .
+
+rhds:SwitchChecked a rhds:Template ;
+    rhds:templateName "checked" ;
+    rhds:templateVariables "label, name" ;
+    rhds:templateValue """<rh-switch name="${name}" checked aria-label="${label}">${label}</rh-switch>""" .
+
+rhds:SwitchDisabled a rhds:Template ;
+    rhds:templateName "disabled" ;
+    rhds:templateVariables "label, name" ;
+    rhds:templateValue """<rh-switch name="${name}" disabled aria-label="${label}">${label}</rh-switch>""" .
+
+rhds:SwitchWithMessages a rhds:Template ;
+    rhds:templateName "with-messages" ;
+    rhds:templateVariables "label, name, onMessage, offMessage" ;
+    rhds:templateValue """<rh-switch name="${name}" message-on="${onMessage}" message-off="${offMessage}" aria-label="${label}">${label}</rh-switch>""" .
+
+rhds:Switch rhds:hasTemplate rhds:SwitchBasic, rhds:SwitchChecked, rhds:SwitchDisabled, rhds:SwitchWithMessages .
+
+# =============================================================================
+# rh-tile
+# =============================================================================
+
+rhds:Tile a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Tile"@en ;
+    rdfs:comment "A flexible layout with a clickable contained surface"@en ;
+    rhds:tagName "rh-tile" ;
+    rhds:documentation <https://ux.redhat.com/elements/tile/guidelines> .
+
+rhds:TileBasic a rhds:Template ;
+    rhds:templateName "basic" ;
+    rhds:templateVariables "title, content" ;
+    rhds:templateValue """<rh-tile aria-label="${title}">
+  <h3 slot="headline">${title}</h3>
+  <p>${content}</p>
+</rh-tile>""" .
+
+rhds:TileWithIcon a rhds:Template ;
+    rhds:templateName "with-icon" ;
+    rhds:templateVariables "title, content, icon, iconSet" ;
+    rhds:templateValue """<rh-tile aria-label="${title}">
+  <rh-icon slot="icon" icon="${icon}" set="${iconSet}"></rh-icon>
+  <h3 slot="headline">${title}</h3>
+  <p>${content}</p>
+</rh-tile>""" .
+
+rhds:TileWithImage a rhds:Template ;
+    rhds:templateName "with-image" ;
+    rhds:templateVariables "title, content, imageSrc, imageAlt" ;
+    rhds:templateValue """<rh-tile aria-label="${title}">
+  <img slot="image" src="${imageSrc}" alt="${imageAlt}">
+  <h3 slot="headline">${title}</h3>
+  <p>${content}</p>
+</rh-tile>""" .
+
+rhds:TileLink a rhds:Template ;
+    rhds:templateName "link" ;
+    rhds:templateVariables "title, content, href" ;
+    rhds:templateValue """<rh-tile href="${href}" aria-label="${title}">
+  <h3 slot="headline">${title}</h3>
+  <p>${content}</p>
+</rh-tile>""" .
+
+rhds:TileRadio a rhds:Template ;
+    rhds:templateName "radio" ;
+    rhds:templateVariables "title, content, name, value" ;
+    rhds:templateValue """<rh-tile form-type="radio" name="${name}" value="${value}" aria-label="${title}">
+  <h3 slot="headline">${title}</h3>
+  <p>${content}</p>
+</rh-tile>""" .
+
+rhds:TileCheckbox a rhds:Template ;
+    rhds:templateName "checkbox" ;
+    rhds:templateVariables "title, content, name, value" ;
+    rhds:templateValue """<rh-tile form-type="checkbox" name="${name}" value="${value}" aria-label="${title}">
+  <h3 slot="headline">${title}</h3>
+  <p>${content}</p>
+</rh-tile>""" .
+
+rhds:Tile rhds:hasTemplate rhds:TileBasic, rhds:TileWithIcon, rhds:TileWithImage, rhds:TileLink, rhds:TileRadio, rhds:TileCheckbox .
+
+# =============================================================================
+# rh-timestamp
+# =============================================================================
+
+rhds:Timestamp a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Timestamp"@en ;
+    rdfs:comment "Provides consistent formats for displaying date and time"@en ;
+    rhds:tagName "rh-timestamp" ;
+    rhds:documentation <https://ux.redhat.com/elements/timestamp/guidelines> .
+
+rhds:TimestampDefault a rhds:Template ;
+    rhds:templateName "default" ;
+    rhds:templateVariables "date" ;
+    rhds:templateValue """<rh-timestamp date="${date}" aria-label="Date: ${date}"></rh-timestamp>""" .
+
+rhds:TimestampRelative a rhds:Template ;
+    rhds:templateName "relative" ;
+    rhds:templateVariables "date" ;
+    rhds:templateValue """<rh-timestamp date="${date}" relative aria-label="Date: ${date}"></rh-timestamp>""" .
+
+rhds:TimestampWithTime a rhds:Template ;
+    rhds:templateName "with-time" ;
+    rhds:templateVariables "date" ;
+    rhds:templateValue """<rh-timestamp date="${date}" time="medium" aria-label="Date and time: ${date}"></rh-timestamp>""" .
+
+rhds:TimestampCustomFormat a rhds:Template ;
+    rhds:templateName "custom-format" ;
+    rhds:templateVariables "date, dateFormat, timeFormat" ;
+    rhds:templateValue """<rh-timestamp date="${date}" date-format="${dateFormat}" time-format="${timeFormat}" aria-label="Date: ${date}"></rh-timestamp>""" .
+
+rhds:Timestamp rhds:hasTemplate rhds:TimestampDefault, rhds:TimestampRelative, rhds:TimestampWithTime, rhds:TimestampCustomFormat .
+
+# =============================================================================
+# rh-pagination
+# =============================================================================
+
+rhds:Pagination a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Pagination"@en ;
+    rdfs:comment "Allows users to navigate between pages of content"@en ;
+    rhds:tagName "rh-pagination" ;
+    rhds:documentation <https://ux.redhat.com/elements/pagination/guidelines> .
+
+rhds:PaginationBasic a rhds:Template ;
+    rhds:templateName "basic" ;
+    rhds:templateVariables "totalPages" ;
+    rhds:templateValue """<rh-pagination aria-label="Pagination" page-count="${totalPages}"></rh-pagination>""" .
+
+rhds:PaginationWithSize a rhds:Template ;
+    rhds:templateName "with-size" ;
+    rhds:templateVariables "totalPages, pageSize" ;
+    rhds:templateValue """<rh-pagination aria-label="Pagination" page-count="${totalPages}" page-size="${pageSize}"></rh-pagination>""" .
+
+rhds:PaginationOpen a rhds:Template ;
+    rhds:templateName "open" ;
+    rhds:templateVariables "label" ;
+    rhds:templateValue """<rh-pagination variant="open" aria-label="${label}"></rh-pagination>""" .
+
+rhds:Pagination rhds:hasTemplate rhds:PaginationBasic, rhds:PaginationWithSize, rhds:PaginationOpen .
+
+# =============================================================================
+# rh-surface
+# =============================================================================
+
+rhds:Surface a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Surface"@en ;
+    rdfs:comment "Content containers with a color palette providing a theme"@en ;
+    rhds:tagName "rh-surface" ;
+    rhds:documentation <https://ux.redhat.com/elements/surface/guidelines> .
+
+rhds:SurfaceLight a rhds:Template ;
+    rhds:templateName "light" ;
+    rhds:templateVariables "content" ;
+    rhds:templateValue """<rh-surface color-palette="light" aria-label="Light surface">
+  ${content}
+</rh-surface>""" .
+
+rhds:SurfaceDark a rhds:Template ;
+    rhds:templateName "dark" ;
+    rhds:templateVariables "content" ;
+    rhds:templateValue """<rh-surface color-palette="dark" aria-label="Dark surface">
+  ${content}
+</rh-surface>""" .
+
+rhds:SurfaceLighter a rhds:Template ;
+    rhds:templateName "lighter" ;
+    rhds:templateVariables "content" ;
+    rhds:templateValue """<rh-surface color-palette="lighter" aria-label="Lighter surface">
+  ${content}
+</rh-surface>""" .
+
+rhds:SurfaceDarker a rhds:Template ;
+    rhds:templateName "darker" ;
+    rhds:templateVariables "content" ;
+    rhds:templateValue """<rh-surface color-palette="darker" aria-label="Darker surface">
+  ${content}
+</rh-surface>""" .
+
+rhds:Surface rhds:hasTemplate rhds:SurfaceLight, rhds:SurfaceDark, rhds:SurfaceLighter, rhds:SurfaceDarker .
+
+# =============================================================================
+# rh-table
+# =============================================================================
+
+rhds:Table a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Table"@en ;
+    rdfs:comment "Container for displaying tabular information"@en ;
+    rhds:tagName "rh-table" ;
+    rhds:documentation <https://ux.redhat.com/elements/table/guidelines> .
+
+rhds:TableBasic a rhds:Template ;
+    rhds:templateName "basic" ;
+    rhds:templateVariables "caption, header1, header2, header3" ;
+    rhds:templateValue """<rh-table aria-label="${caption}">
+  <table>
+    <caption>${caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col">${header1}</th>
+        <th scope="col">${header2}</th>
+        <th scope="col">${header3}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Table rows here -->
+    </tbody>
+  </table>
+</rh-table>""" .
+
+rhds:TableSortable a rhds:Template ;
+    rhds:templateName "sortable" ;
+    rhds:templateVariables "caption, header1, header2, header3" ;
+    rhds:templateValue """<rh-table aria-label="${caption}">
+  <table>
+    <caption>${caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col"><rh-sort-button>${header1}</rh-sort-button></th>
+        <th scope="col"><rh-sort-button>${header2}</rh-sort-button></th>
+        <th scope="col">${header3}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Table rows here -->
+    </tbody>
+  </table>
+</rh-table>""" .
+
+rhds:Table rhds:hasTemplate rhds:TableBasic, rhds:TableSortable .
+
+# =============================================================================
+# rh-health-index
+# =============================================================================
+
+rhds:HealthIndex a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Health Index"@en ;
+    rdfs:comment "Displays a health grade (A-F) for an item"@en ;
+    rhds:tagName "rh-health-index" ;
+    rhds:documentation <https://ux.redhat.com/elements/health-index/guidelines> .
+
+rhds:HealthIndexA a rhds:Template ;
+    rhds:templateName "grade-a" ;
+    rhds:templateVariables "label" ;
+    rhds:templateValue """<rh-health-index health-index="A" aria-label="${label}: Grade A"></rh-health-index>""" .
+
+rhds:HealthIndexB a rhds:Template ;
+    rhds:templateName "grade-b" ;
+    rhds:templateVariables "label" ;
+    rhds:templateValue """<rh-health-index health-index="B" aria-label="${label}: Grade B"></rh-health-index>""" .
+
+rhds:HealthIndexC a rhds:Template ;
+    rhds:templateName "grade-c" ;
+    rhds:templateVariables "label" ;
+    rhds:templateValue """<rh-health-index health-index="C" aria-label="${label}: Grade C"></rh-health-index>""" .
+
+rhds:HealthIndexD a rhds:Template ;
+    rhds:templateName "grade-d" ;
+    rhds:templateVariables "label" ;
+    rhds:templateValue """<rh-health-index health-index="D" aria-label="${label}: Grade D"></rh-health-index>""" .
+
+rhds:HealthIndexE a rhds:Template ;
+    rhds:templateName "grade-e" ;
+    rhds:templateVariables "label" ;
+    rhds:templateValue """<rh-health-index health-index="E" aria-label="${label}: Grade E"></rh-health-index>""" .
+
+rhds:HealthIndexF a rhds:Template ;
+    rhds:templateName "grade-f" ;
+    rhds:templateVariables "label" ;
+    rhds:templateValue """<rh-health-index health-index="F" aria-label="${label}: Grade F"></rh-health-index>""" .
+
+rhds:HealthIndex rhds:hasTemplate rhds:HealthIndexA, rhds:HealthIndexB, rhds:HealthIndexC, rhds:HealthIndexD, rhds:HealthIndexE, rhds:HealthIndexF .
+
+# =============================================================================
+# rh-skeleton
+# =============================================================================
+
+rhds:Skeleton a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Skeleton"@en ;
+    rdfs:comment "Displays an animated placeholder while content loads"@en ;
+    rhds:tagName "rh-skeleton" ;
+    rhds:documentation <https://ux.redhat.com/elements/skeleton/guidelines> .
+
+rhds:SkeletonText a rhds:Template ;
+    rhds:templateName "text" ;
+    rhds:templateVariables "label" ;
+    rhds:templateValue """<rh-skeleton aria-label="${label}"></rh-skeleton>""" .
+
+rhds:SkeletonHeading a rhds:Template ;
+    rhds:templateName "heading" ;
+    rhds:templateVariables "label" ;
+    rhds:templateValue """<rh-skeleton variant="heading" aria-label="${label}"></rh-skeleton>""" .
+
+rhds:SkeletonImage a rhds:Template ;
+    rhds:templateName "image" ;
+    rhds:templateVariables "label, width, height" ;
+    rhds:templateValue """<rh-skeleton variant="image" style="width: ${width}; height: ${height};" aria-label="${label}"></rh-skeleton>""" .
+
+rhds:Skeleton rhds:hasTemplate rhds:SkeletonText, rhds:SkeletonHeading, rhds:SkeletonImage .
+
+# =============================================================================
+# rh-video-embed
+# =============================================================================
+
+rhds:VideoEmbed a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Video Embed"@en ;
+    rdfs:comment "Graphical preview of a video with play button"@en ;
+    rhds:tagName "rh-video-embed" ;
+    rhds:documentation <https://ux.redhat.com/elements/video-embed/guidelines> .
+
+rhds:VideoEmbedYouTube a rhds:Template ;
+    rhds:templateName "youtube" ;
+    rhds:templateVariables "videoId, title" ;
+    rhds:templateValue """<rh-video-embed video-id="${videoId}" aria-label="${title}">
+  <span slot="title">${title}</span>
+</rh-video-embed>""" .
+
+rhds:VideoEmbedWithThumbnail a rhds:Template ;
+    rhds:templateName "with-thumbnail" ;
+    rhds:templateVariables "videoId, title, thumbnailSrc" ;
+    rhds:templateValue """<rh-video-embed video-id="${videoId}" aria-label="${title}">
+  <img slot="thumbnail" src="${thumbnailSrc}" alt="${title}">
+  <span slot="title">${title}</span>
+</rh-video-embed>""" .
+
+rhds:VideoEmbed rhds:hasTemplate rhds:VideoEmbedYouTube, rhds:VideoEmbedWithThumbnail .
+
+# =============================================================================
+# rh-audio-player
+# =============================================================================
+
+rhds:AudioPlayer a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Audio Player"@en ;
+    rdfs:comment "Plays audio clips with additional features"@en ;
+    rhds:tagName "rh-audio-player" ;
+    rhds:documentation <https://ux.redhat.com/elements/audio-player/guidelines> .
+
+rhds:AudioPlayerBasic a rhds:Template ;
+    rhds:templateName "basic" ;
+    rhds:templateVariables "audioSrc, title" ;
+    rhds:templateValue """<rh-audio-player src="${audioSrc}" aria-label="${title}">
+  <span slot="title">${title}</span>
+</rh-audio-player>""" .
+
+rhds:AudioPlayerWithSeries a rhds:Template ;
+    rhds:templateName "with-series" ;
+    rhds:templateVariables "audioSrc, title, series" ;
+    rhds:templateValue """<rh-audio-player src="${audioSrc}" aria-label="${title}">
+  <span slot="series">${series}</span>
+  <span slot="title">${title}</span>
+</rh-audio-player>""" .
+
+rhds:AudioPlayer rhds:hasTemplate rhds:AudioPlayerBasic, rhds:AudioPlayerWithSeries .
+
+# =============================================================================
+# rh-back-to-top
+# =============================================================================
+
+rhds:BackToTop a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Back to Top"@en ;
+    rdfs:comment "Fragment link for quick navigation to page top"@en ;
+    rhds:tagName "rh-back-to-top" ;
+    rhds:documentation <https://ux.redhat.com/elements/back-to-top/guidelines> .
+
+rhds:BackToTopDefault a rhds:Template ;
+    rhds:templateName "default" ;
+    rhds:templateVariables "label" ;
+    rhds:templateValue """<rh-back-to-top href="#top" aria-label="${label}">${label}</rh-back-to-top>""" .
+
+rhds:BackToTopCustom a rhds:Template ;
+    rhds:templateName "custom-target" ;
+    rhds:templateVariables "label, targetId" ;
+    rhds:templateValue """<rh-back-to-top href="#${targetId}" aria-label="${label}">${label}</rh-back-to-top>""" .
+
+rhds:BackToTop rhds:hasTemplate rhds:BackToTopDefault, rhds:BackToTopCustom .
+
+# =============================================================================
+# rh-disclosure
+# =============================================================================
+
+rhds:Disclosure a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Disclosure"@en ;
+    rdfs:comment "Toggles visibility of content when triggered"@en ;
+    rhds:tagName "rh-disclosure" ;
+    rhds:documentation <https://ux.redhat.com/elements/disclosure/guidelines> .
+
+rhds:DisclosureBasic a rhds:Template ;
+    rhds:templateName "basic" ;
+    rhds:templateVariables "summary, content" ;
+    rhds:templateValue """<rh-disclosure>
+  <span slot="summary">${summary}</span>
+  <p>${content}</p>
+</rh-disclosure>""" .
+
+rhds:DisclosureExpanded a rhds:Template ;
+    rhds:templateName "expanded" ;
+    rhds:templateVariables "summary, content" ;
+    rhds:templateValue """<rh-disclosure expanded>
+  <span slot="summary">${summary}</span>
+  <p>${content}</p>
+</rh-disclosure>""" .
+
+rhds:Disclosure rhds:hasTemplate rhds:DisclosureBasic, rhds:DisclosureExpanded .
+
+# =============================================================================
+# rh-announcement
+# =============================================================================
+
+rhds:Announcement a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Announcement"@en ;
+    rdfs:comment "Full width banner for announcing features, promos, or news"@en ;
+    rhds:tagName "rh-announcement" ;
+    rhds:documentation <https://ux.redhat.com/elements/announcement/guidelines> .
+
+rhds:AnnouncementInfo a rhds:Template ;
+    rhds:templateName "info" ;
+    rhds:templateVariables "message, ctaLabel, ctaHref" ;
+    rhds:templateValue """<rh-announcement state="info" aria-label="Announcement" role="region">
+  <span>${message}</span>
+  <rh-cta slot="cta" variant="secondary" href="${ctaHref}">${ctaLabel}</rh-cta>
+</rh-announcement>""" .
+
+rhds:AnnouncementWarning a rhds:Template ;
+    rhds:templateName "warning" ;
+    rhds:templateVariables "message" ;
+    rhds:templateValue """<rh-announcement state="warning" aria-label="Warning announcement" role="alert">
+  <span>${message}</span>
+</rh-announcement>""" .
+
+rhds:AnnouncementDanger a rhds:Template ;
+    rhds:templateName "danger" ;
+    rhds:templateVariables "message" ;
+    rhds:templateValue """<rh-announcement state="danger" aria-label="Critical announcement" role="alert">
+  <span>${message}</span>
+</rh-announcement>""" .
+
+rhds:Announcement rhds:hasTemplate rhds:AnnouncementInfo, rhds:AnnouncementWarning, rhds:AnnouncementDanger .
+
+# =============================================================================
+# rh-skip-link
+# =============================================================================
+
+rhds:SkipLink a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Skip Link"@en ;
+    rdfs:comment "Used to skip repetitive content on a page"@en ;
+    rhds:tagName "rh-skip-link" ;
+    rhds:documentation <https://ux.redhat.com/elements/skip-link/guidelines> .
+
+rhds:SkipLinkDefault a rhds:Template ;
+    rhds:templateName "default" ;
+    rhds:templateVariables "label, targetId" ;
+    rhds:templateValue """<rh-skip-link href="#${targetId}" aria-label="${label}">${label}</rh-skip-link>""" .
+
+rhds:SkipLink rhds:hasTemplate rhds:SkipLinkDefault .
+
+# =============================================================================
+# rh-jump-links
+# =============================================================================
+
+rhds:JumpLinks a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Jump Links"@en ;
+    rdfs:comment "Allows users to navigate sections of content"@en ;
+    rhds:tagName "rh-jump-links" ;
+    rhds:documentation <https://ux.redhat.com/elements/jump-links/guidelines> .
+
+rhds:JumpLinksBasic a rhds:Template ;
+    rhds:templateName "basic" ;
+    rhds:templateVariables "label, link1Label, link1Href, link2Label, link2Href, link3Label, link3Href" ;
+    rhds:templateValue """<rh-jump-links aria-label="${label}">
+  <rh-jump-links-list>
+    <rh-jump-link href="${link1Href}">${link1Label}</rh-jump-link>
+    <rh-jump-link href="${link2Href}">${link2Label}</rh-jump-link>
+    <rh-jump-link href="${link3Href}">${link3Label}</rh-jump-link>
+  </rh-jump-links-list>
+</rh-jump-links>""" .
+
+rhds:JumpLinks rhds:hasTemplate rhds:JumpLinksBasic .
+
+# =============================================================================
+# rh-menu-dropdown
+# =============================================================================
+
+rhds:MenuDropdown a owl:Class ;
+    rdfs:subClassOf rhds:Component ;
+    rdfs:label "Menu Dropdown"@en ;
+    rdfs:comment "Presents a list of actions or links in a dropdown"@en ;
+    rhds:tagName "rh-menu-dropdown" ;
+    rhds:documentation <https://ux.redhat.com/elements/menu-dropdown/guidelines> .
+
+rhds:MenuDropdownBasic a rhds:Template ;
+    rhds:templateName "basic" ;
+    rhds:templateVariables "triggerLabel, item1Label, item2Label, item3Label" ;
+    rhds:templateValue """<rh-menu-dropdown>
+  <rh-button slot="trigger" variant="secondary">${triggerLabel}</rh-button>
+  <rh-menu>
+    <rh-menu-item>${item1Label}</rh-menu-item>
+    <rh-menu-item>${item2Label}</rh-menu-item>
+    <rh-menu-item>${item3Label}</rh-menu-item>
+  </rh-menu>
+</rh-menu-dropdown>""" .
+
+rhds:MenuDropdownWithGroups a rhds:Template ;
+    rhds:templateName "with-groups" ;
+    rhds:templateVariables "triggerLabel, group1Label, item1Label, item2Label, group2Label, item3Label, item4Label" ;
+    rhds:templateValue """<rh-menu-dropdown>
+  <rh-button slot="trigger" variant="secondary">${triggerLabel}</rh-button>
+  <rh-menu>
+    <rh-menu-item-group>
+      <span slot="label">${group1Label}</span>
+      <rh-menu-item>${item1Label}</rh-menu-item>
+      <rh-menu-item>${item2Label}</rh-menu-item>
+    </rh-menu-item-group>
+    <rh-menu-item-group>
+      <span slot="label">${group2Label}</span>
+      <rh-menu-item>${item3Label}</rh-menu-item>
+      <rh-menu-item>${item4Label}</rh-menu-item>
+    </rh-menu-item-group>
+  </rh-menu>
+</rh-menu-dropdown>""" .
+
+rhds:MenuDropdown rhds:hasTemplate rhds:MenuDropdownBasic, rhds:MenuDropdownWithGroups .
+
+# =============================================================================
+# End of RHDS Ontology
+# =============================================================================

@@ -4,6 +4,7 @@
 @prefix rhp: <http://redhat.com/profile#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix as: <https://www.w3.org/ns/activitystreams#> .
+@prefix rhlp: <http://redhat.com/learningplan#> .
 
 <http://redhat.com/users/marcus-johnson> a rhp:RedHatProfile, foaf:Person ;
     # Login
@@ -83,7 +84,25 @@
     # ActivityPub Inbox
     rhp:inbox <http://redhat.com/users/marcus-johnson/inbox> ;
     # ActivityPub Outbox
-    rhp:outbox <http://redhat.com/users/marcus-johnson/outbox> .
+    rhp:outbox <http://redhat.com/users/marcus-johnson/outbox> ;
+
+    # Learning Plan Queue
+    rhp:learningPlanQueue <http://redhat.com/users/marcus-johnson/queue/1>,
+                          <http://redhat.com/users/marcus-johnson/queue/2>,
+                          <http://redhat.com/users/marcus-johnson/queue/3> .
+
+# Learning Plan Queue Items for Marcus
+<http://redhat.com/users/marcus-johnson/queue/1> a rhp:LearningPlanQueueItem ;
+    rhp:queuedLearningPlan rhlp:LP025 ;
+    rhp:queueProgress "complete" .
+
+<http://redhat.com/users/marcus-johnson/queue/2> a rhp:LearningPlanQueueItem ;
+    rhp:queuedLearningPlan rhlp:LP026 ;
+    rhp:queueProgress "50" .
+
+<http://redhat.com/users/marcus-johnson/queue/3> a rhp:LearningPlanQueueItem ;
+    rhp:queuedLearningPlan rhlp:LP046 ;
+    rhp:queueProgress "not-started" .
 
 # Marcus's Inbox (received activities)
 <http://redhat.com/users/marcus-johnson/inbox> a as:OrderedCollection ;

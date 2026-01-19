@@ -1,0 +1,219 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rhlp: <http://redhat.com/learningplan#> .
+@prefix rhp: <http://redhat.com/profile#> .
+
+# Red Hat Learning Plan Ontology
+# Defines vocabulary for Learning Plans and related concepts
+
+# =============================================================================
+# Classes
+# =============================================================================
+
+rhlp:LearningPlan a rdfs:Class ;
+    rdfs:label "Learning Plan" ;
+    rdfs:comment "A structured learning resource provided by Red Hat" .
+
+rhlp:ContentType a rdfs:Class ;
+    rdfs:label "Content Type" ;
+    rdfs:comment "The type of learning content (e.g., Product Documentation, ebook, Quick Start)" .
+
+rhlp:Product a rdfs:Class ;
+    rdfs:label "Product" ;
+    rdfs:comment "A Red Hat product" .
+
+rhlp:Topic a rdfs:Class ;
+    rdfs:label "Topic" ;
+    rdfs:comment "A technology topic (e.g., AI, Automation, CI/CD)" .
+
+# =============================================================================
+# Learning Plan Properties
+# =============================================================================
+
+rhlp:url a rdf:Property ;
+    rdfs:label "URL" ;
+    rdfs:comment "The URL of the learning plan resource" ;
+    rdfs:domain rhlp:LearningPlan ;
+    rdfs:range xsd:anyURI .
+
+rhlp:title a rdf:Property ;
+    rdfs:label "Title" ;
+    rdfs:comment "The title of the learning plan" ;
+    rdfs:domain rhlp:LearningPlan ;
+    rdfs:range xsd:string .
+
+rhlp:description a rdf:Property ;
+    rdfs:label "Description" ;
+    rdfs:comment "A description of the learning plan content" ;
+    rdfs:domain rhlp:LearningPlan ;
+    rdfs:range xsd:string .
+
+# Tag Properties
+rhlp:hasContentType a rdf:Property ;
+    rdfs:label "Content Type" ;
+    rdfs:comment "The content type tag for this learning plan" ;
+    rdfs:domain rhlp:LearningPlan ;
+    rdfs:range rhlp:ContentType .
+
+rhlp:hasProduct a rdf:Property ;
+    rdfs:label "Product" ;
+    rdfs:comment "The Red Hat product associated with this learning plan" ;
+    rdfs:domain rhlp:LearningPlan ;
+    rdfs:range rhlp:Product .
+
+rhlp:hasTopic a rdf:Property ;
+    rdfs:label "Topic" ;
+    rdfs:comment "The technology topic for this learning plan" ;
+    rdfs:domain rhlp:LearningPlan ;
+    rdfs:range rhlp:Topic .
+
+# =============================================================================
+# Content Type Instances
+# =============================================================================
+
+rhlp:ProductDocumentation a rhlp:ContentType ;
+    rdfs:label "Product Documentation" .
+
+rhlp:Ebook a rhlp:ContentType ;
+    rdfs:label "ebook" .
+
+rhlp:QuickStart a rhlp:ContentType ;
+    rdfs:label "Quick Start" .
+
+rhlp:InteractiveTutorial a rhlp:ContentType ;
+    rdfs:label "Interactive tutorial" .
+
+rhlp:Video a rhlp:ContentType ;
+    rdfs:label "Video" .
+
+rhlp:HandsOnLab a rhlp:ContentType ;
+    rdfs:label "Hands-on Lab" .
+
+rhlp:Course a rhlp:ContentType ;
+    rdfs:label "Course" .
+
+rhlp:Article a rhlp:ContentType ;
+    rdfs:label "Article" .
+
+rhlp:Webinar a rhlp:ContentType ;
+    rdfs:label "Webinar" .
+
+rhlp:Certification a rhlp:ContentType ;
+    rdfs:label "Certification" .
+
+# =============================================================================
+# Product Instances (from https://www.redhat.com/en/technologies/all-products)
+# =============================================================================
+
+rhlp:RHEL a rhlp:Product ;
+    rdfs:label "Red Hat Enterprise Linux" .
+
+rhlp:OpenShift a rhlp:Product ;
+    rdfs:label "Red Hat OpenShift" .
+
+rhlp:Ansible a rhlp:Product ;
+    rdfs:label "Red Hat Ansible Automation Platform" .
+
+rhlp:OpenShiftAI a rhlp:Product ;
+    rdfs:label "Red Hat OpenShift AI" .
+
+rhlp:OpenShiftVirtualization a rhlp:Product ;
+    rdfs:label "Red Hat OpenShift Virtualization" .
+
+rhlp:AdvancedClusterSecurity a rhlp:Product ;
+    rdfs:label "Red Hat Advanced Cluster Security" .
+
+rhlp:OpenShiftServiceMesh a rhlp:Product ;
+    rdfs:label "Red Hat OpenShift Service Mesh" .
+
+rhlp:Quay a rhlp:Product ;
+    rdfs:label "Red Hat Quay" .
+
+rhlp:AMQStreams a rhlp:Product ;
+    rdfs:label "Red Hat AMQ Streams" .
+
+rhlp:DataGrid a rhlp:Product ;
+    rdfs:label "Red Hat Data Grid" .
+
+rhlp:JBossEAP a rhlp:Product ;
+    rdfs:label "Red Hat JBoss Enterprise Application Platform" .
+
+rhlp:Fuse a rhlp:Product ;
+    rdfs:label "Red Hat Fuse" .
+
+rhlp:ThreeScale a rhlp:Product ;
+    rdfs:label "Red Hat 3scale API Management" .
+
+rhlp:Satellite a rhlp:Product ;
+    rdfs:label "Red Hat Satellite" .
+
+rhlp:InsightsAnsible a rhlp:Product ;
+    rdfs:label "Red Hat Insights" .
+
+rhlp:OpenShiftDataFoundation a rhlp:Product ;
+    rdfs:label "Red Hat OpenShift Data Foundation" .
+
+# =============================================================================
+# Topic Instances
+# =============================================================================
+
+rhlp:TopicDotNet a rhlp:Topic ;
+    rdfs:label ".NET" .
+
+rhlp:TopicAI a rhlp:Topic ;
+    rdfs:label "AI" .
+
+rhlp:TopicAutomation a rhlp:Topic ;
+    rdfs:label "Automation" .
+
+rhlp:TopicCICD a rhlp:Topic ;
+    rdfs:label "CI/CD" .
+
+rhlp:TopicEdge a rhlp:Topic ;
+    rdfs:label "Edge" .
+
+rhlp:TopicGo a rhlp:Topic ;
+    rdfs:label "Go" .
+
+rhlp:TopicQuarkus a rhlp:Topic ;
+    rdfs:label "Quarkus" .
+
+rhlp:TopicRuntimes a rhlp:Topic ;
+    rdfs:label "Runtimes" .
+
+rhlp:TopicServerless a rhlp:Topic ;
+    rdfs:label "Serverless" .
+
+rhlp:TopicContainers a rhlp:Topic ;
+    rdfs:label "Containers" .
+
+rhlp:TopicKubernetes a rhlp:Topic ;
+    rdfs:label "Kubernetes" .
+
+rhlp:TopicSecurity a rhlp:Topic ;
+    rdfs:label "Security" .
+
+rhlp:TopicDevOps a rhlp:Topic ;
+    rdfs:label "DevOps" .
+
+rhlp:TopicCloudNative a rhlp:Topic ;
+    rdfs:label "Cloud-Native" .
+
+rhlp:TopicMicroservices a rhlp:Topic ;
+    rdfs:label "Microservices" .
+
+rhlp:TopicMachineLearning a rhlp:Topic ;
+    rdfs:label "Machine Learning" .
+
+rhlp:TopicStorage a rhlp:Topic ;
+    rdfs:label "Storage" .
+
+rhlp:TopicNetworking a rhlp:Topic ;
+    rdfs:label "Networking" .
+
+rhlp:TopicVirtualization a rhlp:Topic ;
+    rdfs:label "Virtualization" .
+
+rhlp:TopicLinux a rhlp:Topic ;
+    rdfs:label "Linux" .

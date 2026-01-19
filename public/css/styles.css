@@ -564,3 +564,779 @@ rh-tab-panel {
     gap: var(--rh-space-sm);
   }
 }
+
+/* Learning Plan Page Styles */
+.learning-plan-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rh-space-xl);
+}
+
+.learning-section {
+  margin-bottom: var(--rh-space-lg);
+}
+
+.learning-section h3 {
+  font-family: 'Red Hat Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--rh-color-text-primary-on-light);
+  margin-bottom: var(--rh-space-lg);
+  padding-bottom: var(--rh-space-sm);
+  border-bottom: 2px solid var(--rh-color-brand-red-on-light);
+}
+
+.learning-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: var(--rh-space-lg);
+}
+
+/* Learning Plan Card Styles */
+.learning-plan-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.learning-plan-card h3 {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.learning-plan-card h3 a {
+  color: var(--rh-color-brand-red-on-light);
+  text-decoration: none;
+  font-size: 1.125rem;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.learning-plan-card h3 a:hover {
+  color: #cc0000;
+  text-decoration: underline;
+}
+
+.learning-plan-card.completed {
+  opacity: 0.85;
+}
+
+.learning-plan-card.completed h3 a {
+  color: var(--rh-color-text-secondary-on-light);
+}
+
+.learning-plan-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--rh-space-md);
+}
+
+.learning-plan-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rh-space-sm);
+}
+
+.learning-plan-tags rh-tag {
+  font-size: 0.75rem;
+}
+
+.learning-plan-description {
+  color: var(--rh-color-text-secondary-on-light);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.learning-plan-progress {
+  margin-top: auto;
+  padding-top: var(--rh-space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--rh-space-sm);
+}
+
+/* Progress Bar */
+.progress-bar-container {
+  flex: 1;
+  height: 8px;
+  background-color: var(--rh-color-surface-light);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background-color: var(--rh-color-brand-red-on-light);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 0.875rem;
+  color: var(--rh-color-text-secondary-on-light);
+  white-space: nowrap;
+}
+
+/* Learning Plan Footer */
+.learning-plan-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--rh-space-md);
+  border-top: 1px solid var(--rh-color-border-subtle-on-light);
+}
+
+.learn-more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rh-space-sm);
+  color: var(--rh-color-brand-red-on-light);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: color 0.2s ease;
+}
+
+.learn-more-link:hover {
+  color: #cc0000;
+  text-decoration: underline;
+}
+
+.learn-more-link rh-icon {
+  --rh-icon-size: 16px;
+}
+
+/* No Learning Plans State */
+.no-learning-plans {
+  text-align: center;
+  padding: var(--rh-space-2xl);
+  color: var(--rh-color-text-secondary-on-light);
+  background-color: var(--rh-color-surface-light);
+  border-radius: 8px;
+}
+
+.no-learning-plans p {
+  margin-bottom: var(--rh-space-md);
+}
+
+.no-learning-plans p:last-child {
+  margin-bottom: 0;
+}
+
+/* Responsive adjustments for learning plan page */
+@media (max-width: 768px) {
+  .learning-plan-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Activity icon styling */
+.activity-icon {
+  flex-shrink: 0;
+}
+
+.activity-icon rh-badge {
+  font-size: 1rem;
+}
+
+/* No activity message */
+.no-activity {
+  text-align: center;
+  color: var(--rh-color-text-secondary-on-light);
+  padding: var(--rh-space-lg);
+}
+
+/* Connection badges */
+.connection-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rh-space-sm);
+  justify-content: center;
+  margin-top: var(--rh-space-sm);
+}
+
+.connection-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rh-space-sm);
+}
+
+/* User Information Page Styles */
+.user-information-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rh-space-xl);
+}
+
+/* User Info Header */
+.user-info-header {
+  display: flex;
+  align-items: center;
+  gap: var(--rh-space-lg);
+  padding: var(--rh-space-lg);
+  background-color: var(--rh-color-surface-light);
+  border-radius: 8px;
+  margin-bottom: var(--rh-space-md);
+}
+
+.user-info-header rh-avatar {
+  --rh-avatar-size: 96px;
+  flex-shrink: 0;
+}
+
+.user-info-header-details {
+  flex: 1;
+}
+
+.user-info-name {
+  font-family: 'Red Hat Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--rh-color-text-primary-on-light);
+  margin: 0 0 var(--rh-space-sm) 0;
+}
+
+.user-info-title {
+  font-size: 1rem;
+  color: var(--rh-color-text-secondary-on-light);
+  margin: 0;
+}
+
+/* User Info Sections */
+.user-info-section {
+  background-color: var(--rh-color-surface-lightest);
+  border: 1px solid var(--rh-color-border-subtle-on-light);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.user-info-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--rh-space-md) var(--rh-space-lg);
+  background-color: var(--rh-color-surface-light);
+  border-bottom: 1px solid var(--rh-color-border-subtle-on-light);
+}
+
+.user-info-section-header h4 {
+  font-family: 'Red Hat Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--rh-color-text-primary-on-light);
+  margin: 0;
+}
+
+.edit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rh-space-sm);
+  color: var(--rh-color-brand-red-on-light);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: color 0.2s ease;
+}
+
+.edit-link:hover {
+  color: #cc0000;
+  text-decoration: underline;
+}
+
+.edit-link rh-icon {
+  --rh-icon-size: 14px;
+}
+
+/* User Info Fields */
+.user-info-fields {
+  padding: var(--rh-space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--rh-space-md);
+}
+
+.user-info-field {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: var(--rh-space-md);
+  padding: var(--rh-space-sm) 0;
+  border-bottom: 1px solid var(--rh-color-border-subtle-on-light);
+}
+
+.user-info-field:last-child {
+  border-bottom: none;
+}
+
+.user-info-label {
+  font-weight: 500;
+  color: var(--rh-color-text-secondary-on-light);
+  font-size: 0.875rem;
+}
+
+.user-info-value {
+  color: var(--rh-color-text-primary-on-light);
+  word-break: break-word;
+}
+
+.user-info-value.empty {
+  color: var(--rh-color-text-secondary-on-light);
+  font-style: italic;
+}
+
+/* Responsive adjustments for user information page */
+@media (max-width: 768px) {
+  .user-info-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .user-info-field {
+    grid-template-columns: 1fr;
+    gap: var(--rh-space-sm);
+  }
+
+  .user-info-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+/* Sub-Navigation Styles */
+.nav-group {
+  margin-bottom: var(--rh-space-sm);
+}
+
+.nav-group-header {
+  display: flex;
+  align-items: center;
+  gap: var(--rh-space-sm);
+  padding: var(--rh-space-sm) var(--rh-space-md);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+  user-select: none;
+}
+
+.nav-group-header:hover {
+  background-color: var(--rh-color-surface-light);
+}
+
+.nav-group-header.active {
+  background-color: var(--rh-color-surface-light);
+}
+
+.nav-group-icon {
+  --rh-icon-size: 12px;
+  color: var(--rh-color-text-secondary-on-light);
+  transition: transform 0.2s ease;
+}
+
+.nav-group-label {
+  font-weight: 500;
+  color: var(--rh-color-text-primary-on-light);
+  font-size: 0.9375rem;
+}
+
+.nav-group-children {
+  display: none;
+  padding-left: var(--rh-space-lg);
+  margin-top: var(--rh-space-sm);
+}
+
+.nav-group-children.visible {
+  display: block;
+}
+
+.nav-group-children rh-navigation-link {
+  font-size: 0.875rem;
+}
+
+.nav-child {
+  padding-left: var(--rh-space-md);
+}
+
+/* Settings Profile Page Styles */
+.settings-profile-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rh-space-xl);
+}
+
+.settings-section {
+  background-color: var(--rh-color-surface-lightest);
+  border: 1px solid var(--rh-color-border-subtle-on-light);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.settings-section-header {
+  padding: var(--rh-space-md) var(--rh-space-lg);
+  background-color: var(--rh-color-surface-light);
+  border-bottom: 1px solid var(--rh-color-border-subtle-on-light);
+}
+
+.settings-section-header h3 {
+  font-family: 'Red Hat Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--rh-color-text-primary-on-light);
+  margin: 0;
+}
+
+.settings-section-content {
+  padding: var(--rh-space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--rh-space-lg);
+}
+
+.settings-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--rh-space-lg);
+}
+
+.settings-field-full {
+  width: 100%;
+}
+
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rh-space-sm);
+}
+
+.settings-field label {
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--rh-color-text-secondary-on-light);
+}
+
+.settings-field input,
+.settings-field select,
+.settings-field textarea {
+  width: 100%;
+  padding: var(--rh-space-sm) var(--rh-space-md);
+  border: 1px solid var(--rh-color-border-subtle-on-light);
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: inherit;
+  background-color: var(--rh-color-surface-lightest);
+  color: var(--rh-color-text-primary-on-light);
+}
+
+.settings-field input:focus,
+.settings-field select:focus,
+.settings-field textarea:focus {
+  outline: 2px solid var(--rh-color-brand-red-on-light);
+  outline-offset: 2px;
+  border-color: var(--rh-color-brand-red-on-light);
+}
+
+.settings-field textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Settings Avatar Field */
+.settings-avatar-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rh-space-sm);
+}
+
+.settings-avatar-field label {
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--rh-color-text-secondary-on-light);
+}
+
+.settings-avatar-container {
+  display: flex;
+  align-items: center;
+  gap: var(--rh-space-lg);
+}
+
+.settings-avatar-container rh-avatar {
+  --rh-avatar-size: 80px;
+  flex-shrink: 0;
+}
+
+.settings-avatar-container input {
+  flex: 1;
+  padding: var(--rh-space-sm) var(--rh-space-md);
+  border: 1px solid var(--rh-color-border-subtle-on-light);
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+/* Settings Chips Field */
+.settings-chips-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rh-space-sm);
+}
+
+.settings-chips-field label {
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--rh-color-text-secondary-on-light);
+}
+
+.settings-chips-field rh-chip-group,
+.settings-chips-field .badge-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rh-space-sm);
+}
+
+/* Settings Placeholder Page */
+.settings-placeholder-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+}
+
+.settings-placeholder-content {
+  text-align: center;
+  max-width: 400px;
+}
+
+.settings-placeholder-content .placeholder-icon {
+  --rh-icon-size: 64px;
+  color: var(--rh-color-text-secondary-on-light);
+  opacity: 0.5;
+  margin-bottom: var(--rh-space-lg);
+}
+
+.settings-placeholder-content h3 {
+  font-family: 'Red Hat Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--rh-color-text-primary-on-light);
+  margin-bottom: var(--rh-space-md);
+}
+
+.settings-placeholder-content p {
+  color: var(--rh-color-text-secondary-on-light);
+  margin-bottom: var(--rh-space-md);
+}
+
+.settings-placeholder-content .placeholder-note {
+  font-style: italic;
+  font-size: 0.875rem;
+}
+
+/* Responsive adjustments for settings pages */
+@media (max-width: 768px) {
+  .settings-fields-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-avatar-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .settings-avatar-container input {
+    width: 100%;
+  }
+}
+
+/* Preferences Page Styles */
+.preferences-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rh-space-xl);
+}
+
+.preferences-section {
+  background-color: var(--rh-color-surface-lightest);
+  border: 1px solid var(--rh-color-border-subtle-on-light);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.preferences-section-header {
+  padding: var(--rh-space-md) var(--rh-space-lg);
+  background-color: var(--rh-color-surface-light);
+  border-bottom: 1px solid var(--rh-color-border-subtle-on-light);
+}
+
+.preferences-section-header h3 {
+  font-family: 'Red Hat Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--rh-color-text-primary-on-light);
+  margin: 0;
+}
+
+.preferences-section-content {
+  padding: var(--rh-space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--rh-space-lg);
+}
+
+.preferences-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--rh-space-lg);
+}
+
+.preferences-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rh-space-sm);
+}
+
+.preferences-field label {
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--rh-color-text-secondary-on-light);
+}
+
+.preferences-field select {
+  width: 100%;
+  padding: var(--rh-space-sm) var(--rh-space-md);
+  border: 1px solid var(--rh-color-border-subtle-on-light);
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: inherit;
+  background-color: var(--rh-color-surface-lightest);
+  color: var(--rh-color-text-primary-on-light);
+}
+
+.preferences-field select:focus {
+  outline: 2px solid var(--rh-color-brand-red-on-light);
+  outline-offset: 2px;
+  border-color: var(--rh-color-brand-red-on-light);
+}
+
+.preferences-field-full {
+  grid-column: 1 / -1;
+}
+
+/* Theme Tiles */
+.preferences-theme-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rh-space-sm);
+}
+
+.preferences-theme-field label {
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--rh-color-text-secondary-on-light);
+}
+
+.theme-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--rh-space-md);
+}
+
+.theme-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--rh-space-sm);
+  padding: var(--rh-space-md);
+  background-color: var(--rh-color-surface-light);
+  border: 2px solid var(--rh-color-border-subtle-on-light);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.theme-tile:hover {
+  border-color: var(--rh-color-brand-red-on-light);
+}
+
+.theme-tile.selected {
+  border-color: var(--rh-color-brand-red-on-light);
+  box-shadow: 0 0 0 2px rgba(238, 0, 0, 0.2);
+}
+
+.theme-tile input[type="radio"] {
+  display: none;
+}
+
+.theme-tile-preview {
+  width: 100%;
+  height: 40px;
+  border-radius: 4px;
+  border: 1px solid var(--rh-color-border-subtle-on-light);
+}
+
+.theme-tile-preview.light {
+  background: linear-gradient(135deg, #ffffff 50%, #f5f5f5 50%);
+}
+
+.theme-tile-preview.dark {
+  background: linear-gradient(135deg, #292929 50%, #151515 50%);
+}
+
+.theme-tile-preview.system {
+  background: linear-gradient(135deg, #ffffff 25%, #f5f5f5 25%, #f5f5f5 50%, #292929 50%, #292929 75%, #151515 75%);
+}
+
+.theme-tile-preview.default {
+  background: linear-gradient(135deg, #f5f5f5 50%, #e0e0e0 50%);
+}
+
+.theme-tile-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--rh-color-text-primary-on-light);
+}
+
+/* Communication Preferences */
+.communication-preferences-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rh-space-md);
+}
+
+.communication-preference-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--rh-space-md) var(--rh-space-lg);
+  background-color: var(--rh-color-surface-light);
+  border-radius: 8px;
+  border: 1px solid var(--rh-color-border-subtle-on-light);
+}
+
+.communication-preference-item label {
+  font-weight: 500;
+  color: var(--rh-color-text-primary-on-light);
+}
+
+.preferences-description {
+  font-size: 0.875rem;
+  color: var(--rh-color-text-secondary-on-light);
+  line-height: 1.5;
+}
+
+/* Responsive adjustments for preferences pages */
+@media (max-width: 768px) {
+  .preferences-fields-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .theme-tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .communication-preference-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--rh-space-md);
+  }
+}

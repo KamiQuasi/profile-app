@@ -1,17 +1,42 @@
 import { serveDir } from "jsr:@std/http/file-server";
 
+// Navigation item type
+interface NavItem {
+  id: string;
+  label: string;
+  path: string;
+  children?: NavItem[];
+}
+
 // Field groups for navigation
-const fieldGroups = [
+const fieldGroups: NavItem[] = [
+  { id: "user-information", label: "User Information", path: "/user-information" },
+  {
+    id: "settings",
+    label: "Settings",
+    path: "/settings",
+    children: [
+      { id: "settings-accessibility", label: "Accessibility", path: "/settings/accessibility" },
+      { id: "settings-notifications", label: "Notifications", path: "/settings/notifications" },
+      { id: "settings-permissions", label: "Permissions", path: "/settings/permissions" },
+      { id: "settings-privacy", label: "Privacy and Data", path: "/settings/privacy" },
+      { id: "settings-profile", label: "Profile", path: "/settings/profile" },
+      { id: "settings-tracking", label: "Tracking and Consent", path: "/settings/tracking" },
+    ],
+  },
+  {
+    id: "preferences",
+    label: "Preferences",
+    path: "/preferences",
+    children: [
+      { id: "preferences-system", label: "System Preferences", path: "/preferences/system" },
+      { id: "preferences-communication", label: "Communication", path: "/preferences/communication" },
+    ],
+  },
   { id: "login", label: "Log-in", path: "/login" },
-  { id: "personal", label: "Personal Information", path: "/personal" },
-  { id: "company", label: "Company", path: "/company" },
-  { id: "profile-details", label: "Profile Details", path: "/profile-details" },
   { id: "internal", label: "Internal Data", path: "/internal" },
-  { id: "languages", label: "Languages", path: "/languages" },
-  { id: "theme", label: "Site Theme", path: "/theme" },
-  { id: "workflow", label: "Workflow", path: "/workflow" },
-  { id: "communication", label: "Communication Preferences", path: "/communication" },
   { id: "activity", label: "Activity", path: "/activity" },
+  { id: "learning-plan", label: "Learning Plan", path: "/learning-plan" },
 ];
 
 // Available profiles
@@ -26,17 +51,33 @@ const profiles = [
 ];
 
 function generateNavigation(currentPath: string): string {
+  const isSettingsActive = currentPath.startsWith("/settings");
+
+  const renderNavItem = (item: NavItem): string => {
+    if (item.children) {
+      // Render group with sub-navigation
+      const isGroupActive = currentPath.startsWith(item.path);
+      return `
+        <rh-navigation-vertical-list summary="${item.label}" ${isGroupActive ? '"open"' : ''}>
+            ${item.children.map(child => `
+              <rh-navigation-link href="${child.path}" ${currentPath === child.path ? 'active aria-current="page"' : ''} class="nav-child">
+                ${child.label}
+              </rh-navigation-link>
+            `).join('')}
+        </rh-navigation-vertical-list>
+      `;
+    }
+    // Render regular nav item
+    return `
+      <rh-navigation-link href="${item.path}" ${currentPath === item.path ? 'active aria-current="page"' : ""}>
+        ${item.label}
+      </rh-navigation-link>
+    `;
+  };
+
   return `
     <rh-navigation-vertical>
-      ${fieldGroups
-        .map(
-          (group) => `
-        <rh-navigation-link href="${group.path}" ${currentPath === group.path ? 'active aria-current="page"' : ""}>
-          ${group.label}
-        </rh-navigation-link>
-      `
-        )
-        .join("")}
+      ${fieldGroups.map(group => renderNavItem(group)).join("")}
     </rh-navigation-vertical>
   `;
 }
@@ -201,29 +242,17 @@ async function handler(req: Request): Promise<Response> {
 
   switch (path) {
     case "/":
-      return Response.redirect(new URL("/login?profile=" + profile, req.url), 302);
+      return Response.redirect(new URL("/user-information?profile=" + profile, req.url), 302);
+
+    case "/user-information":
+      return new Response(
+        generatePageLayout("User Information", pageContent, path, profile),
+        { headers: { "Content-Type": "text/html" } }
+      );
 
     case "/login":
       return new Response(
         generatePageLayout("Log-in", pageContent, path, profile),
-        { headers: { "Content-Type": "text/html" } }
-      );
-
-    case "/personal":
-      return new Response(
-        generatePageLayout("Personal Information", pageContent, path, profile),
-        { headers: { "Content-Type": "text/html" } }
-      );
-
-    case "/company":
-      return new Response(
-        generatePageLayout("Company", pageContent, path, profile),
-        { headers: { "Content-Type": "text/html" } }
-      );
-
-    case "/profile-details":
-      return new Response(
-        generatePageLayout("Profile Details", pageContent, path, profile),
         { headers: { "Content-Type": "text/html" } }
       );
 
@@ -233,33 +262,71 @@ async function handler(req: Request): Promise<Response> {
         { headers: { "Content-Type": "text/html" } }
       );
 
-    case "/languages":
-      return new Response(
-        generatePageLayout("Languages", pageContent, path, profile),
-        { headers: { "Content-Type": "text/html" } }
-      );
-
-    case "/theme":
-      return new Response(
-        generatePageLayout("Site Theme", pageContent, path, profile),
-        { headers: { "Content-Type": "text/html" } }
-      );
-
-    case "/workflow":
-      return new Response(
-        generatePageLayout("Workflow", pageContent, path, profile),
-        { headers: { "Content-Type": "text/html" } }
-      );
-
-    case "/communication":
-      return new Response(
-        generatePageLayout("Communication Preferences", pageContent, path, profile),
-        { headers: { "Content-Type": "text/html" } }
-      );
-
     case "/activity":
       return new Response(
         generatePageLayout("Activity", pageContent, path, profile),
+        { headers: { "Content-Type": "text/html" } }
+      );
+
+    case "/learning-plan":
+      return new Response(
+        generatePageLayout("Learning Plan", pageContent, path, profile),
+        { headers: { "Content-Type": "text/html" } }
+      );
+
+    // Settings routes
+    case "/settings":
+      return Response.redirect(new URL("/settings/profile?profile=" + profile, req.url), 302);
+
+    case "/settings/accessibility":
+      return new Response(
+        generatePageLayout("Accessibility", pageContent, path, profile),
+        { headers: { "Content-Type": "text/html" } }
+      );
+
+    case "/settings/notifications":
+      return new Response(
+        generatePageLayout("Notifications", pageContent, path, profile),
+        { headers: { "Content-Type": "text/html" } }
+      );
+
+    case "/settings/permissions":
+      return new Response(
+        generatePageLayout("Permissions", pageContent, path, profile),
+        { headers: { "Content-Type": "text/html" } }
+      );
+
+    case "/settings/privacy":
+      return new Response(
+        generatePageLayout("Privacy and Data", pageContent, path, profile),
+        { headers: { "Content-Type": "text/html" } }
+      );
+
+    case "/settings/profile":
+      return new Response(
+        generatePageLayout("Profile", pageContent, path, profile),
+        { headers: { "Content-Type": "text/html" } }
+      );
+
+    case "/settings/tracking":
+      return new Response(
+        generatePageLayout("Tracking and Consent", pageContent, path, profile),
+        { headers: { "Content-Type": "text/html" } }
+      );
+
+    // Preferences routes
+    case "/preferences":
+      return Response.redirect(new URL("/preferences/system?profile=" + profile, req.url), 302);
+
+    case "/preferences/system":
+      return new Response(
+        generatePageLayout("System Preferences", pageContent, path, profile),
+        { headers: { "Content-Type": "text/html" } }
+      );
+
+    case "/preferences/communication":
+      return new Response(
+        generatePageLayout("Communication", pageContent, path, profile),
         { headers: { "Content-Type": "text/html" } }
       );
 

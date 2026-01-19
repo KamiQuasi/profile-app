@@ -3,6 +3,7 @@ import "@rhds/elements/rh-accordion/rh-accordion.js";
 import "@rhds/elements/rh-avatar/rh-avatar.js";
 import "@rhds/elements/rh-badge/rh-badge.js";
 import "@rhds/elements/rh-tabs/rh-tabs.js";
+import "@rhds/elements/rh-tag/rh-tag.js";
 
 // Profile Manager using rdflib.js
 // Note: We use $rdf.sym() for explicit URIs instead of namespace functions
@@ -10,6 +11,10 @@ import "@rhds/elements/rh-tabs/rh-tabs.js";
 
 // Field definitions organized by group
 const fieldGroups = {
+  'user-information': {
+    title: 'User Information',
+    isUserInformationPage: true
+  },
   login: {
     title: 'Log-in',
     fields: [
@@ -65,47 +70,52 @@ const fieldGroups = {
       { property: 'technologiesUsed', label: 'Technologies Used', type: 'chips' }
     ]
   },
-  languages: {
-    title: 'Languages',
-    fields: [
-      { property: 'primaryLanguage', label: 'Primary Language', type: 'language-select' },
-      { property: 'secondaryLanguage', label: 'Secondary Language', type: 'language-select' }
-    ]
+  // Preferences pages
+  'preferences/system': {
+    title: 'System Preferences',
+    isSystemPreferencesPage: true
   },
-  theme: {
-    title: 'Site Theme',
-    fields: [
-      { property: 'defaultColorScheme', label: 'Default Color Scheme', type: 'theme-tiles' },
-      { property: 'siteThemeRedhat', label: 'redhat.com', type: 'theme-select' },
-      { property: 'siteThemeDocs', label: 'docs.redhat.com', type: 'theme-select' },
-      { property: 'siteThemeConsole', label: 'console.redhat.com', type: 'theme-select' },
-      { property: 'siteThemeAccess', label: 'access.redhat.com', type: 'theme-select' },
-      { property: 'siteThemeConnect', label: 'connect.redhat.com', type: 'theme-select' }
-    ]
-  },
-  workflow: {
-    title: 'Workflow',
-    fields: [
-      { property: 'defaultLandingPage', label: 'Default Landing Page', type: 'url' },
-      { property: 'textFormat', label: 'Text Format', type: 'select', options: ['plain', 'markdown', 'html'] },
-      { property: 'fileDownloadFormat', label: 'File Download Format', type: 'select', options: ['pdf', 'epub', 'html'] },
-      { property: 'preferredEncoding', label: 'Preferred Encoding', type: 'select', options: ['utf-8', 'utf-16', 'iso-8859-1'] }
-    ]
-  },
-  communication: {
-    title: 'Communication Preferences',
-    fields: [
-      { property: 'docsPreferences', label: 'Documentation Updates (docs.redhat.com)', type: 'switch' },
-      { property: 'consolePreferences', label: 'Console Notifications (console.redhat.com)', type: 'switch' },
-      { property: 'tvPreferences', label: 'Red Hat TV Updates (tv.redhat.com)', type: 'switch' },
-      { property: 'portalPreferences', label: 'Portal Notifications (access.redhat.com)', type: 'switch' },
-      { property: 'partnerPreferences', label: 'Partner Updates (connect.redhat.com)', type: 'switch' },
-      { property: 'eventsPreferences', label: 'Event Notifications (events.redhat.com)', type: 'switch' }
-    ]
+  'preferences/communication': {
+    title: 'Communication',
+    isCommunicationPreferencesPage: true
   },
   activity: {
     title: 'Activity',
     isActivityPage: true
+  },
+  'learning-plan': {
+    title: 'Learning Plan',
+    isLearningPlanPage: true
+  },
+  // Settings pages
+  'settings/accessibility': {
+    title: 'Accessibility',
+    isSettingsPlaceholder: true,
+    description: 'Configure accessibility options to customize your experience.'
+  },
+  'settings/notifications': {
+    title: 'Notifications',
+    isSettingsPlaceholder: true,
+    description: 'Manage how and when you receive notifications.'
+  },
+  'settings/permissions': {
+    title: 'Permissions',
+    isSettingsPlaceholder: true,
+    description: 'Control what data and features applications can access.'
+  },
+  'settings/privacy': {
+    title: 'Privacy and Data',
+    isSettingsPlaceholder: true,
+    description: 'Manage your privacy settings and data preferences.'
+  },
+  'settings/profile': {
+    title: 'Profile',
+    isSettingsProfilePage: true
+  },
+  'settings/tracking': {
+    title: 'Tracking and Consent',
+    isSettingsPlaceholder: true,
+    description: 'Manage cookie preferences and tracking consent settings.'
   }
 };
 
@@ -179,7 +189,9 @@ const languages = [
 class ProfileManager {
   constructor() {
     this.store = $rdf.graph();
+    this.learningPlanStore = $rdf.graph();
     this.profileData = {};
+    this.learningPlans = {};
     this.visibilitySettings = {}; // Track user-adjusted visibility
     this.container = document.getElementById('field-container');
     this.currentGroup = this.container?.dataset.group || 'login';
@@ -188,7 +200,77 @@ class ProfileManager {
 
   async init() {
     await this.loadProfile();
+    // Load learning plans if on the learning plan page
+    if (this.currentGroup === 'learning-plan') {
+      await this.loadLearningPlans();
+    }
     this.render();
+  }
+
+  async loadLearningPlans() {
+    try {
+      const response = await fetch('/ontology/learningplan.ttl');
+      const turtleData = await response.text();
+
+      $rdf.parse(turtleData, this.learningPlanStore, 'http://redhat.com/learningplan#', 'text/turtle');
+
+      // Extract learning plan data
+      const rhlpPrefix = 'http://redhat.com/learningplan#';
+      const rdfType = $rdf.sym('http://www.w3.org/1999/02/22-rdf-syntax-ns#type');
+      const rhlpLearningPlan = $rdf.sym(`${rhlpPrefix}LearningPlan`);
+      const rhlpTitle = $rdf.sym(`${rhlpPrefix}title`);
+      const rhlpUrl = $rdf.sym(`${rhlpPrefix}url`);
+      const rhlpDescription = $rdf.sym(`${rhlpPrefix}description`);
+      const rhlpHasContentType = $rdf.sym(`${rhlpPrefix}hasContentType`);
+      const rhlpHasProduct = $rdf.sym(`${rhlpPrefix}hasProduct`);
+      const rhlpHasTopic = $rdf.sym(`${rhlpPrefix}hasTopic`);
+      const rdfsLabel = $rdf.sym('http://www.w3.org/2000/01/rdf-schema#label');
+
+      // Find all learning plans
+      const lpStatements = this.learningPlanStore.statementsMatching(null, rdfType, rhlpLearningPlan);
+
+      lpStatements.forEach(stmt => {
+        const lpUri = stmt.subject.value;
+        const lpId = lpUri.split('#')[1];
+
+        const title = this.learningPlanStore.any(stmt.subject, rhlpTitle);
+        const url = this.learningPlanStore.any(stmt.subject, rhlpUrl);
+        const description = this.learningPlanStore.any(stmt.subject, rhlpDescription);
+
+        // Get tags (content type, products, topics)
+        const contentTypes = this.learningPlanStore.statementsMatching(stmt.subject, rhlpHasContentType, null)
+          .map(s => {
+            const label = this.learningPlanStore.any(s.object, rdfsLabel);
+            return label ? label.value : s.object.value.split('#')[1];
+          });
+
+        const products = this.learningPlanStore.statementsMatching(stmt.subject, rhlpHasProduct, null)
+          .map(s => {
+            const label = this.learningPlanStore.any(s.object, rdfsLabel);
+            return label ? label.value : s.object.value.split('#')[1];
+          });
+
+        const topics = this.learningPlanStore.statementsMatching(stmt.subject, rhlpHasTopic, null)
+          .map(s => {
+            const label = this.learningPlanStore.any(s.object, rdfsLabel);
+            return label ? label.value : s.object.value.split('#')[1];
+          });
+
+        this.learningPlans[lpId] = {
+          id: lpId,
+          uri: lpUri,
+          title: title ? title.value : lpId,
+          url: url ? url.value : '#',
+          description: description ? description.value : '',
+          contentTypes,
+          products,
+          topics
+        };
+      });
+
+    } catch (error) {
+      console.error('Error loading learning plans:', error);
+    }
   }
 
   async loadProfile() {
@@ -362,7 +444,7 @@ class ProfileManager {
                 Light
               </rh-tile>
               <rh-tile ${value === 'dark' ? 'checked' : ''}>
-                <rh-icon slot="icon" set="standard" icon="moon"></rh-icon>
+                <rh-icon slot="icon" set="standard" icon="dark-mode"></rh-icon>
                 Dark
               </rh-tile>
               <rh-tile ${value === 'system' ? 'checked' : ''}>
@@ -470,9 +552,45 @@ class ProfileManager {
       return;
     }
 
+    // Special handling for user information page
+    if (group.isUserInformationPage) {
+      this.renderUserInformationPage();
+      return;
+    }
+
     // Special handling for activity page
     if (group.isActivityPage) {
       this.renderActivityPage();
+      return;
+    }
+
+    // Special handling for learning plan page
+    if (group.isLearningPlanPage) {
+      this.renderLearningPlanPage();
+      return;
+    }
+
+    // Special handling for settings profile page
+    if (group.isSettingsProfilePage) {
+      this.renderSettingsProfilePage();
+      return;
+    }
+
+    // Special handling for settings placeholder pages
+    if (group.isSettingsPlaceholder) {
+      this.renderSettingsPlaceholder(group);
+      return;
+    }
+
+    // Special handling for system preferences page
+    if (group.isSystemPreferencesPage) {
+      this.renderSystemPreferencesPage();
+      return;
+    }
+
+    // Special handling for communication preferences page
+    if (group.isCommunicationPreferencesPage) {
+      this.renderCommunicationPreferencesPage();
       return;
     }
 
@@ -482,6 +600,429 @@ class ProfileManager {
 
     // Attach event listeners for visibility toggles
     this.attachVisibilityListeners();
+  }
+
+  renderUserInformationPage() {
+    const profileUrl = new URL(window.location.href);
+    const profileParam = profileUrl.searchParams.get('profile') || 'alice-chen';
+
+    // Get profile image and name
+    const profileImage = this.getValue('profileImage') || this.getProfileImage(this.currentProfile);
+    const fullName = `${this.getValue('firstName')} ${this.getValue('lastName')}`.trim() || this.getProfileDisplayName(this.currentProfile);
+
+    this.container.innerHTML = `
+      <div class="user-information-page">
+        <!-- Profile Header -->
+        <div class="user-info-header">
+          <rh-avatar name="${this.escapeHtml(fullName)}" src="${this.escapeHtml(profileImage)}"></rh-avatar>
+          <div class="user-info-header-details">
+            <h3 class="user-info-name">${this.escapeHtml(fullName)}</h3>
+            <p class="user-info-title">${this.escapeHtml(this.getValue('jobTitle'))} ${this.getValue('company') ? `at ${this.escapeHtml(this.getValue('company'))}` : ''}</p>
+          </div>
+        </div>
+
+        <!-- Login Section -->
+        <div class="user-info-section">
+          <div class="user-info-section-header">
+            <h4>Log-in</h4>
+            <a href="/login?profile=${profileParam}" class="edit-link">
+              <rh-icon set="standard" icon="pencil"></rh-icon>
+              Edit
+            </a>
+          </div>
+          <div class="user-info-fields">
+            ${this.renderReadOnlyField('Username', this.getValue('username'))}
+            ${this.renderReadOnlyField('Email', this.getValue('email'))}
+          </div>
+        </div>
+
+        <!-- Personal Information Section -->
+        <div class="user-info-section">
+          <div class="user-info-section-header">
+            <h4>Personal Information</h4>
+            <a href="/personal?profile=${profileParam}" class="edit-link">
+              <rh-icon set="standard" icon="pencil"></rh-icon>
+              Edit
+            </a>
+          </div>
+          <div class="user-info-fields">
+            ${this.renderReadOnlyField('Name', `${this.getValue('greeting')} ${this.getValue('firstName')} ${this.getValue('lastName')}`.trim())}
+            ${this.renderReadOnlyField('Bio', this.getValue('bio'))}
+            ${this.renderReadOnlyField('Country/Region', this.getValue('country'))}
+            ${this.renderReadOnlyField('Address', this.formatAddress())}
+            ${this.renderReadOnlyField('Phone', this.getValue('phoneNumber'))}
+            ${this.getValue('faxNumber') ? this.renderReadOnlyField('Fax', this.getValue('faxNumber')) : ''}
+          </div>
+        </div>
+
+        <!-- Company Section -->
+        <div class="user-info-section">
+          <div class="user-info-section-header">
+            <h4>Company</h4>
+            <a href="/company?profile=${profileParam}" class="edit-link">
+              <rh-icon set="standard" icon="pencil"></rh-icon>
+              Edit
+            </a>
+          </div>
+          <div class="user-info-fields">
+            ${this.renderReadOnlyField('Company', this.getValue('company'))}
+            ${this.renderReadOnlyField('Display Name', this.getValue('companyDisplay'))}
+            ${this.renderReadOnlyField('Job Title', this.getValue('jobTitle'))}
+            ${this.renderReadOnlyField('Department', this.getValue('department'))}
+            ${this.renderReadOnlyField('Industry', this.getValue('industry'))}
+            ${this.renderReadOnlyField('Company Address', this.getValue('companyAddress'))}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  renderReadOnlyField(label, value) {
+    if (!value) {
+      return `
+        <div class="user-info-field">
+          <span class="user-info-label">${this.escapeHtml(label)}</span>
+          <span class="user-info-value empty">Not provided</span>
+        </div>
+      `;
+    }
+    return `
+      <div class="user-info-field">
+        <span class="user-info-label">${this.escapeHtml(label)}</span>
+        <span class="user-info-value">${this.escapeHtml(value)}</span>
+      </div>
+    `;
+  }
+
+  formatAddress() {
+    const parts = [
+      this.getValue('addressLine1'),
+      this.getValue('addressLine2'),
+      this.getValue('city'),
+      this.getValue('state'),
+      this.getValue('postalCode')
+    ].filter(p => p);
+
+    return parts.join(', ');
+  }
+
+  renderSettingsProfilePage() {
+    const profileImage = this.getValue('profileImage') || this.getProfileImage(this.currentProfile);
+    const fullName = `${this.getValue('firstName')} ${this.getValue('lastName')}`.trim() || this.getProfileDisplayName(this.currentProfile);
+    const values = (property) => this.getValues(property);
+
+    this.container.innerHTML = `
+      <div class="settings-profile-page">
+        <!-- Personal Information Section -->
+        <div class="settings-section">
+          <div class="settings-section-header">
+            <h3>Personal Information</h3>
+          </div>
+          <div class="settings-section-content">
+            <div class="settings-fields-grid">
+              ${this.renderSettingsField('greeting', 'Greeting/Title', 'select', ['', 'Mr.', 'Ms.', 'Mrs.', 'Dr.', 'Prof.'])}
+              ${this.renderSettingsField('firstName', 'First Name', 'text')}
+              ${this.renderSettingsField('lastName', 'Last Name', 'text')}
+            </div>
+            <div class="settings-field-full">
+              ${this.renderSettingsField('bio', 'Bio', 'textarea')}
+            </div>
+            <div class="settings-fields-grid">
+              ${this.renderSettingsField('country', 'Country/Region', 'text')}
+              ${this.renderSettingsField('addressLine1', 'Address Line 1', 'text')}
+              ${this.renderSettingsField('addressLine2', 'Address Line 2', 'text')}
+              ${this.renderSettingsField('city', 'City', 'text')}
+              ${this.renderSettingsField('state', 'State', 'text')}
+              ${this.renderSettingsField('postalCode', 'Postal Code', 'text')}
+              ${this.renderSettingsField('phoneNumber', 'Phone Number', 'tel')}
+              ${this.renderSettingsField('faxNumber', 'Fax Number', 'tel')}
+            </div>
+          </div>
+        </div>
+
+        <!-- Company Section -->
+        <div class="settings-section">
+          <div class="settings-section-header">
+            <h3>Company</h3>
+          </div>
+          <div class="settings-section-content">
+            <div class="settings-fields-grid">
+              ${this.renderSettingsField('company', 'Company', 'text')}
+              ${this.renderSettingsField('companyDisplay', 'Company Display Name', 'text')}
+              ${this.renderSettingsField('jobTitle', 'Job Title', 'text')}
+              ${this.renderSettingsField('department', 'Department', 'text')}
+              ${this.renderSettingsField('industry', 'Industry', 'text')}
+            </div>
+            <div class="settings-field-full">
+              ${this.renderSettingsField('companyAddress', 'Company Address', 'textarea')}
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Details Section -->
+        <div class="settings-section">
+          <div class="settings-section-header">
+            <h3>Profile Details</h3>
+          </div>
+          <div class="settings-section-content">
+            <div class="settings-avatar-field">
+              <label>Profile Image</label>
+              <div class="settings-avatar-container">
+                <rh-avatar name="${this.escapeHtml(fullName)}" src="${this.escapeHtml(profileImage)}"></rh-avatar>
+                <input type="url" id="field-profileImage" value="${this.escapeHtml(profileImage)}" placeholder="Image URL" />
+              </div>
+            </div>
+            <div class="settings-fields-grid">
+              ${this.renderSettingsField('experienceLevel', 'Experience Level', 'select', ['', 'Beginner', 'Intermediate', 'Advanced', 'Expert'])}
+            </div>
+            <div class="settings-chips-field">
+              <label>Certifications</label>
+              <rh-chip-group>
+                ${values('certifications').map(v => `<rh-chip>${this.escapeHtml(v)}</rh-chip>`).join('')}
+              </rh-chip-group>
+            </div>
+            <div class="settings-chips-field">
+              <label>Badges</label>
+              <div class="badge-group">
+                ${values('badges').map(v => `<rh-badge state="info">${this.escapeHtml(v)}</rh-badge>`).join('')}
+              </div>
+            </div>
+            <div class="settings-chips-field">
+              <label>Products Following</label>
+              <rh-chip-group>
+                ${values('productsFollowing').map(v => `<rh-chip>${this.escapeHtml(v)}</rh-chip>`).join('')}
+              </rh-chip-group>
+            </div>
+            <div class="settings-chips-field">
+              <label>Technology Interests</label>
+              <rh-chip-group>
+                ${values('technologyInterests').map(v => `<rh-chip>${this.escapeHtml(v)}</rh-chip>`).join('')}
+              </rh-chip-group>
+            </div>
+            <div class="settings-chips-field">
+              <label>Topic Interests</label>
+              <rh-chip-group>
+                ${values('topicInterests').map(v => `<rh-chip>${this.escapeHtml(v)}</rh-chip>`).join('')}
+              </rh-chip-group>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  renderSettingsField(property, label, type, options = null) {
+    const value = this.getValue(property);
+    const fieldId = `field-${property}`;
+
+    switch (type) {
+      case 'select':
+        return `
+          <div class="settings-field">
+            <label for="${fieldId}">${label}</label>
+            <select id="${fieldId}">
+              ${options.map(opt => `
+                <option value="${opt}" ${value === opt ? 'selected' : ''}>${opt || 'Select...'}</option>
+              `).join('')}
+            </select>
+          </div>
+        `;
+      case 'textarea':
+        return `
+          <div class="settings-field">
+            <label for="${fieldId}">${label}</label>
+            <textarea id="${fieldId}" rows="3">${this.escapeHtml(value)}</textarea>
+          </div>
+        `;
+      default:
+        return `
+          <div class="settings-field">
+            <label for="${fieldId}">${label}</label>
+            <input type="${type}" id="${fieldId}" value="${this.escapeHtml(value)}" />
+          </div>
+        `;
+    }
+  }
+
+  renderSettingsPlaceholder(group) {
+    this.container.innerHTML = `
+      <div class="settings-placeholder-page">
+        <div class="settings-placeholder-content">
+          <rh-icon set="standard" icon="gear" class="placeholder-icon"></rh-icon>
+          <h3>${group.title}</h3>
+          <p>${group.description}</p>
+          <p class="placeholder-note">This settings page is coming soon.</p>
+        </div>
+      </div>
+    `;
+  }
+
+  renderSystemPreferencesPage() {
+    this.container.innerHTML = `
+      <div class="preferences-page">
+        <!-- Languages Section -->
+        <div class="preferences-section">
+          <div class="preferences-section-header">
+            <h3>Languages</h3>
+          </div>
+          <div class="preferences-section-content">
+            <div class="preferences-fields-grid">
+              ${this.renderPreferencesField('primaryLanguage', 'Primary Language', 'language-select')}
+              ${this.renderPreferencesField('secondaryLanguage', 'Secondary Language', 'language-select')}
+            </div>
+          </div>
+        </div>
+
+        <!-- Site Theme Section -->
+        <div class="preferences-section">
+          <div class="preferences-section-header">
+            <h3>Site Theme</h3>
+          </div>
+          <div class="preferences-section-content">
+            <div class="preferences-theme-field">
+              <label>Default Color Scheme</label>
+              <div class="theme-tiles">
+                ${this.renderThemeTile('light', 'Light', 'sun')}
+                ${this.renderThemeTile('dark', 'Dark', 'dark-mode')}
+                ${this.renderThemeTile('system', 'System', 'desktop')}
+              </div>
+            </div>
+            <div class="preferences-fields-grid">
+              ${this.renderPreferencesField('siteThemeRedhat', 'redhat.com', 'theme-select')}
+              ${this.renderPreferencesField('siteThemeDocs', 'docs.redhat.com', 'theme-select')}
+              ${this.renderPreferencesField('siteThemeConsole', 'console.redhat.com', 'theme-select')}
+              ${this.renderPreferencesField('siteThemeAccess', 'access.redhat.com', 'theme-select')}
+              ${this.renderPreferencesField('siteThemeConnect', 'connect.redhat.com', 'theme-select')}
+            </div>
+          </div>
+        </div>
+
+        <!-- Workflow Section -->
+        <div class="preferences-section">
+          <div class="preferences-section-header">
+            <h3>Workflow</h3>
+          </div>
+          <div class="preferences-section-content">
+            <div class="preferences-field-full">
+              ${this.renderPreferencesField('defaultLandingPage', 'Default Landing Page', 'url')}
+            </div>
+            <div class="preferences-fields-grid">
+              ${this.renderPreferencesField('textFormat', 'Text Format', 'select', ['plain', 'markdown', 'html'])}
+              ${this.renderPreferencesField('fileDownloadFormat', 'File Download Format', 'select', ['pdf', 'epub', 'html'])}
+              ${this.renderPreferencesField('preferredEncoding', 'Preferred Encoding', 'select', ['utf-8', 'utf-16', 'iso-8859-1'])}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  renderCommunicationPreferencesPage() {
+    const renderSwitch = (property, label) => {
+      const value = this.getValue(property);
+      const isChecked = value === 'true' || value === true;
+      const fieldId = `field-${property}`;
+
+      return `
+        <div class="communication-preference-item">
+          <div class="communication-preference-info">
+            <label for="${fieldId}">${label}</label>
+          </div>
+          <rh-switch id="${fieldId}" ${isChecked ? 'checked' : ''}>
+            <span slot="on">Subscribed</span>
+            <span slot="off">Unsubscribed</span>
+          </rh-switch>
+        </div>
+      `;
+    };
+
+    this.container.innerHTML = `
+      <div class="preferences-page">
+        <div class="preferences-section">
+          <div class="preferences-section-header">
+            <h3>Communication Preferences</h3>
+          </div>
+          <div class="preferences-section-content">
+            <p class="preferences-description">Choose which types of communications you'd like to receive from Red Hat.</p>
+            <div class="communication-preferences-list">
+              ${renderSwitch('docsPreferences', 'Documentation Updates (docs.redhat.com)')}
+              ${renderSwitch('consolePreferences', 'Console Notifications (console.redhat.com)')}
+              ${renderSwitch('tvPreferences', 'Red Hat TV Updates (tv.redhat.com)')}
+              ${renderSwitch('portalPreferences', 'Portal Notifications (access.redhat.com)')}
+              ${renderSwitch('partnerPreferences', 'Partner Updates (connect.redhat.com)')}
+              ${renderSwitch('eventsPreferences', 'Event Notifications (events.redhat.com)')}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  renderPreferencesField(property, label, type, options = null) {
+    const value = this.getValue(property);
+    const fieldId = `field-${property}`;
+
+    switch (type) {
+      case 'language-select':
+        return `
+          <div class="preferences-field">
+            <label for="${fieldId}">${label}</label>
+            <select id="${fieldId}">
+              ${languages.map(lang => `
+                <option value="${lang.code}" ${value === lang.code ? 'selected' : ''}>${lang.label}</option>
+              `).join('')}
+            </select>
+          </div>
+        `;
+      case 'theme-select':
+        return `
+          <div class="preferences-field">
+            <label for="${fieldId}">${label}</label>
+            <select id="${fieldId}">
+              <option value="default" ${value === 'default' ? 'selected' : ''}>Default</option>
+              <option value="light" ${value === 'light' ? 'selected' : ''}>Light</option>
+              <option value="dark" ${value === 'dark' ? 'selected' : ''}>Dark</option>
+            </select>
+          </div>
+        `;
+      case 'select':
+        return `
+          <div class="preferences-field">
+            <label for="${fieldId}">${label}</label>
+            <select id="${fieldId}">
+              ${options.map(opt => `
+                <option value="${opt}" ${value === opt ? 'selected' : ''}>${opt}</option>
+              `).join('')}
+            </select>
+          </div>
+        `;
+      case 'url':
+        return `
+          <div class="preferences-field">
+            <label for="${fieldId}">${label}</label>
+            <input type="url" id="${fieldId}" value="${this.escapeHtml(value)}" />
+          </div>
+        `;
+      default:
+        return `
+          <div class="preferences-field">
+            <label for="${fieldId}">${label}</label>
+            <input type="text" id="${fieldId}" value="${this.escapeHtml(value)}" />
+          </div>
+        `;
+    }
+  }
+
+  renderThemeTile(value, label, icon) {
+    const currentValue = this.getValue('defaultColorScheme');
+    const isSelected = currentValue === value;
+
+    return `
+      <div class="theme-tile ${isSelected ? 'selected' : ''}" data-value="${value}">
+        <rh-icon set="standard" icon="${icon}"></rh-icon>
+        <span>${label}</span>
+      </div>
+    `;
   }
 
   renderActivityPage() {
@@ -525,6 +1066,133 @@ class ProfileManager {
         </div>
       </div>
     `;
+  }
+
+  renderLearningPlanPage() {
+    const queueItems = this.getLearningPlanQueue();
+
+    // Separate items by status
+    const inProgress = queueItems.filter(item => item.progress !== 'not-started' && item.progress !== 'complete');
+    const notStarted = queueItems.filter(item => item.progress === 'not-started');
+    const completed = queueItems.filter(item => item.progress === 'complete');
+
+    this.container.innerHTML = `
+      <div class="learning-plan-page">
+        ${inProgress.length > 0 ? `
+          <div class="learning-section">
+            <h3>In Progress</h3>
+            <div class="learning-plan-grid">
+              ${inProgress.map(item => this.renderLearningPlanCard(item)).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        ${notStarted.length > 0 ? `
+          <div class="learning-section">
+            <h3>Up Next</h3>
+            <div class="learning-plan-grid">
+              ${notStarted.map(item => this.renderLearningPlanCard(item)).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        ${completed.length > 0 ? `
+          <div class="learning-section">
+            <h3>Completed</h3>
+            <div class="learning-plan-grid">
+              ${completed.map(item => this.renderLearningPlanCard(item)).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        ${queueItems.length === 0 ? `
+          <div class="no-learning-plans">
+            <p>No learning plans in your queue.</p>
+            <p>Browse available learning resources to add them to your queue.</p>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  getLearningPlanQueue() {
+    const queueItems = [];
+    const profileUri = $rdf.sym(`http://redhat.com/users/${this.currentProfile}`);
+    const rhpLearningPlanQueue = $rdf.sym('http://redhat.com/profile#learningPlanQueue');
+    const rhpQueuedLearningPlan = $rdf.sym('http://redhat.com/profile#queuedLearningPlan');
+    const rhpQueueProgress = $rdf.sym('http://redhat.com/profile#queueProgress');
+
+    // Get all queue item URIs
+    const queueStatements = this.store.statementsMatching(profileUri, rhpLearningPlanQueue, null);
+
+    queueStatements.forEach(stmt => {
+      const queueItemUri = stmt.object;
+
+      // Get the learning plan reference and progress
+      const learningPlanRef = this.store.any(queueItemUri, rhpQueuedLearningPlan);
+      const progressRef = this.store.any(queueItemUri, rhpQueueProgress);
+
+      if (learningPlanRef) {
+        const lpId = learningPlanRef.value.split('#')[1];
+        const learningPlan = this.learningPlans[lpId];
+
+        if (learningPlan) {
+          queueItems.push({
+            ...learningPlan,
+            progress: progressRef ? progressRef.value : 'not-started'
+          });
+        }
+      }
+    });
+
+    return queueItems;
+  }
+
+  renderLearningPlanCard(item) {
+    const progressDisplay = this.getProgressDisplay(item.progress);
+    const allTags = [...item.contentTypes, ...item.products, ...item.topics];
+
+    return `
+      <rh-card class="learning-plan-card ${item.progress === 'complete' ? 'completed' : ''}">
+        <h3 slot="header">
+          <a href="${this.escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+            ${this.escapeHtml(item.title)}
+          </a>
+        </h3>
+        <div class="learning-plan-content">
+          <div class="learning-plan-tags">
+            ${allTags.map(tag => `<rh-tag color="gray">${this.escapeHtml(tag)}</rh-tag>`).join('')}
+          </div>
+          <p class="learning-plan-description">${this.escapeHtml(item.description)}</p>
+          <div class="learning-plan-progress">
+            ${progressDisplay}
+          </div>
+        </div>
+        <div slot="footer" class="learning-plan-footer">
+          <a href="${this.escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="learn-more-link">
+            Learn More
+            <rh-icon set="ui" icon="arrow-right"></rh-icon>
+          </a>
+        </div>
+      </rh-card>
+    `;
+  }
+
+  getProgressDisplay(progress) {
+    if (progress === 'complete') {
+      return `<rh-badge state="success">Complete</rh-badge>`;
+    } else if (progress === 'not-started') {
+      return `<rh-badge state="neutral">Not Started</rh-badge>`;
+    } else {
+      // It's a percentage
+      const percent = parseInt(progress, 10);
+      return `
+        <div class="progress-bar-container">
+          <div class="progress-bar" style="width: ${percent}%"></div>
+        </div>
+        <span class="progress-text">${percent}% complete</span>
+      `;
+    }
   }
 
   getActivities(type) {

@@ -4,6 +4,7 @@
 @prefix rhp: <http://redhat.com/profile#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix as: <https://www.w3.org/ns/activitystreams#> .
+@prefix rhlp: <http://redhat.com/learningplan#> .
 
 <http://redhat.com/users/sarah-oconnor> a rhp:RedHatProfile, foaf:Person ;
     # Login
@@ -85,7 +86,25 @@
     # ActivityPub Inbox
     rhp:inbox <http://redhat.com/users/sarah-oconnor/inbox> ;
     # ActivityPub Outbox
-    rhp:outbox <http://redhat.com/users/sarah-oconnor/outbox> .
+    rhp:outbox <http://redhat.com/users/sarah-oconnor/outbox> ;
+
+    # Learning Plan Queue
+    rhp:learningPlanQueue <http://redhat.com/users/sarah-oconnor/queue/1>,
+                          <http://redhat.com/users/sarah-oconnor/queue/2>,
+                          <http://redhat.com/users/sarah-oconnor/queue/3> .
+
+# Learning Plan Queue Items for Sarah
+<http://redhat.com/users/sarah-oconnor/queue/1> a rhp:LearningPlanQueueItem ;
+    rhp:queuedLearningPlan rhlp:LP001 ;
+    rhp:queueProgress "complete" .
+
+<http://redhat.com/users/sarah-oconnor/queue/2> a rhp:LearningPlanQueueItem ;
+    rhp:queuedLearningPlan rhlp:LP021 ;
+    rhp:queueProgress "90" .
+
+<http://redhat.com/users/sarah-oconnor/queue/3> a rhp:LearningPlanQueueItem ;
+    rhp:queuedLearningPlan rhlp:LP006 ;
+    rhp:queueProgress "not-started" .
 
 # Sarah's Inbox (received activities)
 <http://redhat.com/users/sarah-oconnor/inbox> a as:OrderedCollection ;

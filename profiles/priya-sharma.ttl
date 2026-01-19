@@ -4,6 +4,7 @@
 @prefix rhp: <http://redhat.com/profile#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix as: <https://www.w3.org/ns/activitystreams#> .
+@prefix rhlp: <http://redhat.com/learningplan#> .
 
 <http://redhat.com/users/priya-sharma> a rhp:RedHatProfile, foaf:Person ;
     # Login
@@ -83,7 +84,35 @@
     # ActivityPub Inbox
     rhp:inbox <http://redhat.com/users/priya-sharma/inbox> ;
     # ActivityPub Outbox
-    rhp:outbox <http://redhat.com/users/priya-sharma/outbox> .
+    rhp:outbox <http://redhat.com/users/priya-sharma/outbox> ;
+
+    # Learning Plan Queue
+    rhp:learningPlanQueue <http://redhat.com/users/priya-sharma/queue/1>,
+                          <http://redhat.com/users/priya-sharma/queue/2>,
+                          <http://redhat.com/users/priya-sharma/queue/3>,
+                          <http://redhat.com/users/priya-sharma/queue/4>,
+                          <http://redhat.com/users/priya-sharma/queue/5> .
+
+# Learning Plan Queue Items for Priya
+<http://redhat.com/users/priya-sharma/queue/1> a rhp:LearningPlanQueueItem ;
+    rhp:queuedLearningPlan rhlp:LP004 ;
+    rhp:queueProgress "complete" .
+
+<http://redhat.com/users/priya-sharma/queue/2> a rhp:LearningPlanQueueItem ;
+    rhp:queuedLearningPlan rhlp:LP041 ;
+    rhp:queueProgress "complete" .
+
+<http://redhat.com/users/priya-sharma/queue/3> a rhp:LearningPlanQueueItem ;
+    rhp:queuedLearningPlan rhlp:LP029 ;
+    rhp:queueProgress "80" .
+
+<http://redhat.com/users/priya-sharma/queue/4> a rhp:LearningPlanQueueItem ;
+    rhp:queuedLearningPlan rhlp:LP042 ;
+    rhp:queueProgress "not-started" .
+
+<http://redhat.com/users/priya-sharma/queue/5> a rhp:LearningPlanQueueItem ;
+    rhp:queuedLearningPlan rhlp:LP034 ;
+    rhp:queueProgress "25" .
 
 # Priya's Inbox (received activities)
 <http://redhat.com/users/priya-sharma/inbox> a as:OrderedCollection ;
